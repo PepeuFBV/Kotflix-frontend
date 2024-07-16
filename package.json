@@ -1,26 +1,33 @@
 {
-  "name": "kotflix-frontend",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
-  },
-  "dependencies": {
-    "react": "^18",
-    "react-dom": "^18",
-    "next": "14.2.5"
-  },
-  "devDependencies": {
-    "typescript": "^5",
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "postcss": "^8",
-    "tailwindcss": "^3.4.1",
-    "eslint": "^8",
-    "eslint-config-next": "14.2.5"
-  }
+    "name": "kotflix-frontend",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "next lint",
+        "backend": "cd ..\\Kotflix && gradlew bootRun",
+        "dev:server": "concurrently \"npm run dev\" \"npm run backend\"",
+        "build:server": "concurrently \"npm run build\" \"npm run backend\"",
+        "run:server": "concurrently \"npm run start\" \"npm run backend\""
+    },
+    "dependencies": {
+        "next": "14.2.5",
+        "react": "^18",
+        "react-dom": "^18"
+    },
+    "devDependencies": {
+        "@types/node": "^20",
+        "@types/react": "^18",
+        "@types/react-dom": "^18",
+        "autoprefixer": "^10.4.19",
+        "axios": "^1.7.2",
+        "concurrently": "^8.2.2",
+        "eslint": "^8",
+        "eslint-config-next": "14.2.5",
+        "postcss": "^8.4.39",
+        "tailwindcss": "^3.4.5",
+        "typescript": "^5"
+    }
 }
