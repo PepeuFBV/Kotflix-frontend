@@ -10,7 +10,8 @@
         "backend": "cd ..\\Kotflix && gradlew bootRun",
         "dev:server": "concurrently \"npm run dev\" \"npm run backend\"",
         "build:server": "concurrently \"npm run build\" \"npm run backend\"",
-        "run:server": "concurrently \"npm run start\" \"npm run backend\""
+        "run:server": "concurrently \"npm run start\" \"npm run backend\"",
+        "prettier": "prettier --write ."
     },
     "dependencies": {
         "@radix-ui/react-checkbox": "^1.1.1",
