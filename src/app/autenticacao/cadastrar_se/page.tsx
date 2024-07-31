@@ -1,6 +1,6 @@
 import { Input } from '@/components/ui/input'
 
-export default function Cadastrar_se() {
+export default function CadastrarSe() {
     return (
         <div className="flex min-h-screen w-full items-center space-x-4 p-24">
             <div className="flex h-full w-full flex-col items-center justify-center">
