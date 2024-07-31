@@ -11,13 +11,13 @@
         --popover: 0 0% 100%;
         --popover-foreground: 222.2 84% 4.9%;
         --primary: 271, 85%, 23%;
+        --primary-hover: 270, 100%, 63%;
         --primary-foreground: 210 40% 98%;
         --secondary: 210 40% 96.1%;
         --secondary-foreground: 222.2 47.4% 11.2%;
         --muted: 210 40% 96.1%;
         --muted-foreground: 215.4 16.3% 46.9%;
         --accent: 210 40% 96.1%;
-        --accent-foreground: 222.2 47.4% 11.2%;
         --destructive: 0 84.2% 60.2%;
         --destructive-foreground: 210 40% 98%;
         --border: 214.3 31.8% 91.4%;
@@ -32,32 +32,65 @@
     }
 
     .dark { /* usado */
-        --background: 0, 0%, 0%; /* rgb(0, 0, 0) */
-        --foreground: 210, 40%, 98%; /* rgb(245, 245, 245) */
-        --card: 222.2, 84%, 4.9%; /* rgb(12, 12, 13) */
-        --card-foreground: 210, 40%, 98%; /* rgb(245, 245, 245) */
-        --popover: 222.2, 84%, 4.9%; /* rgb(12, 12, 13) */
-        --popover-foreground: 210, 40%, 98%; /* rgb(245, 245, 245) */
-        --primary: 271, 85%, 23%; /* rgb(48, 0, 77) */
-        --primary-foreground: 222.2, 47.4%, 11.2%; /* rgb(28, 28, 28) */
-        --secondary: 217.2, 32.6%, 17.5%; /* rgb(31, 31, 31) */
-        --secondary-foreground: 210, 40%, 98%; /* rgb(245, 245, 245) */
-        --muted: 217.2, 32.6%, 17.5%; /* rgb(31, 31, 31) */
-        --muted-foreground: 215, 20.2%, 65.1%; /* rgb(166, 166, 166) */
-        --accent: 217.2, 32.6%, 17.5%; /* rgb(31, 31, 31) */
-        --accent-foreground: 210, 40%, 98%; /* rgb(245, 245, 245) */
-        --destructive: 0, 62.8%, 30.6%; /* rgb(163, 48, 48) */
-        --destructive-foreground: 210, 40%, 98%; /* rgb(245, 245, 245) */
-        --border: 217.2, 32.6%, 17.5%; /* rgb(31, 31, 31) */
-        --input: 217.2, 32.6%, 17.5%; /* rgb(31, 31, 31) */
-        --ring: 212.7, 26.8%, 83.9%; /* rgb(202, 202, 202) */
-        --chart-1: 220, 70%, 50%; /* rgb(51, 102, 204) */
-        --chart-2: 160, 60%, 45%; /* rgb(51, 153, 153) */
-        --chart-3: 30, 80%, 55%; /* rgb(204, 153, 51) */
-        --chart-4: 280, 65%, 60%; /* rgb(153, 51, 153) */
-        --chart-5: 340, 75%, 55%; /* rgb(204, 51, 102) */
+        --background: 0, 0%, 0%; 
+        --foreground: 210, 40%, 98%; 
+        --card: 222.2, 84%, 4.9%;
+        --card-foreground: 210, 40%, 98%; 
+        --popover: 222.2, 84%, 4.9%;
+        --popover-foreground: 210, 40%, 98%; 
+        --primary: 270, 100%, 45%;
+        --primary-hover: 270, 100%, 55%;
+        --primary-foreground: 0, 0%, 100%;
+        --secondary: 270, 100%, 60%;
+        --secondary-hover: 270, 100%, 64%;
+        --secondary-foreground: 210, 40%, 98%; 
+        --muted: 217.2, 32.6%, 17.5%;
+        --muted-foreground: 215, 20.2%, 65.1%; 
+        --accent: 273, 68%, 15%;
+        --destructive: 0, 62.8%, 30.6%;
+        --destructive-hover: 0, 62.8%, 40.6%;
+        --destructive-foreground: 210, 40%, 98%; 
+        --border: 217.2, 32.6%, 17.5%;
+        --input: 217.2, 32.6%, 17.5%;
+        --ring: 270, 100%, 30%; 
+        --chart-1: 220, 70%, 50%;
+        --chart-2: 160, 60%, 45%;
+        --chart-3: 30, 80%, 55%;
+        --chart-4: 280, 65%, 60%;
+        --chart-5: 340, 75%, 55%;
     }
 
+}
+
+@layer debug { /* delete later */
+    .dark {
+        --background: hsl(0, 0%, 0%);
+        --foreground: hsl(210, 40%, 98%);
+        --card: hsl(222.2, 84%, 4.9%);
+        --card-foreground: hsl(210, 40%, 98%);
+        --popover: hsl(222.2, 84%, 4.9%);
+        --popover-foreground: hsl(210, 40%, 98%);
+        --primary: hsl(270, 100%, 50%);
+        --primary-hover: hsl(270, 100%, 63%);
+        --primary-foreground: hsl(0, 0%, 100%);
+        --secondary: hsl(270, 100%, 63%);
+        --secondary-hover: hsl(270, 100%, 73%);
+        --secondary-foreground: hsl(210, 40%, 98%);
+        --muted: hsl(217.2, 32.6%, 17.5%);
+        --muted-foreground: hsl(215, 20.2%, 65.1%);
+        --accent: hsl(273, 68%, 15%);
+        --destructive: hsl(0, 62.8%, 30.6%);
+        --destructive-hover: hsl(0, 62.8%, 40.6%);
+        --destructive-foreground: hsl(210, 40%, 98%);
+        --border: hsl(217.2, 32.6%, 17.5%);
+        --input: hsl(217.2, 32.6%, 17.5%);
+        --ring: hsl(212.7, 26.8%, 83.9%);
+        --chart-1: hsl(220, 70%, 50%);
+        --chart-2: hsl(160, 60%, 45%);
+        --chart-3: hsl(30, 80%, 55%);
+        --chart-4: hsl(280, 65%, 60%);
+        --chart-5: hsl(340, 75%, 55%);
+    }
 }
 
 @layer base {
