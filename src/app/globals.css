@@ -3,7 +3,8 @@
 @tailwind utilities;
 
 @layer base {
-    :root { /* Não sendo usado */
+    :root {
+        /* Não sendo usado */
         --background: 0 0% 100%;
         --foreground-rgb: 222.2 47.4% 11.2%;
         --card: 0 0% 100%;
@@ -31,38 +32,39 @@
         --chart-5: 27 87% 67%;
     }
 
-    .dark { /* usado */
-        --background: 0, 0%, 0%; 
-        --foreground: 210, 40%, 98%; 
+    .dark {
+        /* usado */
+        --background: 0, 0%, 0%;
+        --foreground: 210, 40%, 98%;
         --card: 222.2, 84%, 4.9%;
-        --card-foreground: 210, 40%, 98%; 
+        --card-foreground: 210, 40%, 98%;
         --popover: 222.2, 84%, 4.9%;
-        --popover-foreground: 210, 40%, 98%; 
+        --popover-foreground: 210, 40%, 98%;
         --primary: 270, 100%, 45%;
         --primary-hover: 270, 100%, 55%;
         --primary-foreground: 0, 0%, 100%;
         --secondary: 270, 100%, 60%;
         --secondary-hover: 270, 100%, 64%;
-        --secondary-foreground: 210, 40%, 98%; 
+        --secondary-foreground: 210, 40%, 98%;
         --muted: 217.2, 32.6%, 17.5%;
-        --muted-foreground: 215, 20.2%, 65.1%; 
+        --muted-foreground: 215, 20.2%, 65.1%;
         --accent: 273, 68%, 15%;
         --destructive: 0, 62.8%, 30.6%;
         --destructive-hover: 0, 62.8%, 40.6%;
-        --destructive-foreground: 210, 40%, 98%; 
+        --destructive-foreground: 210, 40%, 98%;
         --border: 217.2, 32.6%, 17.5%;
         --input: 217.2, 32.6%, 17.5%;
-        --ring: 270, 100%, 30%; 
+        --ring: 270, 100%, 30%;
         --chart-1: 220, 70%, 50%;
         --chart-2: 160, 60%, 45%;
         --chart-3: 30, 80%, 55%;
         --chart-4: 280, 65%, 60%;
         --chart-5: 340, 75%, 55%;
     }
-
 }
 
-@layer debug { /* delete later */
+@layer debug {
+    /* delete later */
     .dark {
         --background: hsl(0, 0%, 0%);
         --foreground: hsl(210, 40%, 98%);
