@@ -1,5 +1,4 @@
 import { Input } from '@/components/ui/input'
-import { Checkbox } from '@radix-ui/react-checkbox'
 import Link from 'next/link'
 
 export default function AtualizarSenha() {
@@ -13,7 +12,6 @@ export default function AtualizarSenha() {
                     placeholder="Crie uma nova senha"
                 />
             </div>
-
             <div className="flex w-1/3 flex-col space-y-4">
                 <Input
                     className="w-full"
@@ -21,7 +19,6 @@ export default function AtualizarSenha() {
                     placeholder="Repetir nova senha"
                 />
             </div>
-
             <div className="grid grid-cols-2 gap-6 text-center">
                 <div className="flex flex-col items-center">
                     <Link

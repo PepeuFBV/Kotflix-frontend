@@ -17,7 +17,7 @@ export default function Entrar() {
                             <p>Lembrar de mim</p>
                         </div>
                         <Link
-                            href="/esqueci_senha"
+                            href="/autenticacao/esqueci_senha"
                             className="text-blue-500 underline"
                         >
                             Esqueci minha senha

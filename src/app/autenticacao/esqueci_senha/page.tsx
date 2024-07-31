@@ -21,7 +21,7 @@ export default function EsqueciSenha() {
                 <div className="flex flex-col items-center">
                     <Link
                         className="w-full flex-grow rounded-md bg-violet-500 p-3 text-white"
-                        href="/esqueci_senha/codigo"
+                        href="/autenticacao/esqueci_senha/codigo"
                     >
                         Enviar código
                     </Link>
