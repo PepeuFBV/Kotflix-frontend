@@ -3,16 +3,14 @@
 @tailwind utilities;
 
 @layer base {
-    :root {
-        --background: #121212;
-        --foreground-rgb: 255, 255, 255;
-        --background-start-rgb: 0, 0, 0;
-        --background-end-rgb: 0, 0, 0;
+    :root { /* Não sendo usado */
+        --background: 0 0% 100%;
+        --foreground-rgb: 222.2 47.4% 11.2%;
         --card: 0 0% 100%;
         --card-foreground: 222.2 84% 4.9%;
         --popover: 0 0% 100%;
         --popover-foreground: 222.2 84% 4.9%;
-        --primary: 222.2 47.4% 11.2%;
+        --primary: 271, 85%, 23%;
         --primary-foreground: 210 40% 98%;
         --secondary: 210 40% 96.1%;
         --secondary-foreground: 222.2 47.4% 11.2%;
@@ -33,37 +31,33 @@
         --chart-5: 27 87% 67%;
     }
 
-    .dark {
-        --background: 222.2 84% 4.9%;
-        --foreground: 210 40% 98%;
-        --card: 222.2 84% 4.9%;
-        --card-foreground: 210 40% 98%;
-        --popover: 222.2 84% 4.9%;
-        --popover-foreground: 210 40% 98%;
-        --primary: 210 40% 98%;
-        --primary-foreground: 222.2 47.4% 11.2%;
-        --secondary: 217.2 32.6% 17.5%;
-        --secondary-foreground: 210 40% 98%;
-        --muted: 217.2 32.6% 17.5%;
-        --muted-foreground: 215 20.2% 65.1%;
-        --accent: 217.2 32.6% 17.5%;
-        --accent-foreground: 210 40% 98%;
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 210 40% 98%;
-        --border: 217.2 32.6% 17.5%;
-        --input: 217.2 32.6% 17.5%;
-        --ring: 212.7 26.8% 83.9%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%;
+    .dark { /* usado */
+        --background: 0, 0%, 0%; /* rgb(0, 0, 0) */
+        --foreground: 210, 40%, 98%; /* rgb(245, 245, 245) */
+        --card: 222.2, 84%, 4.9%; /* rgb(12, 12, 13) */
+        --card-foreground: 210, 40%, 98%; /* rgb(245, 245, 245) */
+        --popover: 222.2, 84%, 4.9%; /* rgb(12, 12, 13) */
+        --popover-foreground: 210, 40%, 98%; /* rgb(245, 245, 245) */
+        --primary: 271, 85%, 23%; /* rgb(48, 0, 77) */
+        --primary-foreground: 222.2, 47.4%, 11.2%; /* rgb(28, 28, 28) */
+        --secondary: 217.2, 32.6%, 17.5%; /* rgb(31, 31, 31) */
+        --secondary-foreground: 210, 40%, 98%; /* rgb(245, 245, 245) */
+        --muted: 217.2, 32.6%, 17.5%; /* rgb(31, 31, 31) */
+        --muted-foreground: 215, 20.2%, 65.1%; /* rgb(166, 166, 166) */
+        --accent: 217.2, 32.6%, 17.5%; /* rgb(31, 31, 31) */
+        --accent-foreground: 210, 40%, 98%; /* rgb(245, 245, 245) */
+        --destructive: 0, 62.8%, 30.6%; /* rgb(163, 48, 48) */
+        --destructive-foreground: 210, 40%, 98%; /* rgb(245, 245, 245) */
+        --border: 217.2, 32.6%, 17.5%; /* rgb(31, 31, 31) */
+        --input: 217.2, 32.6%, 17.5%; /* rgb(31, 31, 31) */
+        --ring: 212.7, 26.8%, 83.9%; /* rgb(202, 202, 202) */
+        --chart-1: 220, 70%, 50%; /* rgb(51, 102, 204) */
+        --chart-2: 160, 60%, 45%; /* rgb(51, 153, 153) */
+        --chart-3: 30, 80%, 55%; /* rgb(204, 153, 51) */
+        --chart-4: 280, 65%, 60%; /* rgb(153, 51, 153) */
+        --chart-5: 340, 75%, 55%; /* rgb(204, 51, 102) */
     }
-}
 
-body {
-    color: rgb(var(--foreground-rgb));
-    background: rgb(0, 0, 0);
 }
 
 @layer base {
