@@ -15,6 +15,7 @@ import {
     FormControl,
     FormMessage,
 } from '@/components/ui/form'
+import { toast } from '@/components/ui/use-toast'
 
 const schema = z.object({
     email: z
@@ -35,7 +36,14 @@ const LoginForm = () => {
 
     // calls the api request to login
     function onSubmit(values: z.infer<typeof schema>) {
-        login(values.email, values.password)
+        if (login(values.email, values.password)) {
+            // take user to the dashboard
+        } else {
+            toast({
+                title: 'Erro ao fazer login',
+                description: 'Email ou senha incorretos, tente novamente',
+            })
+        }
     }
 
     return (
@@ -104,7 +112,7 @@ const LoginForm = () => {
                             Não tem uma conta?
                         </p>
                         <Button variant="default" className="w-[80%]">
-                            <Link href="/autenticacao/criar_conta">
+                            <Link href="/autenticacao/cadastrar_se">
                                 Criar conta
                             </Link>
                         </Button>
