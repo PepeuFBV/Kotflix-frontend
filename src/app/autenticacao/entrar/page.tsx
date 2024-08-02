@@ -1,4 +1,4 @@
-import LoginForm from '@/components/core/LoginForm'
+import LoginForm from '@/components/core/Forms/LoginForm'
 
 export default function Entrar() {
     return (

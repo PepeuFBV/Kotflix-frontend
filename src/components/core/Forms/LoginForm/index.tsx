@@ -97,7 +97,7 @@ const LoginForm = () => {
                                         variant="link"
                                         className="m-0 mr-1 items-start p-0"
                                     >
-                                        <Link href="/autenticacao/esqueci_minha_senha">
+                                        <Link href="/autenticacao/esqueci_senha">
                                             Esqueci minha senha
                                         </Link>
                                     </Button>
