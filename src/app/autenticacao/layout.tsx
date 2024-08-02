@@ -7,7 +7,9 @@ export default function AutenticacaoLayout({
 }>) {
     return (
         <div className="min-h-screen w-full">
-            <Logo className="absolute left-0 top-0 ml-6 mt-6" />
+            <div className="absolute flex w-full max-md:left-0 max-md:top-0 max-md:justify-center">
+                <Logo className="ml-6 mt-6" />
+            </div>
             {children}
         </div>
     )
