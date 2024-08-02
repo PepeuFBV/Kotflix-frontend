@@ -4,7 +4,6 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { Button } from '@/components/ui/button'
-import Link from 'next/link'
 import {
     Form,
     FormField,
@@ -42,8 +41,8 @@ const InputOTPForm = () => {
 
     const onSubmit = async () => {
         const answer = await sendCodeEmail()
-        if (!answer) {
-            router.push('/autenticacao/atualizar_senha')
+        if (answer) {
+            router.push('/autenticacao/esqueci_senha/atualizar_senha')
         } else {
             toast({
                 variant: 'destructive',
@@ -93,7 +92,7 @@ const InputOTPForm = () => {
                                     </InputOTPGroup>
                                 </InputOTP>
                             </FormControl>
-                            <FormDescription>
+                            <FormDescription className="text-xs">
                                 Coloque aqui o código de 6 digitos enviado ao
                                 seu email
                             </FormDescription>
@@ -101,11 +100,17 @@ const InputOTPForm = () => {
                         </FormItem>
                     )}
                 />
-                <div className="flex items-center space-x-2">
-                    <Button className="w-1/2 text-wrap" onClick={handleResend}>
+                <div className="flex items-center justify-center space-x-5 lg:space-x-2">
+                    <Button
+                        className="w-1/3 text-wrap py-6 text-xs md:w-1/2 md:py-0 md:text-sm"
+                        onClick={handleResend}
+                    >
                         Mandar código novamente
                     </Button>
-                    <Button className="w-1/2" onClick={onSubmit}>
+                    <Button
+                        className="w-1/3 py-6 text-xs md:w-1/2 md:py-0 md:text-sm"
+                        onClick={onSubmit}
+                    >
                         Próximo
                     </Button>
                 </div>
