@@ -9,7 +9,14 @@ const albertSans = Albert_Sans({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
     title: 'Kotflix',
-    description: 'Streaming service for all your favorite tv shows and movies',
+    description: 'Serviço de streaming de suas séries e filmes favoritos',
+    abstract:
+        'Serviço de streaming de suas séries e filmes favoritos, com uma vasta biblioteca de conteúdo, assista quando e onde quiser',
+    keywords: ['streaming', 'filmes', 'séries', 'kotflix'],
+    icons: {
+        icon: '/icons/icon.ico',
+        apple: '/icons/apple-touch-icon.png',
+    },
 }
 
 export default function RootLayout({
