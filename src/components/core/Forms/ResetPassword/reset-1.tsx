@@ -72,7 +72,12 @@ export default function ResetPassword1() {
                 <div className="grid grid-cols-2 gap-6 text-center">
                     <div className="flex flex-col items-center">
                         <Link href="/autenticacao/entrar" className="w-full">
-                            <Button variant="default" className="w-[80%]">
+                            {/* needs type of "button" to ignore ENTER key press */}
+                            <Button
+                                variant="default"
+                                type="button"
+                                className="w-[80%]"
+                            >
                                 Voltar
                             </Button>
                         </Link>

@@ -60,6 +60,7 @@ const InputOTPForm = () => {
             })
         } else {
             toast({
+                variant: 'destructive',
                 description: 'Erro ao enviar o código',
             })
         }
@@ -102,14 +103,15 @@ const InputOTPForm = () => {
                 />
                 <div className="flex items-center justify-center space-x-5 lg:space-x-2">
                     <Button
+                        type="button"
                         className="w-1/3 text-wrap py-6 text-xs md:w-1/2 md:py-0 md:text-sm"
                         onClick={handleResend}
                     >
                         Mandar código novamente
                     </Button>
                     <Button
+                        type="submit"
                         className="w-1/3 py-6 text-xs md:w-1/2 md:py-0 md:text-sm"
-                        onClick={onSubmit}
                     >
                         Próximo
                     </Button>
