@@ -1,0 +1,117 @@
+'use client'
+
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useForm } from 'react-hook-form'
+import { z } from 'zod'
+import { Button } from '@/components/ui/button'
+import Link from 'next/link'
+import {
+    Form,
+    FormField,
+    FormItem,
+    FormControl,
+    FormMessage,
+    FormDescription,
+} from '@/components/ui/form'
+import { toast } from '@/components/ui/use-toast'
+import {
+    InputOTP,
+    InputOTPGroup,
+    InputOTPSeparator,
+    InputOTPSlot,
+} from '@/components/ui/input-otp'
+import sendCodeEmail from '@/services/auth/send-code-email'
+import { useRouter } from 'next/navigation'
+import { sendEmailCode } from '@/services/auth/send-email-code'
+
+const FormSchema = z.object({
+    pin: z.string().min(6, {
+        message: 'Preencha com o código de 6 digitos',
+    }),
+})
+
+const InputOTPForm = () => {
+    const router = useRouter()
+
+    const form = useForm<z.infer<typeof FormSchema>>({
+        resolver: zodResolver(FormSchema),
+        defaultValues: {
+            pin: '',
+        },
+    })
+
+    const onSubmit = async () => {
+        const answer = await sendCodeEmail()
+        if (!answer) {
+            router.push('/autenticacao/atualizar_senha')
+        } else {
+            toast({
+                variant: 'destructive',
+                title: 'Erro',
+                description: 'Código inválido',
+            })
+        }
+    }
+
+    const handleResend = () => {
+        // TODO: change email to send here
+        if (sendEmailCode('email')) {
+            toast({
+                description: 'O código foi enviado para o seu email',
+            })
+        } else {
+            toast({
+                description: 'Erro ao enviar o código',
+            })
+        }
+    }
+
+    return (
+        <Form {...form}>
+            <form
+                onSubmit={form.handleSubmit(onSubmit)}
+                className="flex flex-col space-y-6"
+            >
+                <FormField
+                    control={form.control}
+                    name="pin"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormControl>
+                                <InputOTP maxLength={6} {...field}>
+                                    <InputOTPGroup className="w-full justify-center">
+                                        <InputOTPSlot index={0} />
+                                        <InputOTPSlot index={1} />
+                                        <InputOTPSlot index={2} />
+                                        <InputOTPSeparator />
+                                        <InputOTPSlot
+                                            index={3}
+                                            className="border-l"
+                                        />
+                                        <InputOTPSlot index={4} />
+                                        <InputOTPSlot index={5} />
+                                    </InputOTPGroup>
+                                </InputOTP>
+                            </FormControl>
+                            <FormDescription>
+                                Coloque aqui o código de 6 digitos enviado ao
+                                seu email
+                            </FormDescription>
+                            <FormMessage className="flex justify-center" />
+                        </FormItem>
+                    )}
+                />
+                <div className="flex items-center space-x-2">
+                    <Button className="w-1/2 text-wrap" onClick={handleResend}>
+                        Mandar código novamente
+                    </Button>
+                    <Button className="w-1/2" onClick={onSubmit}>
+                        Próximo
+                    </Button>
+                </div>
+            </form>
+        </Form>
+    )
+}
+
+export default InputOTPForm
