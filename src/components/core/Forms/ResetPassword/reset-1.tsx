@@ -71,13 +71,11 @@ export default function ResetPassword1() {
                 </div>
                 <div className="grid grid-cols-2 gap-6 text-center">
                     <div className="flex flex-col items-center">
-                        <Button
-                            type="button"
-                            variant="default"
-                            className="w-[80%]"
-                        >
-                            <Link href="/login">Voltar</Link>
-                        </Button>
+                        <Link href="/autenticacao/entrar" className="w-full">
+                            <Button variant="default" className="w-[80%]">
+                                Voltar
+                            </Button>
+                        </Link>
                     </div>
                     <div className="flex flex-col items-center">
                         <Button
