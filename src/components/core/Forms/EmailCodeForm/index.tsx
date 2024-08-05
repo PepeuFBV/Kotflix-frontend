@@ -64,17 +64,20 @@ const InputOTPForm = () => {
         }
     }
 
-    const handleResend = () => {
-        // TODO: change email to send here
-        if (sendEmailCode('email')) {
-            toast({
-                description: 'O código foi enviado para o seu email',
-            })
+    const handleResend = (email: string | null) => {
+        if (!email) {
+            router.push('/autenticacao/esqueci_senha')
         } else {
-            toast({
-                variant: 'destructive',
-                description: 'Erro ao enviar o código',
-            })
+            if (sendEmailCode(email)) {
+                toast({
+                    description: 'O código foi enviado para o seu email',
+                })
+            } else {
+                toast({
+                    variant: 'destructive',
+                    description: 'Erro ao enviar o código, tente novamente',
+                })
+            }
         }
     }
 
@@ -120,7 +123,7 @@ const InputOTPForm = () => {
                     <Button
                         type="button"
                         className="w-1/3 text-wrap py-6 text-xs md:w-1/2 md:py-0 md:text-sm"
-                        onClick={handleResend}
+                        onClick={() => handleResend(email)}
                     >
                         Mandar código novamente
                     </Button>
