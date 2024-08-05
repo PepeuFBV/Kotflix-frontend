@@ -64,7 +64,7 @@ const InputOTPForm = () => {
         }
     }
 
-    const handleResend = (email: string | null) => {
+    const onResend = (email?: string | null) => {
         if (!email) {
             router.push('/autenticacao/esqueci_senha')
         } else {
@@ -123,7 +123,7 @@ const InputOTPForm = () => {
                     <Button
                         type="button"
                         className="w-1/3 text-wrap py-6 text-xs md:w-1/2 md:py-0 md:text-sm"
-                        onClick={() => handleResend(email)}
+                        onClick={() => onResend(email)}
                     >
                         Mandar código novamente
                     </Button>

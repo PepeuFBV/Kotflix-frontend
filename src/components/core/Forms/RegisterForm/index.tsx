@@ -14,15 +14,19 @@ import { useForm } from 'react-hook-form'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/use-toast'
-import register from '@/services/auth/register'
 import Link from 'next/link'
+import UserExists from '@/services/auth/user-exists'
 
 const schema = z
     .object({
         email: z.string().email(),
-        password1: z.string().min(8, {
-            message: 'Senha deve ter no mínimo 8 caracteres',
-        }),
+        password1: z
+            .string()
+            .min(8, { message: 'Senha deve ter no mínimo 8 caracteres' })
+            .regex(/[!@#$%^&*\\(),.?":{}|<>]/, {
+                message: 'Senha deve ter no mínimo 1 caractere especial',
+            })
+            .regex(/\d/, { message: 'Senha deve ter no mínimo 1 número' }),
         password2: z.string(),
     })
     .superRefine(({ password2, password1 }, ctx) => {
@@ -49,17 +53,18 @@ const RegisterForm = () => {
 
     const onSubmit = async (values: any) => {
         try {
-            const response = await register(values.email, values.password1)
+            const response = await UserExists(values.email)
+            // check if email is already in use
             if (response) {
-                toast({
-                    title: 'Sucesso',
-                    description: 'Conta criada com sucesso',
-                })
-                router.push('/success') // Redirect to a success page or any other page
+                const email = values.email
+                const password = values.password1
+                router.push(
+                    `/autenticacao/cadastrar_se/codigo?email=${email}&password=${password}`
+                )
             } else {
                 toast({
                     title: 'Erro',
-                    description: 'Erro ao criar conta',
+                    description: 'Erro ao criar conta, email já em uso',
                 })
             }
         } catch (error) {
@@ -75,7 +80,7 @@ const RegisterForm = () => {
         <Form {...form}>
             <form
                 onSubmit={form.handleSubmit(onSubmit)}
-                className="flex w-[77%] flex-col space-y-5 md:w-[60%] lg:w-[45]"
+                className="flex w-[77%] flex-col space-y-5 md:w-[60%] lg:w-[45%]"
             >
                 <div className="flex w-full flex-col space-y-5">
                     <FormField

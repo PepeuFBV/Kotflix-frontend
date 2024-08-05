@@ -50,7 +50,7 @@ const LoginForm = () => {
         <Form {...form}>
             <form
                 onSubmit={form.handleSubmit(onSubmit)}
-                className="flex w-[77%] flex-col space-y-5 md:w-[60%] lg:w-[45]"
+                className="flex w-[77%] flex-col space-y-5 md:w-[60%] lg:w-[45%]"
             >
                 <div className="flex w-full flex-col space-y-5">
                     <FormField
