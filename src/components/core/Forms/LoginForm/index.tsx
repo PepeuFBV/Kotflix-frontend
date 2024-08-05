@@ -87,12 +87,12 @@ const LoginForm = () => {
                                     <FormMessage className="ml-2" />
                                 </FormItem>
                                 <div className="flex justify-between">
-                                    <div className="flex space-x-1">
+                                    <label className="flex cursor-pointer space-x-1">
                                         <Checkbox className="ml-1" />
                                         <p className="text-xs">
                                             Lembrar de mim
                                         </p>
-                                    </div>
+                                    </label>
                                     <Button
                                         variant="link"
                                         className="m-0 mr-1 items-start p-0"
@@ -111,15 +111,18 @@ const LoginForm = () => {
                         <p className="mb-[0.1rem] text-xs">
                             Não tem uma conta?
                         </p>
-                        <Button
-                            variant="default"
-                            type="button"
+                        <Link
+                            href="/autenticacao/cadastrar_se"
                             className="w-[80%]"
                         >
-                            <Link href="/autenticacao/cadastrar_se">
+                            <Button
+                                variant="default"
+                                type="button"
+                                className="w-full"
+                            >
                                 Criar conta
-                            </Link>
-                        </Button>
+                            </Button>
+                        </Link>
                     </div>
                     <div className="flex flex-col items-center">
                         <p className="invisible mb-[0.1rem] text-xs">
