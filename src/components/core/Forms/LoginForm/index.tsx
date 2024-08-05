@@ -3,7 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
-import { login } from '@/services/auth/login'
+import login from '@/services/auth/login'
 import { Input } from '@/components/ui/input'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Button } from '@/components/ui/button'
@@ -35,8 +35,8 @@ const LoginForm = () => {
     })
 
     // calls the api request to login
-    function onSubmit(values: z.infer<typeof schema>) {
-        if (login(values.email, values.password)) {
+    async function onSubmit(values: z.infer<typeof schema>) {
+        if (await login(values.email, values.password)) {
             // take user to the dashboard
         } else {
             toast({
@@ -50,7 +50,7 @@ const LoginForm = () => {
         <Form {...form}>
             <form
                 onSubmit={form.handleSubmit(onSubmit)}
-                className="flex w-[77%] flex-col space-y-5 md:w-[60%] lg:w-[45%]"
+                className="flex w-[77%] flex-col space-y-5 md:w-[60%] lg:w-[45]"
             >
                 <div className="flex w-full flex-col space-y-5">
                     <FormField
@@ -111,7 +111,11 @@ const LoginForm = () => {
                         <p className="mb-[0.1rem] text-xs">
                             Não tem uma conta?
                         </p>
-                        <Button variant="default" className="w-[80%]">
+                        <Button
+                            variant="default"
+                            type="button"
+                            className="w-[80%]"
+                        >
                             <Link href="/autenticacao/cadastrar_se">
                                 Criar conta
                             </Link>
