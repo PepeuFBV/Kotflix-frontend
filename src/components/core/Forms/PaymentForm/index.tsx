@@ -3,7 +3,6 @@
 import {
     Form,
     FormControl,
-    FormDescription,
     FormField,
     FormItem,
     FormMessage,
@@ -22,9 +21,9 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
-import { Country } from './countries'
 import { countries } from './countries'
-import { useState } from 'react'
+import Link from 'next/link'
+import path from 'path'
 
 type PaymentMethod = {
     cardName: string
@@ -36,38 +35,48 @@ type PaymentMethod = {
     cpf: string
 }
 
-const schema = z.object({
-    cardName: z.string().min(1, { message: 'Nome do cartão inválido' }),
-    cardNumber: z.string().min(1, { message: 'Número do cartão inválido' }),
-    cardExpirationMonth: z
-        .string()
-        .min(1, { message: 'Data de expiração inválida' })
-        .max(2, { message: 'Data de expiração inválida' }),
-    cardExpirationYear: z
-        .string()
-        .min(1, { message: 'Data de expiração inválida' })
-        .max(2, { message: 'Data de expiração inválida' }),
-    cardCVV: z.string().min(1, { message: 'CVV inválido' }),
-    country: z.string().min(1, { message: 'País inválido' }),
-    cpf: z.string().min(11, { message: 'CPF inválido' }),
-})
+const schema = z
+    .object({
+        cardName: z
+            .string({ message: 'Insira um nome' })
+            .min(5, { message: 'Nome do cartão inválido' }),
+        cardNumber: z.coerce.number({ message: 'Número de cartão inválido' }),
+        cardExpirationMonth: z.coerce
+            .number({ message: 'Data de expiração inválida' })
+            .min(2, { message: 'Data de expiração inválida' }),
+        cardExpirationYear: z.coerce
+            .number({ message: 'Data de expiração inválida' })
+            .min(2, { message: 'Data de expiração inválida' }),
+        cardCVV: z.coerce
+            .number({ message: 'CVV inválido' })
+            .min(3, { message: 'CVV inválido' }),
+        country: z.string({ message: 'Selecione um país' }),
+        cpf: z.coerce
+            .number({ message: 'CPF inválido' })
+            .min(11, { message: 'CPF inválido' }),
+    })
+    .superRefine(({ cardExpirationMonth, cardExpirationYear }, ctx) => {
+        if (cardExpirationMonth > 12 || cardExpirationMonth < 1) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: 'Mês inválido',
+                path: ['cardExpirationMonth'],
+            })
+        }
+        if (cardExpirationYear < 21) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: 'Ano inválido',
+                path: ['cardExpirationYear'],
+            })
+        }
+    })
 
 const PaymentForm = () => {
     const router = useRouter()
 
-    const [selectedCountry, setSelectedCountry] = useState('')
-
     const form = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
-        defaultValues: {
-            cardName: '',
-            cardNumber: '',
-            cardExpirationMonth: '',
-            cardExpirationYear: '',
-            cardCVV: '',
-            country: '',
-            cpf: '',
-        },
     })
 
     async function onSubmit(values: z.infer<typeof schema>) {
@@ -85,7 +94,7 @@ const PaymentForm = () => {
         <Form {...form}>
             <form
                 onSubmit={form.handleSubmit(onSubmit)}
-                className="flex w-[77%] flex-col space-y-5 md:w-[60%] lg:w-[35%]"
+                className="flex w-[77%] flex-col space-y-8 md:w-[60%] lg:w-[35%]"
             >
                 <div className="flex w-full flex-col space-y-2">
                     <FormField
@@ -117,52 +126,60 @@ const PaymentForm = () => {
                                         {...field}
                                     />
                                 </FormControl>
-                                <FormMessage className="ml-2" />
+                                <FormMessage className="ml-2" {...field} />
                             </FormItem>
                         )}
                     />
-                    <div className="flex space-x-1">
-                        <FormField
-                            control={form.control}
-                            name="cardExpirationMonth"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormControl>
-                                        <Input
-                                            type="text"
-                                            id="cardExpirationMonth"
-                                            placeholder="MM"
-                                            maxLength={2}
+                    <div className="flex w-full space-x-1">
+                        <div className="flex w-[85%] space-x-1">
+                            <FormField
+                                control={form.control}
+                                name="cardExpirationMonth"
+                                render={({ field }) => (
+                                    <FormItem className="w-full">
+                                        <FormControl>
+                                            <Input
+                                                type="text"
+                                                id="cardExpirationMonth"
+                                                placeholder="MM"
+                                                maxLength={2}
+                                                {...field}
+                                            />
+                                        </FormControl>
+                                        <FormMessage
+                                            className="ml-2"
                                             {...field}
                                         />
-                                    </FormControl>
-                                    <FormMessage className="ml-2" />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="cardExpirationYear"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormControl>
-                                        <Input
-                                            type="text"
-                                            id="cardExpirationYear"
-                                            placeholder="YY"
-                                            maxLength={2}
+                                    </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name="cardExpirationYear"
+                                render={({ field }) => (
+                                    <FormItem className="w-full">
+                                        <FormControl>
+                                            <Input
+                                                type="text"
+                                                id="cardExpirationYear"
+                                                placeholder="YY"
+                                                maxLength={2}
+                                                {...field}
+                                            />
+                                        </FormControl>
+                                        <FormMessage
+                                            className="ml-2"
                                             {...field}
                                         />
-                                    </FormControl>
-                                    <FormMessage className="ml-2" />
-                                </FormItem>
-                            )}
-                        />
+                                    </FormItem>
+                                )}
+                            />
+                        </div>
                         <FormField
                             control={form.control}
                             name="cardCVV"
                             render={({ field }) => (
-                                <FormItem>
+                                <FormItem className="w-[15%]">
                                     <FormControl>
                                         <Input
                                             type="password"
@@ -172,7 +189,7 @@ const PaymentForm = () => {
                                             {...field}
                                         />
                                     </FormControl>
-                                    <FormMessage className="ml-2" />
+                                    <FormMessage className="ml-2" {...field} />
                                 </FormItem>
                             )}
                         />
@@ -183,24 +200,24 @@ const PaymentForm = () => {
                             name="country"
                             render={({ field }) => (
                                 <FormItem className="w-1/2">
-                                    <FormControl>
-                                        <Select>
+                                    <Select onValueChange={field.onChange}>
+                                        <FormControl>
                                             <SelectTrigger>
                                                 <SelectValue placeholder="País" />
                                             </SelectTrigger>
-                                            <SelectContent>
-                                                {countries.map((country) => (
-                                                    <SelectItem
-                                                        key={country.val}
-                                                        value={country.val}
-                                                    >
-                                                        {country.name}
-                                                    </SelectItem>
-                                                ))}
-                                            </SelectContent>
-                                        </Select>
-                                    </FormControl>
-                                    <FormMessage className="ml-2" />
+                                        </FormControl>
+                                        <SelectContent>
+                                            {countries.map((country) => (
+                                                <SelectItem
+                                                    key={country.val}
+                                                    value={country.val}
+                                                >
+                                                    {country.name}
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                    <FormMessage className="ml-2" {...field} />
                                 </FormItem>
                             )}
                         />
@@ -218,17 +235,23 @@ const PaymentForm = () => {
                                             {...field}
                                         />
                                     </FormControl>
-                                    <FormMessage className="ml-2" />
+                                    <FormMessage className="ml-2" {...field} />
                                 </FormItem>
                             )}
                         />
                     </div>
                 </div>
                 <div className="flex w-full space-x-3 md:space-x-9">
-                    <Button type="button" variant="outline" className="w-full">
-                        Voltar
-                    </Button>
-                    <Button type="submit" variant="default" className="w-full">
+                    <Link href="/autenticacao/entrar" className="w-full">
+                        <Button
+                            type="button"
+                            className="w-full"
+                            variant="outline"
+                        >
+                            Voltar
+                        </Button>
+                    </Link>
+                    <Button type="submit" variant="default" className="w-[95%]">
                         Continuar
                     </Button>
                 </div>
