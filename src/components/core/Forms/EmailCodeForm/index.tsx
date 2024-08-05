@@ -119,7 +119,7 @@ const InputOTPForm = () => {
                         </FormItem>
                     )}
                 />
-                <div className="flex items-center justify-center space-x-5 lg:space-x-2">
+                <div className="flex items-center justify-center space-x-7 lg:space-x-12">
                     <Button
                         type="button"
                         className="w-1/3 text-wrap py-6 text-xs md:w-1/2 md:py-0 md:text-sm"
@@ -132,6 +132,18 @@ const InputOTPForm = () => {
                         className="w-1/3 py-6 text-xs md:w-1/2 md:py-0 md:text-sm"
                     >
                         Próximo
+                    </Button>
+                </div>
+                <div className="flex w-full items-center justify-center">
+                    <Button
+                        type="button"
+                        variant="outline"
+                        className="w-1/3 py-6 text-xs md:text-sm"
+                        onClick={() =>
+                            router.push('/autenticacao/esqueci_senha')
+                        }
+                    >
+                        Cancelar
                     </Button>
                 </div>
             </form>
