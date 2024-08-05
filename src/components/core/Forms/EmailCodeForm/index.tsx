@@ -20,8 +20,9 @@ import {
     InputOTPSlot,
 } from '@/components/ui/input-otp'
 import sendCodeEmail from '@/services/auth/send-code-email'
-import { useRouter } from 'next/navigation'
-import { sendEmailCode } from '@/services/auth/send-email-code'
+import { useRouter, useSearchParams } from 'next/navigation'
+import sendEmailCode from '@/services/auth/send-email-code'
+import { useEffect } from 'react'
 
 const FormSchema = z.object({
     pin: z.string().min(6, {
@@ -31,6 +32,14 @@ const FormSchema = z.object({
 
 const InputOTPForm = () => {
     const router = useRouter()
+    const searchParams = useSearchParams()
+    const email = searchParams.get('email')
+
+    useEffect(() => {
+        if (!email) {
+            router.push('/autenticacao/esqueci_senha')
+        }
+    }, [email])
 
     const form = useForm<z.infer<typeof FormSchema>>({
         resolver: zodResolver(FormSchema),
@@ -42,7 +51,10 @@ const InputOTPForm = () => {
     const onSubmit = async () => {
         const answer = await sendCodeEmail()
         if (answer) {
-            router.push('/autenticacao/esqueci_senha/atualizar_senha')
+            const code = form.getValues().pin
+            router.push(
+                `/autenticacao/esqueci_senha/atualizar_senha?email=${email}&code=${code}`
+            )
         } else {
             toast({
                 variant: 'destructive',
@@ -94,8 +106,11 @@ const InputOTPForm = () => {
                                 </InputOTP>
                             </FormControl>
                             <FormDescription className="text-xs">
-                                Coloque aqui o código de 6 digitos enviado ao
-                                seu email
+                                <p>
+                                    Coloque aqui o código de 6 digitos enviado
+                                    ao seu email
+                                </p>
+                                <p className="text-center">{email}</p>
                             </FormDescription>
                             <FormMessage className="flex justify-center" />
                         </FormItem>

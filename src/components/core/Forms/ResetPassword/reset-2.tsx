@@ -1,6 +1,6 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { Input } from '@/components/ui/input'
@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/form'
 import { toast } from '@/components/ui/use-toast'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useEffect, useState } from 'react'
 
 const schema = z
     .object({
@@ -36,6 +37,15 @@ const schema = z
 
 const ResetPassword2 = () => {
     const router = useRouter()
+    const searchParams = useSearchParams()
+    const email = searchParams.get('email')
+    const code = searchParams.get('code')
+
+    useEffect(() => {
+        if (!email || !code) {
+            router.push('/autenticacao/esqueci_senha')
+        }
+    }, [email])
 
     const form = useForm({
         resolver: zodResolver(schema),
@@ -48,9 +58,13 @@ const ResetPassword2 = () => {
     const onSubmit = (values: any) => {
         toast({
             title: 'Sucesso',
-            description: 'Senha atualizada com sucesso',
+            description: 'Senha atualizada com sucesso, redirecionando...',
         })
-        // send new password to server
+        // make 5s delay to show toast
+        setTimeout(() => {
+            // send new password to server
+            router.push('/autenticacao/entrar')
+        }, 5000)
     }
 
     return (
@@ -99,11 +113,13 @@ const ResetPassword2 = () => {
                 </div>
                 <div className="grid grid-cols-2 gap-9 text-center md:gap-14 lg:gap-20">
                     <Link href="/autenticacao/esqueci_senha" className="w-full">
-                        <Button type="button" variant="default">
+                        <Button type="button" variant="outline">
                             Cancelar
                         </Button>
                     </Link>
-                    <Button type="submit">Atualizar</Button>
+                    <Button type="submit" variant="default">
+                        Atualizar
+                    </Button>
                 </div>
             </form>
         </Form>

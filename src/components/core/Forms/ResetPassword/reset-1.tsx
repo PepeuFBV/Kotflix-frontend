@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
-import { sendEmailCode } from '@/services/auth/send-email-code'
+import sendEmailCode from '@/services/auth/send-email-code'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
@@ -14,6 +14,7 @@ import {
     FormItem,
     FormControl,
     FormMessage,
+    FormDescription,
 } from '@/components/ui/form'
 import { toast } from '@/components/ui/use-toast'
 
@@ -33,14 +34,27 @@ export default function ResetPassword1() {
         },
     })
 
-    const onSubmit = (values: z.infer<typeof schema>) => {
-        if (sendEmailCode(values.email)) {
-            router.push('/autenticacao/esqueci_senha/codigo')
-        } else {
+    const onSubmit = async (values: z.infer<typeof schema>) => {
+        try {
+            const response = await sendEmailCode(values.email)
+            if (response) {
+                const encodedEmail = encodeURIComponent(values.email)
+                router.push(
+                    `/autenticacao/esqueci_senha/codigo?email=${encodedEmail}`
+                )
+            } else {
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Email inválido',
+                })
+            }
+        } catch (error) {
             toast({
                 variant: 'destructive',
                 title: 'Erro',
-                description: 'Email inválido',
+                description:
+                    'Ocorreu um erro na comunicação com o servidor ao enviar o email',
             })
         }
     }
@@ -65,6 +79,10 @@ export default function ResetPassword1() {
                                     />
                                 </FormControl>
                                 <FormMessage className="ml-2" {...field} />
+                                <FormDescription className="px-2">
+                                    Insira o email cadastrado para que possamos
+                                    enviar um código de recuperação
+                                </FormDescription>
                             </FormItem>
                         )}
                     />
@@ -72,9 +90,8 @@ export default function ResetPassword1() {
                 <div className="grid grid-cols-2 gap-6 text-center">
                     <div className="flex flex-col items-center">
                         <Link href="/autenticacao/entrar" className="w-full">
-                            {/* needs type of "button" to ignore ENTER key press */}
                             <Button
-                                variant="default"
+                                variant="outline"
                                 type="button"
                                 className="w-[80%]"
                             >
@@ -88,7 +105,7 @@ export default function ResetPassword1() {
                             variant="default"
                             className="w-[80%]"
                         >
-                            Enviar
+                            Enviar código
                         </Button>
                     </div>
                 </div>

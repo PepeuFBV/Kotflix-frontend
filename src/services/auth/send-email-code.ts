@@ -1,4 +1,10 @@
 export default function sendEmailCode(email: string) {
-    // TODO: Implementar envio de código ao email
     return true
+    return fetch('http://localhost:8080/api/auth/send-email-code', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email }),
+    })
 }

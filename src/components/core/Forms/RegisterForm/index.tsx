@@ -15,6 +15,7 @@ import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/use-toast'
 import register from '@/services/auth/register'
+import Link from 'next/link'
 
 const schema = z
     .object({
@@ -129,9 +130,11 @@ const RegisterForm = () => {
                     </div>
                 </div>
                 <div className="flex w-full items-center justify-center space-x-12">
-                    <Button type="button" variant="ghost">
-                        Cancelar
-                    </Button>
+                    <Link href="/autenticacao/entrar">
+                        <Button type="button" variant="outline">
+                            Cancelar
+                        </Button>
+                    </Link>
                     <Button type="submit" variant="default">
                         Cadastrar
                     </Button>
