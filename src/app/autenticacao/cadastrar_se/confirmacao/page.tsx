@@ -1,0 +1,84 @@
+'use client'
+
+import { Button } from '@/components/ui/button'
+import { useRouter, useSearchParams } from 'next/navigation'
+import login from '@/services/auth/login'
+import { useEffect } from 'react'
+import { toast } from '@/components/ui/use-toast'
+
+export default function Confirmacao() {
+    const router = useRouter()
+    const searchParams = useSearchParams()
+    const email = searchParams.get('email')
+    const password = searchParams.get('password')
+
+    // useEffect(() => {
+    //     if (!email || !password) {
+    //         router.push('/autenticacao/cadastrar_se')
+    //     }
+    // }, [email, password])
+
+    const onClick = async () => {
+        if (!email || !password) {
+            toast({
+                variant: 'destructive',
+                title: 'Erro',
+                description: 'Ocorreu um erro',
+            })
+            setTimeout(() => {
+                router.push('/dashboard')
+            }, 3000)
+        }
+        try {
+            if (email && password) {
+                const response = await login(email, password)
+                if (response.ok) {
+                    toast({
+                        title: 'Sucesso',
+                        description: 'Login realizado com sucesso',
+                    })
+                    setTimeout(() => {
+                        router.push('/dashboard')
+                    }, 3000)
+                }
+            }
+            toast({
+                title: 'Erro',
+                description: 'Ocorreu um erro',
+            })
+            setTimeout(() => {
+                router.push('/dashboard')
+            }, 3000)
+        } catch (error) {
+            toast({
+                variant: 'destructive',
+                title: 'Erro',
+                description: 'Ocorreu um erro',
+            })
+            setTimeout(() => {
+                router.push('/dashboard')
+            }, 3000)
+        }
+    }
+
+    return (
+        <div className="flex min-h-screen w-full flex-col items-center justify-center space-y-8">
+            <div className="flex flex-col px-2 text-center md:px-0">
+                <h1 className="text-3xl md:text-4xl">
+                    Tudo pronto! Agora é só aproveitar
+                </h1>
+                <h2 className="text-base md:text-lg">
+                    Entre na sua conta e explore o catálogo
+                </h2>
+            </div>
+            <Button
+                variant="default"
+                size="lg"
+                className="cursor-pointer text-lg shadow-none transition-shadow duration-300 hover:shadow-lg hover:shadow-primary"
+                onClick={() => onClick()}
+            >
+                Entrar
+            </Button>
+        </div>
+    )
+}

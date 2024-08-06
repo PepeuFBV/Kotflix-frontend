@@ -15,7 +15,7 @@ import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/use-toast'
 import Link from 'next/link'
-import UserExists from '@/services/auth/user-exists'
+import userExists from '@/services/auth/user-exists'
 
 const schema = z
     .object({
@@ -53,9 +53,9 @@ const RegisterForm = () => {
 
     const onSubmit = async (values: any) => {
         try {
-            const response = await UserExists(values.email)
-            // check if email is already in use
-            if (response) {
+            const response = await userExists(values.email)
+            if (response.status === 404) {
+                // 404 means email is not in use
                 const email = values.email
                 const password = values.password1
                 router.push(

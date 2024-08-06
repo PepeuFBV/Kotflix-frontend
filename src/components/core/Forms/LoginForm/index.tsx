@@ -16,6 +16,7 @@ import {
     FormMessage,
 } from '@/components/ui/form'
 import { toast } from '@/components/ui/use-toast'
+import { useRouter } from 'next/navigation'
 
 const schema = z.object({
     email: z
@@ -25,6 +26,8 @@ const schema = z.object({
 })
 
 const LoginForm = () => {
+    const router = useRouter()
+
     const form = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         defaultValues: {
@@ -36,12 +39,27 @@ const LoginForm = () => {
 
     // calls the api request to login
     async function onSubmit(values: z.infer<typeof schema>) {
-        if (await login(values.email, values.password)) {
-            // take user to the dashboard
-        } else {
+        try {
+            const response = await login(values.email, values.password)
+            if (response) {
+                toast({
+                    title: 'Sucesso',
+                    description: 'Login efetuado com sucesso',
+                })
+                setTimeout(() => {
+                    router.push('/dashboard')
+                }, 3000)
+            } else {
+                toast({
+                    title: 'Erro',
+                    description: 'Email ou senha inválidos',
+                })
+            }
+        } catch (error) {
+            console.log(error)
             toast({
-                title: 'Erro ao fazer login',
-                description: 'Email ou senha incorretos, tente novamente',
+                title: 'Erro',
+                description: 'Ocorreu um erro ao tentar fazer login',
             })
         }
     }

@@ -19,9 +19,9 @@ import {
     InputOTPSeparator,
     InputOTPSlot,
 } from '@/components/ui/input-otp'
-import sendCodeEmail from '@/services/auth/send-code-email'
+import createCode from '@/services/auth/create-code'
 import { useRouter, useSearchParams } from 'next/navigation'
-import sendEmailCode from '@/services/auth/send-email-code'
+import sendCode from '@/services/auth/send-code'
 import { useEffect } from 'react'
 
 const FormSchema = z.object({
@@ -49,26 +49,50 @@ const InputOTPForm = () => {
     })
 
     const onSubmit = async () => {
-        const answer = await sendCodeEmail()
-        if (answer) {
-            const code = form.getValues().pin
-            router.push(
-                `/autenticacao/esqueci_senha/atualizar_senha?email=${email}&code=${code}`
-            )
-        } else {
+        const code = form.getValues().pin
+        if (!email) {
             toast({
                 variant: 'destructive',
                 title: 'Erro',
-                description: 'Código inválido',
+                description: 'Ocorreu um erro, tente novamente',
             })
+            setTimeout(() => {
+                router.push('/autenticacao/esqueci_senha')
+            }, 3000)
+        } else {
+            const answer = await sendCode(email, code)
+            if (answer) {
+                const code = form.getValues().pin
+                toast({
+                    description: 'Código correto',
+                })
+                setTimeout(() => {
+                    router.push(
+                        `/autenticacao/esqueci_senha/atualizar_senha?email=${email}&code=${code}`
+                    )
+                }, 3000)
+            } else {
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Código inválido',
+                })
+            }
         }
     }
 
     const onResend = (email?: string | null) => {
         if (!email) {
-            router.push('/autenticacao/esqueci_senha')
+            toast({
+                variant: 'destructive',
+                description: 'Erro ao enviar o código, tente novamente',
+            })
+            setTimeout(() => {
+                // send new password to server
+                router.push('/autenticacao/esqueci_senha')
+            }, 3000)
         } else {
-            if (sendEmailCode(email)) {
+            if (createCode(email)) {
                 toast({
                     description: 'O código foi enviado para o seu email',
                 })

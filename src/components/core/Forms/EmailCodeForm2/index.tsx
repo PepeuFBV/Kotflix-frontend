@@ -22,6 +22,7 @@ import {
 import sendNewAccountCode from '@/services/auth/send-new-account-code'
 import { useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
+import sendCode from '@/services/auth/send-code'
 
 const FormSchema = z.object({
     pin: z.string().min(6, {
@@ -49,16 +50,33 @@ const EmailCodeForm2 = () => {
     })
 
     const onSubmit = async () => {
-        // TODO: fix this bullshit, this should check with the server on a temporary account
+        // TODO: fix this bullshit, this should check with the server on the code atribute
         const answer = await sendNewAccountCode()
-        if (answer) {
-            router.push(
-                `/autenticacao/cadastrar_se/pagamento?email=${email}&password=${password}`
-            )
+        if (answer && email) {
+            const code = form.getValues().pin
+            const response = await sendCode(email, code)
+            if (response) {
+                toast({
+                    title: 'Sucesso',
+                    description: 'Código verificado',
+                })
+                setTimeout(() => {
+                    // send new password to server
+                    router.push(
+                        `/autenticacao/cadastrar_se/pagamento?email=${email}&password=${password}`
+                    )
+                }, 3000)
+            } else {
+                toast({
+                    variant: 'destructive',
+                    description: 'Código inválido, tente novamente',
+                })
+            }
         } else {
             toast({
                 variant: 'destructive',
-                description: 'Código inválido',
+                description:
+                    'Código não pode ser enviado ao servidor, tente novamente',
             })
         }
     }

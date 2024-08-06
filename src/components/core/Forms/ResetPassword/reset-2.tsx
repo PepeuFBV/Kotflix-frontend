@@ -17,12 +17,17 @@ import {
 import { toast } from '@/components/ui/use-toast'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect } from 'react'
+import changePassword from '@/services/auth/change-password'
 
 const schema = z
     .object({
-        password1: z.string().min(8, {
-            message: 'Senha deve ter no mínimo 8 caracteres',
-        }),
+        password1: z
+            .string()
+            .min(8, { message: 'Senha deve ter no mínimo 8 caracteres' })
+            .regex(/[!@#$%^&*\\(),.?":{}|<>]/, {
+                message: 'Senha deve ter no mínimo 1 caractere especial',
+            })
+            .regex(/\d/, { message: 'Senha deve ter no mínimo 1 número' }),
         password2: z.string(),
     })
     .superRefine(({ password2, password1 }, ctx) => {
@@ -55,16 +60,33 @@ const ResetPassword2 = () => {
         },
     })
 
-    const onSubmit = (values: any) => {
-        toast({
-            title: 'Sucesso',
-            description: 'Senha atualizada com sucesso, redirecionando...',
-        })
-        // make 5s delay to show toast
-        setTimeout(() => {
-            // send new password to server
-            router.push('/autenticacao/entrar')
-        }, 5000)
+    const onSubmit = async (values: z.infer<typeof schema>) => {
+        if (!email || !code) {
+            toast({
+                title: 'Erro',
+                description: 'Ocorreu um erro, tente novamente',
+            })
+            setTimeout(() => {
+                router.push('/autenticacao/esqueci_senha')
+            })
+        } else {
+            const response = await changePassword(email, code, values.password1)
+            if (response.ok) {
+                toast({
+                    title: 'Sucesso',
+                    description:
+                        'Senha atualizada com sucesso, redirecionando...',
+                })
+                setTimeout(() => {
+                    router.push('/autenticacao/entrar')
+                }, 3000)
+            } else {
+                toast({
+                    title: 'Erro',
+                    description: 'Ocorreu um erro, tente novamente',
+                })
+            }
+        }
     }
 
     return (

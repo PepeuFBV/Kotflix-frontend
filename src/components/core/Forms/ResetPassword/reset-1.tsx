@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
-import sendEmailCode from '@/services/auth/send-email-code'
+import createCode from '@/services/auth/create-code'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
@@ -17,6 +17,7 @@ import {
     FormDescription,
 } from '@/components/ui/form'
 import { toast } from '@/components/ui/use-toast'
+import userExists from '@/services/auth/user-exists'
 
 const schema = z.object({
     email: z
@@ -36,15 +37,30 @@ export default function ResetPassword1() {
 
     const onSubmit = async (values: z.infer<typeof schema>) => {
         try {
-            const response = await sendEmailCode(values.email)
-            if (response) {
-                const encodedEmail = encodeURIComponent(values.email)
-                router.push(
-                    `/autenticacao/esqueci_senha/codigo?email=${encodedEmail}`
-                )
+            const responseEmailExists = await userExists(values.email)
+            const response = await createCode(values.email)
+            if (responseEmailExists.ok) {
+                if (!response) {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description:
+                            'Ocorreu um erro na comunicação com o servidor ao enviar o email, tente novamente',
+                    })
+                    return
+                } else {
+                    toast({
+                        title: 'Sucesso',
+                        description: 'Email enviado com sucesso',
+                    })
+                    setTimeout(() => {
+                        router.push(
+                            `/autenticacao/esqueci_senha/codigo?email=${values.email}`
+                        )
+                    }, 3000)
+                }
             } else {
                 toast({
-                    variant: 'destructive',
                     title: 'Erro',
                     description: 'Email inválido',
                 })
