@@ -63,7 +63,7 @@ export default function Confirmacao() {
 
     return (
         <div className="flex min-h-screen w-full flex-col items-center justify-center">
-            <Steps current={3} size="small" className="mb-16" />
+            <Steps current={3} size="small" className="absolute mb-[33rem]" />
             <div className="flex flex-col space-y-8">
                 <div className="flex flex-col px-2 text-center md:px-0">
                     <h1 className="text-3xl md:text-4xl">

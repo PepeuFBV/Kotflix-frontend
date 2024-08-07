@@ -4,7 +4,7 @@ import { Steps } from '@/components/ui/steps'
 export default function Codigo() {
     return (
         <div className="flex min-h-screen w-full flex-col items-center justify-center">
-            <Steps current={2} size="small" className="mb-16" />
+            <Steps current={2} size="small" className="absolute mb-[33rem]" />
             <div className="flex flex-col space-y-6">
                 <p className="text-center text-2xl lg:text-4xl">
                     Insira o código

@@ -4,7 +4,7 @@ import { Steps } from '@/components/ui/steps'
 export default function CadastrarSe() {
     return (
         <div className="flex min-h-screen w-full flex-col items-center justify-center">
-            <Steps current={1} size="small" className="mb-16" />
+            <Steps current={1} size="small" className="absolute mb-[33rem]" />
             <div className="flex h-full w-full flex-col items-center justify-center space-y-9">
                 <div className="flex flex-col items-center px-8 md:px-0">
                     <p className="text-sm md:self-start md:text-base">
