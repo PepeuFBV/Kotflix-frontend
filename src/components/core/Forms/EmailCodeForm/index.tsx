@@ -23,6 +23,7 @@ import createCode from '@/services/auth/create-code'
 import { useRouter, useSearchParams } from 'next/navigation'
 import sendCode from '@/services/auth/send-code'
 import { useEffect } from 'react'
+import { motion } from 'framer-motion'
 
 const FormSchema = z.object({
     pin: z.string().min(6, {
@@ -144,25 +145,37 @@ const InputOTPForm = () => {
                     )}
                 />
                 <div className="flex items-center justify-center space-x-7 lg:space-x-12">
-                    <Button
-                        type="button"
-                        className="w-1/3 text-wrap py-6 text-xs md:w-1/2 md:py-0 md:text-sm"
-                        onClick={() => onResend(email)}
+                    <motion.div
+                        className="w-1/3 py-6 md:w-1/2 md:py-0"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 1 }}
                     >
-                        Mandar código novamente
-                    </Button>
-                    <Button
-                        type="submit"
-                        className="w-1/3 py-6 text-xs md:w-1/2 md:py-0 md:text-sm"
+                        <Button
+                            type="button"
+                            className="w-full text-wrap text-xs md:text-sm"
+                            onClick={() => onResend(email)}
+                        >
+                            Mandar código novamente
+                        </Button>
+                    </motion.div>
+                    <motion.div
+                        className="w-1/3 py-6 md:w-1/2 md:py-0"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 1 }}
                     >
-                        Próximo
-                    </Button>
+                        <Button
+                            type="submit"
+                            className="w-full text-xs md:text-sm"
+                        >
+                            Próximo
+                        </Button>
+                    </motion.div>
                 </div>
                 <div className="flex w-full items-center justify-center">
                     <Button
                         type="button"
                         variant="outline"
-                        className="w-1/3 py-6 text-xs md:text-sm"
+                        className="w-1/3 py-5 text-xs md:text-sm"
                         onClick={() =>
                             router.push('/autenticacao/esqueci_senha')
                         }
