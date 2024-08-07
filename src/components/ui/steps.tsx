@@ -51,7 +51,16 @@ const Steps = React.forwardRef<
                                     : 'transparent',
                             y: 0,
                         }}
+                        whileHover={
+                            step <= current
+                                ? { y: 5 }
+                                : {
+                                      x: [0, -2, 2, -2, 2, 0],
+                                      transition: { duration: 0.2 },
+                                  }
+                        }
                         transition={{
+                            type: 'spring',
                             duration: 0.5,
                             delay: step * 0.2,
                         }}
