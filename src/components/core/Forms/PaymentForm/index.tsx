@@ -94,9 +94,9 @@ const PaymentForm = () => {
         <Form {...form}>
             <form
                 onSubmit={form.handleSubmit(onSubmit)}
-                className="flex w-[77%] flex-col space-y-8 md:w-[60%] lg:w-[35%]"
+                className="flex min-w-full flex-col items-center justify-center space-y-8"
             >
-                <div className="flex w-full flex-col space-y-2">
+                <div className="flex w-[86%] flex-col space-y-2">
                     <FormField
                         control={form.control}
                         name="cardName"
@@ -241,7 +241,7 @@ const PaymentForm = () => {
                         />
                     </div>
                 </div>
-                <div className="flex w-full space-x-3 md:space-x-9">
+                <div className="flex w-[90%] space-x-3 md:space-x-9">
                     <Link href="/autenticacao/entrar" className="w-full">
                         <Button
                             type="button"

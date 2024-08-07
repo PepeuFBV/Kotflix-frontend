@@ -3,8 +3,8 @@
 import { Button } from '@/components/ui/button'
 import { useRouter, useSearchParams } from 'next/navigation'
 import login from '@/services/auth/login'
-import { useEffect } from 'react'
 import { toast } from '@/components/ui/use-toast'
+import { Steps } from '@/components/ui/steps'
 
 export default function Confirmacao() {
     const router = useRouter()
@@ -62,23 +62,28 @@ export default function Confirmacao() {
     }
 
     return (
-        <div className="flex min-h-screen w-full flex-col items-center justify-center space-y-8">
-            <div className="flex flex-col px-2 text-center md:px-0">
-                <h1 className="text-3xl md:text-4xl">
-                    Tudo pronto! Agora é só aproveitar
-                </h1>
-                <h2 className="text-base md:text-lg">
-                    Entre na sua conta e explore o catálogo
-                </h2>
+        <div className="flex min-h-screen w-full flex-col items-center justify-center">
+            <Steps current={3} size="small" className="mb-16" />
+            <div className="flex flex-col space-y-8">
+                <div className="flex flex-col px-2 text-center md:px-0">
+                    <h1 className="text-3xl md:text-4xl">
+                        Tudo pronto! Agora é só aproveitar
+                    </h1>
+                    <h2 className="text-base md:text-lg">
+                        Entre na sua conta e explore o catálogo
+                    </h2>
+                </div>
+                <div className="flex w-full justify-center">
+                    <Button
+                        variant="default"
+                        size="lg"
+                        className="w-1/2 cursor-pointer text-lg shadow-none transition-shadow duration-300 hover:shadow-lg hover:shadow-primary"
+                        onClick={() => onClick()}
+                    >
+                        Entrar
+                    </Button>
+                </div>
             </div>
-            <Button
-                variant="default"
-                size="lg"
-                className="cursor-pointer text-lg shadow-none transition-shadow duration-300 hover:shadow-lg hover:shadow-primary"
-                onClick={() => onClick()}
-            >
-                Entrar
-            </Button>
         </div>
     )
 }

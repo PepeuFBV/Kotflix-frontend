@@ -1,17 +1,21 @@
 import PaymentForm from '@/components/core/Forms/PaymentForm'
+import { Steps } from '@/components/ui/steps'
 
 export default function Pagamento() {
     return (
-        <div className="flex min-h-screen w-full flex-col items-center justify-center space-y-8">
-            <div className="flex flex-col px-3 md:px-0">
-                <p className="text-center text-2xl lg:text-4xl">
-                    Selecione sua forma de pagamento
-                </p>
-                <p className="text-center text-lg lg:text-xl">
-                    Não se preocupe, o primeiro mês é da nossa conta!
-                </p>
+        <div className="flex min-h-screen w-full flex-col items-center justify-center">
+            <Steps current={1} size="small" className="mb-16" />
+            <div className="flex flex-col space-y-8">
+                <div className="flex flex-col px-3 md:px-0">
+                    <p className="text-center text-2xl lg:text-4xl">
+                        Selecione sua forma de pagamento
+                    </p>
+                    <p className="text-center text-base lg:text-xl">
+                        Não se preocupe, o primeiro mês é da nossa conta!
+                    </p>
+                </div>
+                <PaymentForm />
             </div>
-            <PaymentForm />
         </div>
     )
 }
