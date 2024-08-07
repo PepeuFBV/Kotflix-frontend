@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import login from '@/services/auth/login'
 import { toast } from '@/components/ui/use-toast'
 import { Steps } from '@/components/ui/steps'
+import { motion } from 'framer-motion'
 
 export default function Confirmacao() {
     const router = useRouter()
@@ -73,16 +74,20 @@ export default function Confirmacao() {
                         Entre na sua conta e explore o catálogo
                     </h2>
                 </div>
-                <div className="flex w-full justify-center">
+                <motion.div
+                    className="flex w-full justify-center"
+                    whileHover={{ scale: 1.09 }}
+                    whileTap={{ scale: 1 }}
+                >
                     <Button
                         variant="default"
                         size="lg"
-                        className="w-1/2 cursor-pointer text-lg shadow-none transition-shadow duration-300 hover:shadow-lg hover:shadow-primary"
+                        className="w-1/2 cursor-pointer text-lg shadow-none transition-shadow duration-300 hover:shadow-xl hover:shadow-primary"
                         onClick={() => onClick()}
                     >
                         Entrar
                     </Button>
-                </div>
+                </motion.div>
             </div>
         </div>
     )

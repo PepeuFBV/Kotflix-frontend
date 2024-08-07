@@ -16,6 +16,7 @@ import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/use-toast'
 import Link from 'next/link'
 import userExists from '@/services/auth/user-exists'
+import { motion } from 'framer-motion'
 
 const schema = z
     .object({
@@ -80,9 +81,9 @@ const RegisterForm = () => {
         <Form {...form}>
             <form
                 onSubmit={form.handleSubmit(onSubmit)}
-                className="flex w-[77%] flex-col space-y-5 md:w-[60%] lg:w-[45%]"
+                className="flex w-full flex-col items-center justify-center space-y-5"
             >
-                <div className="flex w-full flex-col space-y-5">
+                <div className="flex w-[77%] flex-col space-y-5 md:w-[60%] lg:w-[45%]">
                     <FormField
                         control={form.control}
                         name="email"
@@ -134,15 +135,31 @@ const RegisterForm = () => {
                         />
                     </div>
                 </div>
-                <div className="flex w-full items-center justify-center space-x-12">
-                    <Link href="/autenticacao/entrar">
-                        <Button type="button" variant="outline">
-                            Cancelar
+                <div className="flex w-full items-center justify-center space-x-7 text-center lg:space-x-16">
+                    <div className="w-[25%] py-6 md:w-[15%] md:py-0">
+                        <Link href="/autenticacao/entrar" className="w-full">
+                            <Button
+                                type="button"
+                                variant="outline"
+                                className="w-full"
+                            >
+                                Cancelar
+                            </Button>
+                        </Link>
+                    </div>
+                    <motion.div
+                        className="w-[25%] py-6 md:w-[15%] md:py-0"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 1 }}
+                    >
+                        <Button
+                            type="submit"
+                            variant="default"
+                            className="w-full"
+                        >
+                            Cadastrar
                         </Button>
-                    </Link>
-                    <Button type="submit" variant="default">
-                        Cadastrar
-                    </Button>
+                    </motion.div>
                 </div>
             </form>
         </Form>
