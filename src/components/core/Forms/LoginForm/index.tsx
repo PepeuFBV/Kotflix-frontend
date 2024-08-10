@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/form'
 import { toast } from '@/components/ui/use-toast'
 import { useRouter } from 'next/navigation'
+import { motion } from 'framer-motion'
 
 const schema = z.object({
     email: z
@@ -129,26 +130,38 @@ const LoginForm = () => {
                         <p className="mb-[0.1rem] text-xs">
                             Não tem uma conta?
                         </p>
-                        <Link
-                            href="/autenticacao/cadastrar_se"
+                        <motion.div
                             className="w-[80%]"
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 1 }}
                         >
-                            <Button
-                                variant="default"
-                                type="button"
+                            <Link
+                                href="/autenticacao/cadastrar_se"
                                 className="w-full"
                             >
-                                Criar conta
-                            </Button>
-                        </Link>
+                                <Button
+                                    variant="default"
+                                    type="button"
+                                    className="w-full"
+                                >
+                                    Criar conta
+                                </Button>
+                            </Link>
+                        </motion.div>
                     </div>
                     <div className="flex flex-col items-center">
                         <p className="invisible mb-[0.1rem] text-xs">
                             Não tem uma conta?
                         </p>
-                        <Button type="submit" className="w-[80%]">
-                            Entrar
-                        </Button>
+                        <motion.div
+                            className="w-[80%]"
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 1 }}
+                        >
+                            <Button type="submit" className="w-full">
+                                Entrar
+                            </Button>
+                        </motion.div>
                     </div>
                 </div>
             </form>

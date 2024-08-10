@@ -18,6 +18,7 @@ import { toast } from '@/components/ui/use-toast'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect } from 'react'
 import changePassword from '@/services/auth/change-password'
+import { motion } from 'framer-motion'
 
 const schema = z
     .object({
@@ -111,7 +112,7 @@ const ResetPassword2 = () => {
                                 <FormMessage className="ml-2" {...field} />
                                 <FormDescription>
                                     A senha deve ter no mínimo 8 caracteres, e
-                                    conter pelo menos um número
+                                    conter pelo menos um número e um símbolo
                                 </FormDescription>
                             </FormItem>
                         )}
@@ -133,15 +134,34 @@ const ResetPassword2 = () => {
                         )}
                     />
                 </div>
-                <div className="grid grid-cols-2 gap-9 text-center md:gap-14 lg:gap-20">
-                    <Link href="/autenticacao/esqueci_senha" className="w-full">
-                        <Button type="button" variant="outline">
-                            Cancelar
+                <div className="flex w-full items-center justify-center space-x-7 text-center lg:space-x-16">
+                    <div className="w-[25%] py-6 md:w-[15%] md:py-0">
+                        <Link
+                            href="/autenticacao/esqueci_senha"
+                            className="w-full text-xs md:text-sm"
+                        >
+                            <Button
+                                type="button"
+                                variant="outline"
+                                className="w-full"
+                            >
+                                Cancelar
+                            </Button>
+                        </Link>
+                    </div>
+                    <motion.div
+                        className="w-[25%] py-6 md:w-[15%] md:py-0"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 1 }}
+                    >
+                        <Button
+                            type="submit"
+                            variant="default"
+                            className="w-full text-xs md:text-sm"
+                        >
+                            Atualizar
                         </Button>
-                    </Link>
-                    <Button type="submit" variant="default">
-                        Atualizar
-                    </Button>
+                    </motion.div>
                 </div>
             </form>
         </Form>

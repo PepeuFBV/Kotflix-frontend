@@ -23,7 +23,7 @@ import {
 } from '@/components/ui/select'
 import { countries } from './countries'
 import Link from 'next/link'
-import path from 'path'
+import { motion } from 'framer-motion'
 
 type PaymentMethod = {
     cardName: string
@@ -94,9 +94,9 @@ const PaymentForm = () => {
         <Form {...form}>
             <form
                 onSubmit={form.handleSubmit(onSubmit)}
-                className="flex min-w-full flex-col items-center justify-center space-y-8"
+                className="flex w-full flex-col items-center justify-center space-y-8"
             >
-                <div className="flex w-[86%] flex-col space-y-2">
+                <div className="flex w-[85%] flex-col space-y-2 md:w-[44%] lg:w-[36%]">
                     <FormField
                         control={form.control}
                         name="cardName"
@@ -241,19 +241,31 @@ const PaymentForm = () => {
                         />
                     </div>
                 </div>
-                <div className="flex w-[90%] space-x-3 md:space-x-9">
-                    <Link href="/autenticacao/entrar" className="w-full">
+                <div className="flex w-full items-center justify-center space-x-7 text-center lg:space-x-16">
+                    <div className="w-[25%] py-6 md:w-[15%] md:py-0">
+                        <Link href="/autenticacao/entrar" className="w-full">
+                            <Button
+                                type="button"
+                                className="w-full"
+                                variant="outline"
+                            >
+                                Voltar
+                            </Button>
+                        </Link>
+                    </div>
+                    <motion.div
+                        className="w-[25%] py-6 md:w-[15%] md:py-0"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 1 }}
+                    >
                         <Button
-                            type="button"
+                            type="submit"
+                            variant="default"
                             className="w-full"
-                            variant="outline"
                         >
-                            Voltar
+                            Continuar
                         </Button>
-                    </Link>
-                    <Button type="submit" variant="default" className="w-[95%]">
-                        Continuar
-                    </Button>
+                    </motion.div>
                 </div>
             </form>
         </Form>

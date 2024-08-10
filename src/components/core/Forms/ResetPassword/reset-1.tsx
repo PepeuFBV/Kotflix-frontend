@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/form'
 import { toast } from '@/components/ui/use-toast'
 import userExists from '@/services/auth/user-exists'
+import { motion } from 'framer-motion'
 
 const schema = z.object({
     email: z
@@ -115,7 +116,11 @@ export default function ResetPassword1() {
                             </Button>
                         </Link>
                     </div>
-                    <div className="flex flex-col items-center">
+                    <motion.div
+                        className="flex flex-col items-center"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 1 }}
+                    >
                         <Button
                             type="submit"
                             variant="default"
@@ -123,7 +128,7 @@ export default function ResetPassword1() {
                         >
                             Enviar código
                         </Button>
-                    </div>
+                    </motion.div>
                 </div>
             </form>
         </Form>

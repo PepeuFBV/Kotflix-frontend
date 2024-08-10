@@ -1,4 +1,8 @@
+'use client'
+
 import * as React from 'react'
+import { motion } from 'framer-motion'
+
 import { cn } from '@/lib/utils'
 
 const Steps = React.forwardRef<
@@ -31,21 +35,41 @@ const Steps = React.forwardRef<
                 )}
             >
                 {steps.map((step) => (
-                    <div
+                    <motion.div
                         key={step}
                         className={cn(
                             'h-6 w-6 rounded-full border-2',
                             step <= current
-                                ? 'border-primary bg-primary'
+                                ? 'border-primary'
                                 : 'border-gray-300'
                         )}
+                        initial={{ backgroundColor: 'transparent', y: 20 }}
+                        animate={{
+                            backgroundColor:
+                                step <= current
+                                    ? 'hsl(270, 100%, 50%)'
+                                    : 'transparent',
+                            y: 0,
+                        }}
+                        whileHover={
+                            step <= current
+                                ? { y: 5 }
+                                : {
+                                      x: [0, -2, 2, -2, 2, 0],
+                                      transition: { duration: 0.2 },
+                                  }
+                        }
+                        transition={{
+                            type: 'spring',
+                            duration: 0.5,
+                            delay: step * 0.2,
+                        }}
                     />
                 ))}
             </div>
         </div>
     )
 })
-
 Steps.displayName = 'Steps'
 
 export { Steps }
