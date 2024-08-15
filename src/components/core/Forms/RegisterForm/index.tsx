@@ -17,6 +17,8 @@ import { toast } from '@/components/ui/use-toast'
 import Link from 'next/link'
 import userExists from '@/services/auth/user-exists'
 import { motion } from 'framer-motion'
+import { sendCookies } from '@/services/cookies/cookies'
+import { Cookie } from '@/services/cookies/cookie'
 
 const schema = z
     .object({
@@ -57,11 +59,12 @@ const RegisterForm = () => {
             const response = await userExists(values.email)
             if (response.status === 404) {
                 // 404 means email is not in use
-                const email = values.email
-                const password = values.password1
-                router.push(
-                    `/autenticacao/cadastrar_se/codigo?email=${email}&password=${password}`
-                )
+                const cookies: Cookie[] = [
+                    { name: 'email', value: values.email },
+                    { name: 'password', value: values.password1 },
+                ]
+                sendCookies(cookies, 'autenticacao/cadastrar_se/codigo')
+                router.push(`/autenticacao/cadastrar_se/codigo`)
             } else {
                 toast({
                     title: 'Erro',
