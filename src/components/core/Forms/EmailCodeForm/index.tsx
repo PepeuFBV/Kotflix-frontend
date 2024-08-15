@@ -20,10 +20,13 @@ import {
     InputOTPSlot,
 } from '@/components/ui/input-otp'
 import createCode from '@/services/auth/create-code'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import sendCode from '@/services/auth/send-code'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
+import { getCookies } from '@/services/cookies/cookies'
+import { sendCookies } from '@/services/cookies/cookies'
+import { Cookie } from '@/services/cookies/cookie'
 
 const FormSchema = z.object({
     pin: z.string().min(6, {
@@ -33,14 +36,19 @@ const FormSchema = z.object({
 
 const InputOTPForm = () => {
     const router = useRouter()
-    const searchParams = useSearchParams()
-    const email = searchParams.get('email')
+    const [cookies, setCookies] = useState<string[] | null>(null)
 
     useEffect(() => {
-        if (!email) {
-            router.push('/autenticacao/esqueci_senha')
+        const fetchCookies = async () => {
+            const cookiesArray = await getCookies()
+            setCookies(cookiesArray)
         }
-    }, [email])
+        fetchCookies()
+    }, [])
+
+    const email = cookies
+        ?.find((cookie) => cookie.includes('email'))
+        ?.split('=')[1]
 
     const form = useForm<z.infer<typeof FormSchema>>({
         resolver: zodResolver(FormSchema),
@@ -59,7 +67,7 @@ const InputOTPForm = () => {
             })
             setTimeout(() => {
                 router.push('/autenticacao/esqueci_senha')
-            }, 3000)
+            }, 1500)
         } else {
             const answer = await sendCode(email, code)
             if (answer) {
@@ -68,10 +76,16 @@ const InputOTPForm = () => {
                     description: 'Código correto',
                 })
                 setTimeout(() => {
-                    router.push(
-                        `/autenticacao/esqueci_senha/atualizar_senha?email=${email}&code=${code}`
+                    const cookies: Cookie[] = [
+                        { name: 'email', value: email },
+                        { name: 'code', value: code },
+                    ]
+                    sendCookies(
+                        cookies,
+                        'autenticacao/esqueci_senha/atualizar_senha'
                     )
-                }, 3000)
+                    router.push(`/autenticacao/esqueci_senha/atualizar_senha`)
+                }, 1500)
             } else {
                 toast({
                     variant: 'destructive',
@@ -138,7 +152,7 @@ const InputOTPForm = () => {
                                     Coloque aqui o código de 6 digitos enviado
                                     ao seu email
                                 </p>
-                                <p className="text-center">{email}</p>
+                                <p className="text-center underline">{email}</p>
                             </FormDescription>
                             <FormMessage className="flex justify-center" />
                         </FormItem>

@@ -24,6 +24,10 @@ import {
 import { countries } from './countries'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
+import { getCookies } from '@/services/cookies/cookies'
+import { sendCookies } from '@/services/cookies/cookies'
+import { Cookie } from '@/services/cookies/cookie'
+import { useEffect, useState } from 'react'
 
 type PaymentMethod = {
     cardName: string
@@ -75,12 +79,30 @@ const schema = z
 const PaymentForm = () => {
     const router = useRouter()
 
+    const [cookies, setCookies] = useState<string[] | null>(null)
+
+    useEffect(() => {
+        const fetchCookies = async () => {
+            const cookiesArray = await getCookies()
+            setCookies(cookiesArray)
+        }
+        fetchCookies()
+    }, [])
+
+    const email = cookies
+        ?.find((cookie) => cookie.includes('email'))
+        ?.split('=')[1]
+    const password = cookies
+        ?.find((cookie) => cookie.includes('password'))
+        ?.split('=')[1]
+
     const form = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
     })
 
     async function onSubmit(values: z.infer<typeof schema>) {
         if (true /*await register(email, password, values)*/) {
+            // envia email, senha e dados de pagamento para o servidor
             router.push('/autenticacao/cadastrar_se/confirmacao')
         } else {
             toast({

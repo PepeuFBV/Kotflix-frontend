@@ -20,10 +20,13 @@ import {
     InputOTPSlot,
 } from '@/components/ui/input-otp'
 import sendNewAccountCode from '@/services/auth/send-new-account-code'
-import { useEffect } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import sendCode from '@/services/auth/send-code'
 import { motion } from 'framer-motion'
+import { getCookies } from '@/services/cookies/cookies'
+import { sendCookies } from '@/services/cookies/cookies'
+import { Cookie } from '@/services/cookies/cookie'
 
 const FormSchema = z.object({
     pin: z.string().min(6, {
@@ -33,15 +36,23 @@ const FormSchema = z.object({
 
 const EmailCodeForm2 = () => {
     const router = useRouter()
-    const searchParams = useSearchParams()
-    const email = searchParams.get('email')
-    const password = searchParams.get('password')
+
+    const [cookies, setCookies] = useState<string[] | null>(null)
 
     useEffect(() => {
-        if (!email || !password) {
-            router.push('/autenticacao/cadastrar_se')
+        const fetchCookies = async () => {
+            const cookiesArray = await getCookies()
+            setCookies(cookiesArray)
         }
-    }, [email, password])
+        fetchCookies()
+    }, [])
+
+    const email = cookies
+        ?.find((cookie) => cookie.includes('email'))
+        ?.split('=')[1]
+    const password = cookies
+        ?.find((cookie) => cookie.includes('password'))
+        ?.split('=')[1]
 
     const form = useForm<z.infer<typeof FormSchema>>({
         resolver: zodResolver(FormSchema),
@@ -53,7 +64,7 @@ const EmailCodeForm2 = () => {
     const onSubmit = async () => {
         // TODO: fix this bullshit, this should check with the server on the code atribute
         const answer = await sendNewAccountCode()
-        if (answer && email) {
+        if (answer && email && password) {
             const code = form.getValues().pin
             const response = await sendCode(email, code)
             if (response) {
@@ -63,10 +74,13 @@ const EmailCodeForm2 = () => {
                 })
                 setTimeout(() => {
                     // send new password to server
-                    router.push(
-                        `/autenticacao/cadastrar_se/pagamento?email=${email}&password=${password}`
-                    )
-                }, 3000)
+                    const cookies: Cookie[] = [
+                        { name: 'email', value: email },
+                        { name: 'password', value: password },
+                    ]
+                    sendCookies(cookies, 'autenticacao/cadastrar_se/pagamento')
+                    router.push(`/autenticacao/cadastrar_se/pagamento`)
+                }, 1500)
             } else {
                 toast({
                     variant: 'destructive',
@@ -83,7 +97,7 @@ const EmailCodeForm2 = () => {
     }
 
     const onResend = async (email?: string | null) => {
-        const answer = await sendNewAccountCode()
+        const answer = await sendNewAccountCode() // sends a new code to the email
         if (answer) {
             toast({
                 title: 'Sucesso',
