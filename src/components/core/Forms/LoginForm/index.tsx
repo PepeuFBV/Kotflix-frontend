@@ -41,6 +41,10 @@ const LoginForm = () => {
         const fetchCookies = async () => {
             const cookiesArray = await getCookies()
             setCookies(cookiesArray)
+            if (cookiesArray.length > 0) {
+                setHasCookies(true)
+                setRememberMe(true)
+            }
         }
         fetchCookies()
     }, [])
@@ -54,12 +58,11 @@ const LoginForm = () => {
 
     useEffect(() => {
         // set the cookies (if present) to the values to the form
-        if (email && password) {
+        if (hasCookies && email && password) {
             form.setValue('email', email)
             form.setValue('password', password)
-            setHasCookies(true)
         }
-    }, [email, password])
+    }, [hasCookies, email, password])
 
     const handleRememberMe = () => {
         setRememberMe(!rememberMe)
@@ -122,6 +125,9 @@ const LoginForm = () => {
                 title: 'Erro',
                 description: 'Ocorreu um erro ao tentar fazer login',
             })
+        }
+        if (rememberMe) {
+            saveCurrentLogin()
         }
     }
 
