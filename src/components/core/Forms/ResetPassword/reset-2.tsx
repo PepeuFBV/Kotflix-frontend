@@ -16,9 +16,10 @@ import {
 } from '@/components/ui/form'
 import { toast } from '@/components/ui/use-toast'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import changePassword from '@/services/auth/change-password'
 import { motion } from 'framer-motion'
+import { getCookies } from '@/services/cookies/cookies'
 
 const schema = z
     .object({
@@ -43,15 +44,22 @@ const schema = z
 
 const ResetPassword2 = () => {
     const router = useRouter()
-    const searchParams = useSearchParams()
-    const email = searchParams.get('email')
-    const code = searchParams.get('code')
+    const [cookies, setCookies] = useState<string[] | null>(null)
 
     useEffect(() => {
-        if (!email || !code) {
-            router.push('/autenticacao/esqueci_senha')
+        const fetchCookies = async () => {
+            const cookiesArray = await getCookies()
+            setCookies(cookiesArray)
         }
-    }, [email])
+        fetchCookies()
+    }, [])
+
+    const email = cookies
+        ?.find((cookie) => cookie.includes('email'))
+        ?.split('=')[1]
+    const code = cookies
+        ?.find((cookie) => cookie.includes('code'))
+        ?.split('=')[1]
 
     const form = useForm({
         resolver: zodResolver(schema),

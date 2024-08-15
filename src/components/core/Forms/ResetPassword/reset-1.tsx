@@ -19,6 +19,8 @@ import {
 import { toast } from '@/components/ui/use-toast'
 import userExists from '@/services/auth/user-exists'
 import { motion } from 'framer-motion'
+import { sendCookies } from '@/services/cookies/cookies'
+import { Cookie } from '@/services/cookies/cookie'
 
 const schema = z.object({
     email: z
@@ -55,10 +57,15 @@ export default function ResetPassword1() {
                         description: 'Email enviado com sucesso',
                     })
                     setTimeout(() => {
-                        router.push(
-                            `/autenticacao/esqueci_senha/codigo?email=${values.email}`
+                        const cookies: Cookie[] = [
+                            { name: 'email', value: values.email },
+                        ]
+                        sendCookies(
+                            cookies,
+                            'autenticacao/esqueci_senha/codigo'
                         )
-                    }, 3000)
+                        router.push(`/autenticacao/esqueci_senha/codigo`)
+                    }, 1500)
                 }
             } else {
                 toast({
