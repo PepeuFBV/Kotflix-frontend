@@ -1,6 +1,7 @@
 'use server'
 
 import { cookies } from 'next/headers'
+import cookieObject from '@/services/cookies/cookie-object'
 
 async function sendCookies(name: string, value: string, path: string) {
     cookies().set({
@@ -11,8 +12,12 @@ async function sendCookies(name: string, value: string, path: string) {
 }
 
 async function getCookies() {
-    const allCookies = cookies()
-    return allCookies
+    const allCookies = cookies().getAll()
+    const cookieArray: string[] = []
+    allCookies.forEach((cookie) => {
+        cookieArray.push(`${cookie.name}=${cookie.value}`)
+    })
+    return cookieArray
 }
 
 export { sendCookies, getCookies }
