@@ -18,6 +18,10 @@ import {
 import { toast } from '@/components/ui/use-toast'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
+import { sendCookies } from '@/services/cookies/cookies'
+import { getCookies } from '@/services/cookies/cookies'
+import { Cookie } from '@/services/cookies/cookie'
+import { useEffect, useState } from 'react'
 
 const schema = z.object({
     email: z
@@ -29,6 +33,41 @@ const schema = z.object({
 const LoginForm = () => {
     const router = useRouter()
 
+    const [rememberMe, setRememberMe] = useState<boolean>(false)
+    const [hasCookies, setHasCookies] = useState<boolean>(false)
+    const [cookies, setCookies] = useState<string[] | null>(null)
+
+    useEffect(() => {
+        const fetchCookies = async () => {
+            const cookiesArray = await getCookies()
+            setCookies(cookiesArray)
+            if (cookiesArray.length > 0) {
+                setHasCookies(true)
+                setRememberMe(true)
+            }
+        }
+        fetchCookies()
+    }, [])
+
+    const email = cookies
+        ?.find((cookie) => cookie.includes('email'))
+        ?.split('=')[1]
+    const password = cookies
+        ?.find((cookie) => cookie.includes('password'))
+        ?.split('=')[1]
+
+    useEffect(() => {
+        // set the cookies (if present) to the values to the form
+        if (hasCookies && email && password) {
+            form.setValue('email', email)
+            form.setValue('password', password)
+        }
+    }, [hasCookies, email, password])
+
+    const handleRememberMe = () => {
+        setRememberMe(!rememberMe)
+    }
+
     const form = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         defaultValues: {
@@ -37,6 +76,27 @@ const LoginForm = () => {
             password: '',
         },
     })
+
+    function saveCurrentLogin() {
+        const cookies: Cookie[] = [
+            {
+                name: 'rememberMe',
+                value: 'true',
+                expires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days
+            },
+            {
+                name: 'email',
+                value: form.getValues('email'),
+                expires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days
+            },
+            {
+                name: 'password',
+                value: form.getValues('password'),
+                expires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days
+            },
+        ]
+        sendCookies(cookies, '/autenticacao/entrar')
+    }
 
     // calls the api request to login
     async function onSubmit(values: z.infer<typeof schema>) {
@@ -47,9 +107,12 @@ const LoginForm = () => {
                     title: 'Sucesso',
                     description: 'Login efetuado com sucesso',
                 })
+                if (rememberMe) {
+                    saveCurrentLogin()
+                }
                 setTimeout(() => {
                     router.push('/dashboard')
-                }, 3000)
+                }, 1500)
             } else {
                 toast({
                     title: 'Erro',
@@ -62,6 +125,9 @@ const LoginForm = () => {
                 title: 'Erro',
                 description: 'Ocorreu um erro ao tentar fazer login',
             })
+        }
+        if (rememberMe) {
+            saveCurrentLogin()
         }
     }
 
@@ -107,12 +173,19 @@ const LoginForm = () => {
                                     <FormMessage className="ml-2" />
                                 </FormItem>
                                 <div className="flex justify-between">
-                                    <label className="flex cursor-pointer space-x-1">
-                                        <Checkbox className="ml-1" />
-                                        <p className="text-xs">
-                                            Lembrar de mim
-                                        </p>
+                                    <label className="flex">
+                                        <div className="flex h-1/2 w-full cursor-pointer justify-center space-x-1">
+                                            <Checkbox
+                                                className="ml-1"
+                                                checked={rememberMe}
+                                                onClick={handleRememberMe}
+                                            />
+                                            <p className="text-xs">
+                                                Lembrar de mim
+                                            </p>
+                                        </div>
                                     </label>
+
                                     <Button
                                         variant="link"
                                         className="m-0 mr-1 items-start p-0"
