@@ -26,6 +26,9 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="pt-br" suppressHydrationWarning>
+            <head>
+                <script src="http://localhost:8097"></script>
+            </head>
             <body className={albertSans.className}>
                 <ThemeProvider
                     attribute="class"
