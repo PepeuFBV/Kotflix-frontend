@@ -18,4 +18,11 @@ async function getCookies() {
     return cookieArray
 }
 
-export { sendCookies, getCookies }
+async function clearCookies(path: string) {
+    const allCookies = cookies().getAll()
+    allCookies.forEach((cookie) => {
+        cookies().set(cookie.name, '', { path: path, maxAge: 0 })
+    })
+}
+
+export { sendCookies, getCookies, clearCookies }

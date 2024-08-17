@@ -19,7 +19,7 @@ import { toast } from '@/components/ui/use-toast'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { sendCookies } from '@/services/cookies/cookies'
-import { getCookies } from '@/services/cookies/cookies'
+import { getCookies, clearCookies } from '@/services/cookies/cookies'
 import { Cookie } from '@/services/cookies/cookie'
 import { useEffect, useState } from 'react'
 
@@ -80,11 +80,6 @@ const LoginForm = () => {
     function saveCurrentLogin() {
         const cookies: Cookie[] = [
             {
-                name: 'rememberMe',
-                value: 'true',
-                expires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days
-            },
-            {
                 name: 'email',
                 value: form.getValues('email'),
                 expires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days
@@ -98,6 +93,10 @@ const LoginForm = () => {
         sendCookies(cookies, '/autenticacao/entrar')
     }
 
+    function clearSavedLogin() {
+        clearCookies('/autenticacao/entrar')
+    }
+
     // calls the api request to login
     async function onSubmit(values: z.infer<typeof schema>) {
         try {
@@ -109,6 +108,9 @@ const LoginForm = () => {
                 })
                 if (rememberMe) {
                     saveCurrentLogin()
+                } else {
+                    // if the user unchecks the remember me checkbox, clear the previously saved login
+                    clearSavedLogin()
                 }
                 setTimeout(() => {
                     router.push('/dashboard')
