@@ -9,7 +9,7 @@ export default function Home() {
 
     return (
         <main className="flex min-h-screen w-full items-center space-x-4 p-24">
-            <Link href="/autenticacao/cadastrar_se">
+            <Link href="/cadastrar_se">
                 <Button
                     variant="default"
                     className="rounded-md bg-slate-900 p-3"
@@ -17,7 +17,7 @@ export default function Home() {
                     Cadastrar-se
                 </Button>
             </Link>
-            <Link href="autenticacao/entrar">
+            <Link href="/entrar">
                 <Button
                     className="rounded-md bg-slate-900 p-3"
                     variant="default"

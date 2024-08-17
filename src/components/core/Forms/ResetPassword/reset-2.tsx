@@ -76,7 +76,7 @@ const ResetPassword2 = () => {
                 description: 'Ocorreu um erro, tente novamente',
             })
             setTimeout(() => {
-                router.push('/autenticacao/esqueci_senha')
+                router.push('/esqueci_senha')
             })
         } else {
             const response = await changePassword(email, code, values.password1)
@@ -87,7 +87,7 @@ const ResetPassword2 = () => {
                         'Senha atualizada com sucesso, redirecionando...',
                 })
                 setTimeout(() => {
-                    router.push('/autenticacao/entrar')
+                    router.push('/entrar')
                 }, 3000)
             } else {
                 toast({
@@ -145,7 +145,7 @@ const ResetPassword2 = () => {
                 <div className="flex w-full items-center justify-center space-x-7 text-center lg:space-x-16">
                     <div className="w-[25%] py-6 md:w-[15%] md:py-0">
                         <Link
-                            href="/autenticacao/esqueci_senha"
+                            href="/esqueci_senha"
                             className="w-full text-xs md:text-sm"
                         >
                             <Button

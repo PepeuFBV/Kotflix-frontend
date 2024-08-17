@@ -66,7 +66,7 @@ const InputOTPForm = () => {
                 description: 'Ocorreu um erro, tente novamente',
             })
             setTimeout(() => {
-                router.push('/autenticacao/esqueci_senha')
+                router.push('/esqueci_senha')
             }, 1500)
         } else {
             const answer = await sendCode(email, code)
@@ -80,11 +80,8 @@ const InputOTPForm = () => {
                         { name: 'email', value: email },
                         { name: 'code', value: code },
                     ]
-                    sendCookies(
-                        cookies,
-                        'autenticacao/esqueci_senha/atualizar_senha'
-                    )
-                    router.push(`/autenticacao/esqueci_senha/atualizar_senha`)
+                    sendCookies(cookies, '/esqueci_senha/atualizar_senha')
+                    router.push(`/esqueci_senha/atualizar_senha`)
                 }, 1500)
             } else {
                 toast({
@@ -104,7 +101,7 @@ const InputOTPForm = () => {
             })
             setTimeout(() => {
                 // send new password to server
-                router.push('/autenticacao/esqueci_senha')
+                router.push('/esqueci_senha')
             }, 3000)
         } else {
             if (createCode(email)) {
@@ -190,9 +187,7 @@ const InputOTPForm = () => {
                         type="button"
                         variant="outline"
                         className="w-1/3 py-5 text-xs md:text-sm"
-                        onClick={() =>
-                            router.push('/autenticacao/esqueci_senha')
-                        }
+                        onClick={() => router.push('/esqueci_senha')}
                     >
                         Cancelar
                     </Button>

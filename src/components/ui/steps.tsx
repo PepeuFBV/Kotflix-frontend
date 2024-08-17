@@ -26,7 +26,7 @@ const Steps = React.forwardRef<
                     title: 'Por favor, complete o passo atual para prosseguir.',
                 })
             } else {
-                router.push('/autenticacao/cadastrar_se')
+                router.push('/cadastrar_se')
             }
         } else if (step === 2 && current !== 2) {
             if (current < step) {
@@ -34,7 +34,7 @@ const Steps = React.forwardRef<
                     title: 'Por favor, complete o passo atual para prosseguir.',
                 })
             } else {
-                router.push('/autenticacao/cadastrar_se/codigo')
+                router.push('/cadastrar_se/codigo')
             }
         } else if (step === 3 && current !== 3) {
             if (current < step) {
@@ -42,7 +42,7 @@ const Steps = React.forwardRef<
                     title: 'Por favor, complete o passo atual para prosseguir.',
                 })
             } else {
-                router.push('/autenticacao/cadastrar_se/pagamento')
+                router.push('/cadastrar_se/pagamento')
             }
         }
     }

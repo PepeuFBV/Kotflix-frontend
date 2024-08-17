@@ -103,7 +103,7 @@ const PaymentForm = () => {
     async function onSubmit(values: z.infer<typeof schema>) {
         if (true /*await register(email, password, values)*/) {
             // envia email, senha e dados de pagamento para o servidor
-            router.push('/autenticacao/cadastrar_se/confirmacao')
+            router.push('/cadastrar_se/confirmacao')
         } else {
             toast({
                 title: 'Erro ao fazer cadastro',
@@ -265,7 +265,7 @@ const PaymentForm = () => {
                 </div>
                 <div className="flex w-full items-center justify-center space-x-7 text-center lg:space-x-16">
                     <div className="w-[25%] py-6 md:w-[15%] md:py-0">
-                        <Link href="/autenticacao/entrar" className="w-full">
+                        <Link href="/entrar" className="w-full">
                             <Button
                                 type="button"
                                 className="w-full"

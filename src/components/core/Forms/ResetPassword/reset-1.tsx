@@ -60,11 +60,8 @@ export default function ResetPassword1() {
                         const cookies: Cookie[] = [
                             { name: 'email', value: values.email },
                         ]
-                        sendCookies(
-                            cookies,
-                            'autenticacao/esqueci_senha/codigo'
-                        )
-                        router.push(`/autenticacao/esqueci_senha/codigo`)
+                        sendCookies(cookies, 'esqueci_senha/codigo')
+                        router.push(`/esqueci_senha/codigo`)
                     }, 1500)
                 }
             } else {
@@ -113,7 +110,7 @@ export default function ResetPassword1() {
                 </div>
                 <div className="grid grid-cols-2 gap-6 text-center">
                     <div className="flex flex-col items-center">
-                        <Link href="/autenticacao/entrar" className="w-full">
+                        <Link href="/entrar" className="w-full">
                             <Button
                                 variant="outline"
                                 type="button"

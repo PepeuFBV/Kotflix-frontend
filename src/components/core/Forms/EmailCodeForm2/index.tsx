@@ -78,8 +78,8 @@ const EmailCodeForm2 = () => {
                         { name: 'email', value: email },
                         { name: 'password', value: password },
                     ]
-                    sendCookies(cookies, 'autenticacao/cadastrar_se/pagamento')
-                    router.push(`/autenticacao/cadastrar_se/pagamento`)
+                    sendCookies(cookies, 'cadastrar_se/pagamento')
+                    router.push(`/cadastrar_se/pagamento`)
                 }, 1500)
             } else {
                 toast({
@@ -181,7 +181,7 @@ const EmailCodeForm2 = () => {
                         type="button"
                         variant="outline"
                         className="w-[25%] py-4 text-xs md:w-[15%] md:text-sm"
-                        onClick={() => router.push('/autenticacao/entrar')}
+                        onClick={() => router.push('/entrar')}
                     >
                         Cancelar
                     </Button>

@@ -90,11 +90,11 @@ const LoginForm = () => {
                 expires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days
             },
         ]
-        sendCookies(cookies, '/autenticacao/entrar')
+        sendCookies(cookies, '/entrar')
     }
 
     function clearSavedLogin() {
-        clearCookies('/autenticacao/entrar')
+        clearCookies('/entrar')
     }
 
     // calls the api request to login
@@ -189,7 +189,7 @@ const LoginForm = () => {
                                         variant="link"
                                         className="m-0 mr-1 items-start p-0"
                                     >
-                                        <Link href="/autenticacao/esqueci_senha">
+                                        <Link href="/esqueci_senha">
                                             Esqueci minha senha
                                         </Link>
                                     </Button>
@@ -208,10 +208,7 @@ const LoginForm = () => {
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 1 }}
                         >
-                            <Link
-                                href="/autenticacao/cadastrar_se"
-                                className="w-full"
-                            >
+                            <Link href="/cadastrar_se" className="w-full">
                                 <Button
                                     variant="default"
                                     type="button"

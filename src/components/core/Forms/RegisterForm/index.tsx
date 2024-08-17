@@ -63,8 +63,8 @@ const RegisterForm = () => {
                     { name: 'email', value: values.email },
                     { name: 'password', value: values.password1 },
                 ]
-                sendCookies(cookies, 'autenticacao/cadastrar_se/codigo')
-                router.push(`/autenticacao/cadastrar_se/codigo`)
+                sendCookies(cookies, 'cadastrar_se/codigo')
+                router.push(`/cadastrar_se/codigo`)
             } else {
                 toast({
                     title: 'Erro',
@@ -140,7 +140,7 @@ const RegisterForm = () => {
                 </div>
                 <div className="flex w-full items-center justify-center space-x-7 text-center lg:space-x-16">
                     <div className="w-[25%] py-6 md:w-[15%] md:py-0">
-                        <Link href="/autenticacao/entrar" className="w-full">
+                        <Link href="/entrar" className="w-full">
                             <Button
                                 type="button"
                                 variant="outline"

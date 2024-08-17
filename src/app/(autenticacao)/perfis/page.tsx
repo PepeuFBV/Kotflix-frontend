@@ -46,11 +46,7 @@ export default function UsersPage() {
         <div className="flex min-h-screen w-full flex-col items-center justify-center">
             <div className="flex h-full w-full flex-wrap items-center justify-around px-24 pb-16 pt-32">
                 {usersExample.map((user: User, index: number) => (
-                    <Link
-                        href={'/autenticacao/entrar'}
-                        key={user.id}
-                        className="py-4"
-                    >
+                    <Link href={'/entrar'} key={user.id} className="py-4">
                         <motion.div
                             className="mx-4 flex flex-col items-center justify-center space-y-2"
                             whileHover={{ scale: 1.1 }}
@@ -111,7 +107,7 @@ export default function UsersPage() {
                 ))}
             </div>
             <div className="p-3 pb-6 md:absolute md:bottom-0 md:right-0 md:pb-3 md:pr-12">
-                <Link href={'/autenticacao/entrar'} className="">
+                <Link href={'/entrar'} className="">
                     <Button
                         variant="ghost"
                         className="flex items-center justify-center pl-0 pr-2 text-lg font-bold"
