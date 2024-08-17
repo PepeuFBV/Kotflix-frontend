@@ -128,9 +128,6 @@ const LoginForm = () => {
                 description: 'Ocorreu um erro ao tentar fazer login',
             })
         }
-        if (rememberMe) {
-            saveCurrentLogin()
-        }
     }
 
     return (
