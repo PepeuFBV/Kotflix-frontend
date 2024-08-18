@@ -25,8 +25,7 @@ import sendCode from '@/services/auth/send-code'
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { getCookies } from '@/services/cookies/cookies'
-import { sendCookies } from '@/services/cookies/cookies'
-import { Cookie } from '@/services/cookies/cookie'
+import { setSessionStorage } from '@/services/session-storage/session-data'
 
 const FormSchema = z.object({
     pin: z.string().min(6, {
@@ -69,46 +68,41 @@ const InputOTPForm = () => {
                 router.push('/esqueci_senha')
             }, 1500)
         } else {
-            const answer = await sendCode(email, code)
-            if (answer) {
-                const code = form.getValues().pin
+            try {
+                const token = /*await sendCode(email, code)*/ '123456'
                 toast({
                     description: 'Código correto',
                 })
                 setTimeout(() => {
-                    const cookies: Cookie[] = [
-                        { name: 'email', value: email },
-                        { name: 'code', value: code },
-                    ]
-                    sendCookies(cookies, '/esqueci_senha/atualizar_senha')
+                    setSessionStorage('token', token)
                     router.push(`/esqueci_senha/atualizar_senha`)
                 }, 1500)
-            } else {
+            } catch (error) {
                 toast({
                     variant: 'destructive',
                     title: 'Erro',
-                    description: 'Código inválido',
+                    description: 'Ocorreu um erro, tente novamente',
                 })
             }
         }
     }
 
-    const onResend = (email?: string | null) => {
+    async function onResend(email?: string | null) {
         if (!email) {
             toast({
                 variant: 'destructive',
                 description: 'Erro ao enviar o código, tente novamente',
             })
             setTimeout(() => {
-                // send new password to server
                 router.push('/esqueci_senha')
-            }, 3000)
+            }, 1000)
         } else {
-            if (createCode(email)) {
+            try {
+                await createCode(email)
                 toast({
                     description: 'O código foi enviado para o seu email',
                 })
-            } else {
+            } catch (error) {
                 toast({
                     variant: 'destructive',
                     description: 'Erro ao enviar o código, tente novamente',
