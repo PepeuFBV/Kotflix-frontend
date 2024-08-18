@@ -10,4 +10,4 @@ const getSessionStorage = (name: string) => {
     return sessionStorage.getItem(name)
 }
 
-export { getSessionStorage }
+export { setSessionStorage, getSessionStorage }

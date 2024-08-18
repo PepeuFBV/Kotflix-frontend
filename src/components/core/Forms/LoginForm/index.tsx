@@ -22,7 +22,7 @@ import { sendCookies } from '@/services/cookies/cookies'
 import { getCookies, clearCookies } from '@/services/cookies/cookies'
 import { Cookie } from '@/services/cookies/cookie'
 import { useEffect, useState } from 'react'
-import { setLocalStorage } from '@/services/local-storage/local-data'
+import { setSessionStorage } from '@/services/session-storage/session-data'
 
 const schema = z.object({
     email: z
@@ -113,7 +113,7 @@ const LoginForm = () => {
                     // if the user unchecks the remember me checkbox, clear the previously saved login
                     clearSavedLogin()
                 }
-                setLocalStorage('token', response.token)
+                setSessionStorage('token', response.token)
                 setTimeout(() => {
                     router.push('/dashboard')
                 }, 1000)
