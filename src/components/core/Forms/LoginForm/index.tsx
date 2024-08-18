@@ -22,7 +22,7 @@ import { sendCookies } from '@/services/cookies/cookies'
 import { getCookies, clearCookies } from '@/services/cookies/cookies'
 import { Cookie } from '@/services/cookies/cookie'
 import { useEffect, useState } from 'react'
-import { useLocalStorage } from '@/services/local-storage/local-data'
+import { setLocalStorage } from '@/services/local-storage/local-data'
 
 const schema = z.object({
     email: z
@@ -101,8 +101,8 @@ const LoginForm = () => {
     // calls the api request to login
     async function onSubmit(values: z.infer<typeof schema>) {
         try {
-            const response = await login(values.email, values.password) // returns the token for user login
-            if (response) {
+            const response = await login(values.email, values.password) // returns the token and status code
+            if (response.status === 200) {
                 toast({
                     title: 'Sucesso',
                     description: 'Login efetuado com sucesso',
@@ -113,22 +113,30 @@ const LoginForm = () => {
                     // if the user unchecks the remember me checkbox, clear the previously saved login
                     clearSavedLogin()
                 }
-                useLocalStorage('token', response)
+                setLocalStorage('token', response.token)
                 setTimeout(() => {
                     router.push('/dashboard')
                 }, 1000)
+            }
+        } catch (error) {
+            const err = error as Error
+            if (err.message === 'Incorrect email or password') {
+                toast({
+                    title: 'Erro',
+                    description: 'Email ou senha incorretos',
+                })
+            } else if (err.message === 'Network error') {
+                toast({
+                    title: 'Erro',
+                    description:
+                        'Erro de rede. Por favor, tente novamente mais tarde.',
+                })
             } else {
                 toast({
                     title: 'Erro',
-                    description: 'Email ou senha inválidos',
+                    description: 'Ocorreu um erro ao tentar fazer login',
                 })
             }
-        } catch (error) {
-            console.log(error)
-            toast({
-                title: 'Erro',
-                description: 'Ocorreu um erro ao tentar fazer login',
-            })
         }
     }
 

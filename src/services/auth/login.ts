@@ -1,7 +1,7 @@
 export default async function login(
     email: string,
     password: string
-): Promise<string> {
+): Promise<{ token: string; status: number }> {
     try {
         const response = await fetch('http://localhost:8080/api/users/login', {
             method: 'POST',
@@ -12,7 +12,9 @@ export default async function login(
         })
 
         if (!response.ok) {
-            // Handle non-200 responses
+            if (response.status === 401) {
+                throw new Error('Incorrect email or password')
+            }
             const errorText = await response.text()
             throw new Error(
                 `HTTP error! Status: ${response.status}, Message: ${errorText}`
@@ -20,10 +22,11 @@ export default async function login(
         }
 
         const data = await response.json()
-        return data.token // return the token from the response
+        return { token: data.token, status: response.status } // Return the token and status code
     } catch (error) {
-        // Handle network or fetch errors
-        console.error('Fetch error:', error)
+        if (error instanceof TypeError) {
+            throw new Error('Network error')
+        }
         throw error
     }
 }
