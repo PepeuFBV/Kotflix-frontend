@@ -1,19 +1,29 @@
 export default async function sendCode(
     email: string,
     code: string
-): Promise<string> {
-    const response = await fetch('http://localhost:8080/api/auth/send_code', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email, code }),
-    })
+): Promise<{ token: string; status: number }> {
+    try {
+        const response = await fetch(
+            'http://localhost:8080/api/auth/send_code',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email, code }),
+            }
+        )
 
-    if (response.status !== 200) {
-        throw new Error(`Failed to send code: ${response.statusText}`)
+        if (response.status !== 200) {
+            throw new Error(`Code is wrong: ${response.statusText}`)
+        }
+
+        const data = await response.json()
+        return { token: data.token, status: response.status } // Return the token and status code
+    } catch (error) {
+        if (error instanceof TypeError) {
+            throw new Error('Network error')
+        }
+        throw error
     }
-
-    const data = await response.json()
-    return data.token
 }
