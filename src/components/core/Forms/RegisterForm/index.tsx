@@ -18,7 +18,6 @@ import Link from 'next/link'
 import userExists from '@/services/auth/user-exists'
 import { motion } from 'framer-motion'
 import { setSessionStorage } from '@/services/session-storage/session-data'
-import { Cookie } from '@/services/cookies/cookie'
 
 const schema = z
     .object({
