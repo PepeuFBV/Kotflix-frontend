@@ -5,9 +5,18 @@ import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { setSessionStorage } from '@/services/session-storage/session-data'
+import { useState } from 'react'
 
 export default function Home() {
     const router = useRouter()
+
+    const [email, setEmail] = useState<string>('')
+
+    const handleSignup = () => {
+        setSessionStorage('signup', email)
+        router.push('/cadastrar')
+    }
 
     return (
         <div className="flex h-full w-full flex-col items-center justify-center space-y-56">
@@ -61,12 +70,15 @@ export default function Home() {
                                 <Input
                                     placeholder="Digite seu e-mail"
                                     className="grow"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
                                 />
-                                <Link href="/cadastrar_se" className="">
-                                    <Button variant="default">
-                                        Cadastrar-se
-                                    </Button>
-                                </Link>
+                                <Button
+                                    variant="default"
+                                    onClick={() => handleSignup()}
+                                >
+                                    Cadastrar-se
+                                </Button>
                             </div>
                             <p className="mt-2 text-xs text-white lg:text-sm">
                                 1° mês grátis
