@@ -57,12 +57,20 @@ export default function ResetPassword1() {
                         description: 'Email enviado com sucesso',
                     })
                     setTimeout(() => {
+                        const dateOfExpiration = new Date()
+                        dateOfExpiration.setHours(
+                            dateOfExpiration.getHours() + 2
+                        ) // 2 hours from now
                         const cookies: Cookie[] = [
-                            { name: 'email', value: values.email },
+                            {
+                                name: 'email',
+                                value: values.email,
+                                expires: dateOfExpiration,
+                            },
                         ]
                         sendCookies(cookies, 'esqueci_senha/codigo')
                         router.push(`/esqueci_senha/codigo`)
-                    }, 1500)
+                    }, 1000)
                 }
             } else {
                 toast({
