@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { setSessionStorage } from '@/services/session-storage/session-data'
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 
 export default function Home() {
     const router = useRouter()
@@ -15,7 +16,7 @@ export default function Home() {
 
     const handleSignup = () => {
         setSessionStorage('signup', email)
-        router.push('/cadastrar')
+        router.push('/cadastrar_se')
     }
 
     return (
@@ -73,17 +74,20 @@ export default function Home() {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                 />
-                                <div className="flex flex-col items-center">
-                                    <Button
-                                        variant="default"
-                                        onClick={() => handleSignup()}
+                                <div
+                                    className="flex flex-col items-center"
+                                    onClick={() => handleSignup()}
+                                >
+                                    <motion.div
+                                        className="h-full w-full"
+                                        initial={{ scale: 0.98 }}
+                                        whileHover={{ scale: 1.03 }}
                                     >
-                                        Cadastrar-se
-                                    </Button>
-                                    <p
-                                        onClick={() => handleSignup()}
-                                        className="cursor-pointer rounded-b-lg bg-[#35006B] px-3 py-1 text-xs text-white lg:text-sm"
-                                    >
+                                        <Button variant="default">
+                                            Cadastrar-se
+                                        </Button>
+                                    </motion.div>
+                                    <p className="cursor-pointer rounded-b-lg bg-[#35006B] px-3 py-1 text-xs text-white lg:text-sm">
                                         1° mês grátis
                                     </p>
                                 </div>

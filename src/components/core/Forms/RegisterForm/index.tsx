@@ -19,6 +19,11 @@ import userExists from '@/services/auth/user-exists'
 import { motion } from 'framer-motion'
 import { sendCookies } from '@/services/cookies/cookies'
 import { Cookie } from '@/services/cookies/cookie'
+import {
+    getSessionStorage,
+    setSessionStorage,
+} from '@/services/session-storage/session-data'
+import { useEffect } from 'react'
 
 const schema = z
     .object({
@@ -44,6 +49,14 @@ const schema = z
 
 const RegisterForm = () => {
     const router = useRouter()
+
+    useEffect(() => {
+        const email = getSessionStorage('signup')
+        if (email) {
+            form.setValue('email', email)
+        }
+        setSessionStorage('signup', '') // clean up after use
+    }, [])
 
     const form = useForm({
         resolver: zodResolver(schema),
