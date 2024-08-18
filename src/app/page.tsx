@@ -1,70 +1,112 @@
 'use client'
 
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
 import { useRouter } from 'next/navigation'
+import Image from 'next/image'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 
 export default function Home() {
     const router = useRouter()
-    return (
-        <div
-            className="relative flex min-h-screen w-full flex-col items-center justify-center bg-cover bg-center"
-            style={{backgroundImage:'linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 1)), url(./entrypage.png)'}}>
 
-            <div className="relative z-10 w-full">
-                <div className="absolute top-4 right-4">
-                    <Link href="autenticacao/entrar">
-                        <div className="flex flex-col items-end">
-                            <p className="text-xxs lg:text-xs text-white rounded-md mb-1">
-                                Já tem uma conta?
-                            </p>
-                            <button className="px-8 py-0.5 bg-purple-500 text-white rounded-md">
-                                Entrar
-                            </button>
-                        </div>
+    return (
+        <div className="flex h-full w-full flex-col items-center justify-center space-y-56">
+            <div className="absolute right-12 top-8">
+                <div className="flex flex-col items-end">
+                    <p className="text-xxs mb-1 rounded-md text-white lg:text-xs">
+                        Já tem uma conta?
+                    </p>
+                    <Link href="/entrar" className="h-full w-full">
+                        <Button
+                            variant="secondary"
+                            color="white"
+                            className="h-full w-full"
+                        >
+                            Entrar
+                        </Button>
                     </Link>
                 </div>
-                <div className="text-center mt-60">
-                    <img
-                        src="/Kotflix-logo 2.png"
-                        alt="logo"
-                        className="mx-auto"
-                    />
-                    <p className="mt-4 text-lg lg:text-2xl text-white">Filmes e séries sob demanda</p>
-                    <p className="mt-0.2 text-sm lg:text-lg text-white">Assine agora, sem compromisso</p>
-                </div>
-                <div className="mt-8 flex flex-col items-center space-y-2">
-                    <div className="flex items-center space-x-4">
-                        <input
-                            type="email"
-                            placeholder="Email"
-                            className="px-40 py-2 rounded-md border-none"
-                        />
-                        <Link href="/autenticacao/cadastrar_se">
-                            <button className="px-4 py-2 bg-purple-500 text-white rounded-md">
-                                Cadastrar-se
-                            </button>
-                        </Link>
+            </div>
+            <div className="flex h-full w-full flex-col items-center justify-center space-y-3">
+                <Image
+                    src="/entrypage.png"
+                    alt="Kotflix logo"
+                    width={5744 / 2}
+                    height={3540 / 2}
+                    className="absolute -z-20 h-full w-full"
+                    quality={100}
+                    loading="eager"
+                />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/10 to-black"></div>
+                <Image
+                    src="/logo.png"
+                    alt="Kotflix logo"
+                    width={275}
+                    height={40}
+                    quality={100}
+                    loading="eager"
+                />
+                <div className="h-full w-full space-y-10">
+                    <div className="text-center">
+                        <h1 className="text-4xl">
+                            Filmes e séries sob demanda
+                        </h1>
+                        <h2 className="text-xl">
+                            Assine agora, sem compromisso
+                        </h2>
                     </div>
-                    <p className="text-xs lg:text-sm text-white mt-2">1° mês grátis</p>
-                </div>
-                <div className="flex flex-col mt-10 space-y-0 w-full max-w-26xl px-6">
-                    <div className="flex flex-row justify-start w-full">
-                        <img
-                            src="/Area 1.png"
-                            alt="Imagem do serviço"
-                            className="rounded-md w-full lg:w-14/2"
-                        />
-                    </div>
-                    <div className="flex flex-row justify-end w-full mt-0">
-                        <img
-                            src="/Area 2.png"
-                            alt="Imagem do serviço 2"
-                            className="rounded-md w-full lg:w-8/2"
-                        />
+                    <div className="flex h-full w-full items-center justify-center">
+                        <div className="flex h-full w-[47%] flex-col items-center justify-center space-y-2">
+                            <div className="flex h-full w-full items-center justify-center space-x-4">
+                                <Input
+                                    placeholder="Digite seu e-mail"
+                                    className="grow"
+                                />
+                                <Link href="/cadastrar_se" className="">
+                                    <Button variant="default">
+                                        Cadastrar-se
+                                    </Button>
+                                </Link>
+                            </div>
+                            <p className="mt-2 text-xs text-white lg:text-sm">
+                                1° mês grátis
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
+            <div className="grid h-full w-full grid-cols-2 items-center justify-center space-x-24 px-36 pt-16">
+                <div className="col-span-1 flex flex-col items-center space-y-1 text-center">
+                    <h2 className="text-4xl">Aproveite sem limites</h2>
+                    <h3 className="text-wrap text-2xl">
+                        Desfrute de um catálogo de mais de 17 mil filmes e
+                        séries
+                    </h3>
+                </div>
+                <Image
+                    src="/tv.png"
+                    alt="Imagem da tela inicial"
+                    width={400}
+                    height={200}
+                    quality={100}
+                    loading="lazy"
+                    className="col-span-1"
+                />
+            </div>
+            <div className="grid h-full w-full grid-cols-2 items-center justify-center space-x-24 px-36 pb-48 pt-12">
+                <div className="">
+                    <p>test</p>
+                </div>
+                <div className="col-span-1 flex flex-col items-center space-y-1 text-center">
+                    <h2 className="text-4xl">
+                        Filmes e séries personalizados para você
+                    </h2>
+                    <h3 className="text-wrap text-center text-2xl">
+                        Explore um sistema de recomendação refinado
+                        especialistas em Inteligência Artifícial
+                    </h3>
+                </div>
+            </div>
         </div>
-    );
+    )
 }
