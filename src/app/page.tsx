@@ -66,23 +66,28 @@ export default function Home() {
                     </div>
                     <div className="flex h-full w-full items-center justify-center">
                         <div className="flex h-full w-[47%] flex-col items-center justify-center space-y-2">
-                            <div className="flex h-full w-full items-center justify-center space-x-4">
+                            <div className="flex h-full w-full justify-center space-x-4">
                                 <Input
                                     placeholder="Digite seu e-mail"
                                     className="grow"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                 />
-                                <Button
-                                    variant="default"
-                                    onClick={() => handleSignup()}
-                                >
-                                    Cadastrar-se
-                                </Button>
+                                <div className="flex flex-col items-center">
+                                    <Button
+                                        variant="default"
+                                        onClick={() => handleSignup()}
+                                    >
+                                        Cadastrar-se
+                                    </Button>
+                                    <p
+                                        onClick={() => handleSignup()}
+                                        className="cursor-pointer rounded-b-lg bg-[#35006B] px-3 py-1 text-xs text-white lg:text-sm"
+                                    >
+                                        1° mês grátis
+                                    </p>
+                                </div>
                             </div>
-                            <p className="mt-2 text-xs text-white lg:text-sm">
-                                1° mês grátis
-                            </p>
                         </div>
                     </div>
                 </div>
