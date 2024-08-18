@@ -1,7 +1,5 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-
 // for setting data in localStorage
 const setLocalStorage = (name: string, initialValue: string) => {
     localStorage.setItem(name, initialValue)
