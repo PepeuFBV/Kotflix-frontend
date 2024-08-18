@@ -66,7 +66,7 @@ const InputOTPForm = () => {
             })
             setTimeout(() => {
                 router.push('/esqueci_senha')
-            }, 1500)
+            }, 1000)
         } else {
             try {
                 const token = /*await sendCode(email, code)*/ '123456'
@@ -76,12 +76,12 @@ const InputOTPForm = () => {
                 setTimeout(() => {
                     setSessionStorage('token', token)
                     router.push(`/esqueci_senha/atualizar_senha`)
-                }, 1500)
+                }, 1000)
             } catch (error) {
                 toast({
                     variant: 'destructive',
                     title: 'Erro',
-                    description: 'Ocorreu um erro, tente novamente',
+                    description: 'Erro na conexão com o servidor',
                 })
             }
         }
@@ -91,6 +91,7 @@ const InputOTPForm = () => {
         if (!email) {
             toast({
                 variant: 'destructive',
+                title: 'Erro',
                 description: 'Erro ao enviar o código, tente novamente',
             })
             setTimeout(() => {
@@ -105,7 +106,8 @@ const InputOTPForm = () => {
             } catch (error) {
                 toast({
                     variant: 'destructive',
-                    description: 'Erro ao enviar o código, tente novamente',
+                    title: 'Erro',
+                    description: 'Erro na conexão com o servidor',
                 })
             }
         }

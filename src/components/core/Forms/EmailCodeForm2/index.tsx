@@ -23,7 +23,7 @@ import sendNewAccountCode from '@/services/auth/send-new-account-code'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import sendCode from '@/services/auth/send-code'
-import { motion } from 'framer-motion'
+import { motion, useTime } from 'framer-motion'
 import { getCookies } from '@/services/cookies/cookies'
 import { setSessionStorage } from '@/services/session-storage/session-data'
 
@@ -78,15 +78,19 @@ const EmailCodeForm2 = () => {
             } else {
                 toast({
                     variant: 'destructive',
+                    title: 'Erro',
                     description: 'Código inválido, tente novamente',
                 })
             }
         } else {
             toast({
                 variant: 'destructive',
-                description:
-                    'Código não pode ser enviado ao servidor, tente novamente',
+                title: 'Erro',
+                description: 'Erro na conexão com o servidor',
             })
+            setTimeout(() => {
+                router.push('/cadastrar_se')
+            }, 1000)
         }
     }
 
@@ -102,19 +106,21 @@ const EmailCodeForm2 = () => {
                 } else {
                     toast({
                         variant: 'destructive',
+                        title: 'Erro',
                         description: 'Erro ao reenviar código, tente novamente',
                     })
                 }
             } catch (error) {
                 toast({
                     variant: 'destructive',
-                    description:
-                        'Código não pode ser enviado ao servidor, tente novamente',
+                    title: 'Erro',
+                    description: 'Erro na conexão com o servidor',
                 })
             }
         } else {
             toast({
                 variant: 'destructive',
+                title: 'Erro',
                 description:
                     'Código não pode ser enviado ao servidor, tente novamente',
             })

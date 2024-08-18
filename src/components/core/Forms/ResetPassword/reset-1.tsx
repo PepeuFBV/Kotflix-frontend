@@ -47,8 +47,7 @@ export default function ResetPassword1() {
                     toast({
                         variant: 'destructive',
                         title: 'Erro',
-                        description:
-                            'Ocorreu um erro na comunicação com o servidor ao enviar o email, tente novamente',
+                        description: 'Erro na conexão com o servidor',
                     })
                     return
                 } else {
@@ -82,8 +81,7 @@ export default function ResetPassword1() {
             toast({
                 variant: 'destructive',
                 title: 'Erro',
-                description:
-                    'Ocorreu um erro na comunicação com o servidor ao enviar o email',
+                description: 'Erro na conexão com o servidor',
             })
         }
     }
