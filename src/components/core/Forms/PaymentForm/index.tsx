@@ -96,6 +96,7 @@ const PaymentForm = () => {
             if (!token && values && token !== null) {
                 toast({
                     variant: 'destructive',
+                    title: 'Erro',
                     description: 'Ocorreu um erro, tente novamente',
                 })
                 setTimeout(() => {
@@ -115,13 +116,18 @@ const PaymentForm = () => {
                 // } else {
                 //     toast({
                 //         variant: 'destructive',
+                //         title: 'Erro',
                 //         description: 'Erro ao salvar os dados de pagamento',
                 //     })
                 // }
             }
         } catch (error) {
             if (error instanceof Error) {
-                toast({ variant: 'destructive', description: error.message })
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Erro na conexão com o servidor',
+                })
             }
         }
     }

@@ -28,29 +28,21 @@ export default function Confirmacao() {
             })
             setTimeout(() => {
                 router.push('/dashboard')
-            }, 3000)
+            }, 1000)
         }
         try {
             if (email && password) {
                 const response = await login(email, password)
-                if (response.ok) {
+                if (response.status === 200) {
                     toast({
                         title: 'Sucesso',
                         description: 'Login realizado com sucesso',
                     })
                     setTimeout(() => {
                         router.push('/dashboard')
-                    }, 3000)
+                    }, 1000)
                 }
             }
-            toast({
-                title: 'Erro',
-                description: 'Ocorreu um erro',
-            })
-            setTimeout(() => {
-                router.push('/dashboard')
-            }, 3000)
-        } catch (error) {
             toast({
                 variant: 'destructive',
                 title: 'Erro',
@@ -58,7 +50,16 @@ export default function Confirmacao() {
             })
             setTimeout(() => {
                 router.push('/dashboard')
-            }, 3000)
+            }, 1000)
+        } catch (error) {
+            toast({
+                variant: 'destructive',
+                title: 'Erro',
+                description: 'Erro na conexão com o servidor',
+            })
+            setTimeout(() => {
+                router.push('/dashboard')
+            }, 1000)
         }
     }
 

@@ -88,9 +88,9 @@ const RegisterForm = () => {
             }
         } catch (error) {
             toast({
+                variant: 'destructive',
                 title: 'Erro',
-                description:
-                    'Erro ao criar conta, sem comunicação com o servidor',
+                description: 'Erro na conexão com o servidor',
             })
         }
     }

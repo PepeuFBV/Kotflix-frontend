@@ -127,12 +127,13 @@ const LoginForm = () => {
                 })
             } else if (err.message === 'Network error') {
                 toast({
+                    variant: 'destructive',
                     title: 'Erro',
-                    description:
-                        'Erro de rede. Por favor, tente novamente mais tarde.',
+                    description: 'Erro na conexão com o servidor',
                 })
             } else {
                 toast({
+                    variant: 'destructive',
                     title: 'Erro',
                     description: 'Ocorreu um erro ao tentar fazer login',
                 })

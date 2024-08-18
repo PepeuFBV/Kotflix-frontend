@@ -63,6 +63,7 @@ const ResetPassword2 = () => {
     const onSubmit = async (values: z.infer<typeof schema>) => {
         if (!token) {
             toast({
+                variant: 'destructive',
                 title: 'Erro',
                 description: 'Ocorreu um erro, tente novamente',
             })
@@ -82,6 +83,7 @@ const ResetPassword2 = () => {
                 }, 1000)
             } else {
                 toast({
+                    variant: 'destructive',
                     title: 'Erro',
                     description: 'Ocorreu um erro, tente novamente',
                 })
