@@ -19,7 +19,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useState } from 'react'
 import changePassword from '@/services/auth/change-password'
 import { motion } from 'framer-motion'
-import { getCookies } from '@/services/cookies/cookies'
+import { getSessionStorage } from '@/services/session-storage/session-data'
 
 const schema = z
     .object({
@@ -44,22 +44,13 @@ const schema = z
 
 const ResetPassword2 = () => {
     const router = useRouter()
-    const [cookies, setCookies] = useState<string[] | null>(null)
+    const [token, setToken] = useState<string | null>(null)
 
     useEffect(() => {
-        const fetchCookies = async () => {
-            const cookiesArray = await getCookies()
-            setCookies(cookiesArray)
-        }
-        fetchCookies()
+        // fetch token from session storage
+        const token = getSessionStorage('token')
+        setToken(token)
     }, [])
-
-    const email = cookies
-        ?.find((cookie) => cookie.includes('email'))
-        ?.split('=')[1]
-    const code = cookies
-        ?.find((cookie) => cookie.includes('code'))
-        ?.split('=')[1]
 
     const form = useForm({
         resolver: zodResolver(schema),
@@ -70,7 +61,7 @@ const ResetPassword2 = () => {
     })
 
     const onSubmit = async (values: z.infer<typeof schema>) => {
-        if (!email || !code) {
+        if (!token) {
             toast({
                 title: 'Erro',
                 description: 'Ocorreu um erro, tente novamente',
@@ -79,8 +70,8 @@ const ResetPassword2 = () => {
                 router.push('/esqueci_senha')
             })
         } else {
-            const response = await changePassword(email, code, values.password1)
-            if (response.ok) {
+            const response = await changePassword(token, values.password1)
+            if (response.status === 200) {
                 toast({
                     title: 'Sucesso',
                     description:
@@ -88,7 +79,7 @@ const ResetPassword2 = () => {
                 })
                 setTimeout(() => {
                     router.push('/entrar')
-                }, 3000)
+                }, 1000)
             } else {
                 toast({
                     title: 'Erro',

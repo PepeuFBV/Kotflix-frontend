@@ -1,8 +1,7 @@
 export default async function login(
-    email: string,
-    code: string,
+    token: string,
     password: string
-): Promise<Response> {
+): Promise<{ status: number }> {
     try {
         const response = await fetch('http://localhost:8080/', {
             //TODO
@@ -10,7 +9,7 @@ export default async function login(
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ email, code, password }),
+            body: JSON.stringify({ token, password }),
         })
 
         if (!response.ok) {
@@ -21,10 +20,9 @@ export default async function login(
             )
         }
 
-        return response
+        return { status: response.status } // Return the status code
     } catch (error) {
         // Handle network or fetch errors
-        console.error('Fetch error:', error)
         throw error
     }
 }
