@@ -2,23 +2,14 @@
 
 import { useState, useEffect } from 'react'
 
-// for seting data in localStorage
-const useLocalStorage = (name: string, initialValue: string) => {
-    const [value, setValue] = useState<string>(() => {
-        const storedValue = localStorage.getItem(name)
-        return storedValue !== null ? storedValue : initialValue
-    })
-
-    useEffect(() => {
-        localStorage.setItem(name, value)
-    }, [name, value])
-
-    return [value, setValue] as const
+// for setting data in localStorage
+const setLocalStorage = (name: string, initialValue: string) => {
+    localStorage.setItem(name, initialValue)
 }
 
 // for getting data from localStorage
-const getLocalStorage = (name: string) => {
+const getLocalStorage = (name: string): string | null => {
     return localStorage.getItem(name)
 }
 
-export { useLocalStorage, getLocalStorage }
+export { setLocalStorage, getLocalStorage }
