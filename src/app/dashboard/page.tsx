@@ -1,12 +1,13 @@
 'use client'
 
-import { getLocalStorage } from '@/services/local-storage/local-data'
+import { getSessionStorage } from '@/services/session-storage/session-data'
 import { useRouter } from 'next/navigation'
 
 export default function Dashboard() {
     const router = useRouter()
 
-    if (!getLocalStorage('token')) {
+    if (!getSessionStorage('token')) {
+        // TODO: send token to backend to check if it's valid
         router.push('/entrar')
     } else {
         return (
