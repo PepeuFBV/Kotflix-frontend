@@ -27,13 +27,18 @@ export default function Home() {
                         Já tem uma conta?
                     </p>
                     <Link href="/entrar" className="h-full w-full">
-                        <Button
-                            variant="secondary"
-                            color="white"
-                            className="h-full w-full"
+                        <motion.div
+                            initial={{ scale: 1 }}
+                            whileHover={{ scale: 1.05 }}
                         >
-                            Entrar
-                        </Button>
+                            <Button
+                                variant="secondary"
+                                color="white"
+                                className="h-full w-full"
+                            >
+                                Entrar
+                            </Button>
+                        </motion.div>
                     </Link>
                 </div>
             </div>
@@ -96,8 +101,8 @@ export default function Home() {
                     </div>
                 </div>
             </div>
-            <div className="grid h-full w-full grid-cols-2 items-center justify-center space-x-24 px-36 pt-16">
-                <div className="col-span-1 flex flex-col items-center space-y-1 text-center">
+            <div className="grid h-full w-full grid-cols-2 items-center justify-center space-x-28 px-40 pt-16">
+                <div className="col-span-1 flex flex-col items-center space-y-2 text-center">
                     <h2 className="text-4xl">Aproveite sem limites</h2>
                     <h3 className="text-wrap text-2xl">
                         Desfrute de um catálogo de mais de 17 mil filmes e
@@ -113,19 +118,22 @@ export default function Home() {
                     loading="lazy"
                     className="col-span-1"
                 />
+                <div className="absolute shadow-[0_35px_60px_-15px_rgba(35,35,35,20)]"></div>
             </div>
-            <div className="grid h-full w-full grid-cols-2 items-center justify-center space-x-24 px-36 pb-48 pt-12">
-                <div className="">
-                    <p>test</p>
-                </div>
-                <div className="col-span-1 flex flex-col items-center space-y-1 text-center">
+            <div className="flex h-full w-full items-center justify-center space-x-28 pb-60 pt-12">
+                <div className="flex flex-col items-center space-y-2 text-center">
                     <h2 className="text-4xl">
                         Filmes e séries personalizados para você
                     </h2>
-                    <h3 className="text-wrap text-center text-2xl">
-                        Explore um sistema de recomendação refinado
-                        especialistas em Inteligência Artifícial
-                    </h3>
+                    <div className="flex flex-col items-center justify-center">
+                        <h3 className="text-wrap text-center text-2xl">
+                            Explore um sistema de recomendação refinado
+                            especialistas em Inteligência Artifícial
+                        </h3>
+                        <p className="text-2xl">
+                            Descubra os seus favoritos filmes e series
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
