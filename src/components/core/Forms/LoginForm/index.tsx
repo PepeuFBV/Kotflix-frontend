@@ -19,9 +19,10 @@ import { toast } from '@/components/ui/use-toast'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { sendCookies } from '@/services/cookies/cookies'
-import { getCookies } from '@/services/cookies/cookies'
+import { getCookies, clearCookies } from '@/services/cookies/cookies'
 import { Cookie } from '@/services/cookies/cookie'
 import { useEffect, useState } from 'react'
+import { setSessionStorage } from '@/services/session-storage/session-data'
 
 const schema = z.object({
     email: z
@@ -80,11 +81,6 @@ const LoginForm = () => {
     function saveCurrentLogin() {
         const cookies: Cookie[] = [
             {
-                name: 'rememberMe',
-                value: 'true',
-                expires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days
-            },
-            {
                 name: 'email',
                 value: form.getValues('email'),
                 expires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days
@@ -95,39 +91,52 @@ const LoginForm = () => {
                 expires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days
             },
         ]
-        sendCookies(cookies, '/autenticacao/entrar')
+        sendCookies(cookies, '/entrar')
+    }
+
+    function clearSavedLogin() {
+        clearCookies('/entrar')
     }
 
     // calls the api request to login
     async function onSubmit(values: z.infer<typeof schema>) {
         try {
-            const response = await login(values.email, values.password)
-            if (response) {
+            const response = await login(values.email, values.password) // returns the token and status code
+            if (response.status === 200) {
                 toast({
                     title: 'Sucesso',
                     description: 'Login efetuado com sucesso',
                 })
                 if (rememberMe) {
                     saveCurrentLogin()
+                } else {
+                    // if the user unchecks the remember me checkbox, clear the previously saved login
+                    clearSavedLogin()
                 }
+                setSessionStorage('token', response.token)
                 setTimeout(() => {
                     router.push('/dashboard')
-                }, 1500)
+                }, 1000)
+            }
+        } catch (error) {
+            const err = error as Error
+            if (err.message === 'Incorrect email or password') {
+                toast({
+                    title: 'Erro',
+                    description: 'Email ou senha incorretos',
+                })
+            } else if (err.message === 'Network error') {
+                toast({
+                    title: 'Erro',
+                    description:
+                        'Erro de rede. Por favor, tente novamente mais tarde.',
+                })
             } else {
                 toast({
                     title: 'Erro',
-                    description: 'Email ou senha inválidos',
+                    description: 'Ocorreu um erro ao tentar fazer login',
                 })
             }
-        } catch (error) {
-            console.log(error)
-            toast({
-                title: 'Erro',
-                description: 'Ocorreu um erro ao tentar fazer login',
-            })
-        }
-        if (rememberMe) {
-            saveCurrentLogin()
         }
     }
 
@@ -190,7 +199,7 @@ const LoginForm = () => {
                                         variant="link"
                                         className="m-0 mr-1 items-start p-0"
                                     >
-                                        <Link href="/autenticacao/esqueci_senha">
+                                        <Link href="/esqueci_senha">
                                             Esqueci minha senha
                                         </Link>
                                     </Button>
@@ -209,10 +218,7 @@ const LoginForm = () => {
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 1 }}
                         >
-                            <Link
-                                href="/autenticacao/cadastrar_se"
-                                className="w-full"
-                            >
+                            <Link href="/cadastrar_se" className="w-full">
                                 <Button
                                     variant="default"
                                     type="button"

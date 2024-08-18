@@ -59,12 +59,14 @@ const RegisterForm = () => {
             const response = await userExists(values.email)
             if (response.status === 404) {
                 // 404 means email is not in use
+                const expires = new Date()
+                expires.setHours(expires.getHours() + 2) // 2 hour
                 const cookies: Cookie[] = [
-                    { name: 'email', value: values.email },
-                    { name: 'password', value: values.password1 },
+                    { name: 'email', value: values.email, expires },
+                    { name: 'password', value: values.password1, expires },
                 ]
-                sendCookies(cookies, 'autenticacao/cadastrar_se/codigo')
-                router.push(`/autenticacao/cadastrar_se/codigo`)
+                sendCookies(cookies, '/cadastrar_se/codigo')
+                router.push(`/cadastrar_se/codigo`)
             } else {
                 toast({
                     title: 'Erro',
@@ -140,7 +142,7 @@ const RegisterForm = () => {
                 </div>
                 <div className="flex w-full items-center justify-center space-x-7 text-center lg:space-x-16">
                     <div className="w-[25%] py-6 md:w-[15%] md:py-0">
-                        <Link href="/autenticacao/entrar" className="w-full">
+                        <Link href="/entrar" className="w-full">
                             <Button
                                 type="button"
                                 variant="outline"

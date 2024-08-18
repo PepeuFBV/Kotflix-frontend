@@ -25,8 +25,7 @@ import { useRouter } from 'next/navigation'
 import sendCode from '@/services/auth/send-code'
 import { motion } from 'framer-motion'
 import { getCookies } from '@/services/cookies/cookies'
-import { sendCookies } from '@/services/cookies/cookies'
-import { Cookie } from '@/services/cookies/cookie'
+import { setSessionStorage } from '@/services/session-storage/session-data'
 
 const FormSchema = z.object({
     pin: z.string().min(6, {
@@ -62,25 +61,20 @@ const EmailCodeForm2 = () => {
     })
 
     const onSubmit = async () => {
-        // TODO: fix this bullshit, this should check with the server on the code atribute
-        const answer = await sendNewAccountCode()
-        if (answer && email && password) {
+        if (email && password) {
+            // sends a new code to the email
             const code = form.getValues().pin
             const response = await sendCode(email, code)
-            if (response) {
+            if (response.status === 200) {
                 toast({
                     title: 'Sucesso',
                     description: 'Código verificado',
                 })
                 setTimeout(() => {
-                    // send new password to server
-                    const cookies: Cookie[] = [
-                        { name: 'email', value: email },
-                        { name: 'password', value: password },
-                    ]
-                    sendCookies(cookies, 'autenticacao/cadastrar_se/pagamento')
-                    router.push(`/autenticacao/cadastrar_se/pagamento`)
-                }, 1500)
+                    // get token and save it to the session storage
+                    setSessionStorage('token', response.token)
+                    router.push(`/cadastrar_se/pagamento`)
+                }, 1000)
             } else {
                 toast({
                     variant: 'destructive',
@@ -96,18 +90,35 @@ const EmailCodeForm2 = () => {
         }
     }
 
-    const onResend = async (email?: string | null) => {
-        const answer = await sendNewAccountCode() // sends a new code to the email
-        if (answer) {
-            toast({
-                title: 'Sucesso',
-                description: 'Código reenviado',
-            })
+    const onResend = async () => {
+        if (email && password) {
+            try {
+                const answer = await sendNewAccountCode(email, password) // sends a new code to the email
+                if (answer.status === 200) {
+                    toast({
+                        title: 'Sucesso',
+                        description: 'Código reenviado',
+                    })
+                } else {
+                    toast({
+                        variant: 'destructive',
+                        description: 'Erro ao reenviar código, tente novamente',
+                    })
+                }
+            } catch (error) {
+                toast({
+                    variant: 'destructive',
+                    description:
+                        'Código não pode ser enviado ao servidor, tente novamente',
+                })
+            }
         } else {
             toast({
                 variant: 'destructive',
-                description: 'Erro ao reenviar código, tente novamente',
+                description:
+                    'Código não pode ser enviado ao servidor, tente novamente',
             })
+            router.push('/cadastrar_se')
         }
     }
 
@@ -158,7 +169,7 @@ const EmailCodeForm2 = () => {
                         <Button
                             type="button"
                             className="w-full text-wrap text-xs md:text-sm"
-                            onClick={() => onResend(email)}
+                            onClick={() => onResend()}
                         >
                             Reenviar código
                         </Button>
@@ -181,7 +192,7 @@ const EmailCodeForm2 = () => {
                         type="button"
                         variant="outline"
                         className="w-[25%] py-4 text-xs md:w-[15%] md:text-sm"
-                        onClick={() => router.push('/autenticacao/entrar')}
+                        onClick={() => router.push('/entrar')}
                     >
                         Cancelar
                     </Button>

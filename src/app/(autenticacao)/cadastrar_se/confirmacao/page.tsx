@@ -15,7 +15,7 @@ export default function Confirmacao() {
 
     // useEffect(() => {
     //     if (!email || !password) {
-    //         router.push('/autenticacao/cadastrar_se')
+    //         router.push('/cadastrar_se')
     //     }
     // }, [email, password])
 

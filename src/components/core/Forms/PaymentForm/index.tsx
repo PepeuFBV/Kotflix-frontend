@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/form'
 import { Button } from '@/components/ui/button'
 import { z } from 'zod'
-import { useForm } from 'react-hook-form'
+import { set, useForm } from 'react-hook-form'
 import { toast } from '@/components/ui/use-toast'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'next/navigation'
@@ -24,10 +24,9 @@ import {
 import { countries } from './countries'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { getCookies } from '@/services/cookies/cookies'
-import { sendCookies } from '@/services/cookies/cookies'
-import { Cookie } from '@/services/cookies/cookie'
+import { getSessionStorage } from '@/services/session-storage/session-data'
 import { useEffect, useState } from 'react'
+import registerPaymentMethod from '@/services/auth/register-payment'
 
 type PaymentMethod = {
     cardName: string
@@ -79,36 +78,51 @@ const schema = z
 const PaymentForm = () => {
     const router = useRouter()
 
-    const [cookies, setCookies] = useState<string[] | null>(null)
+    const [token, setToken] = useState<string | null>('')
 
     useEffect(() => {
-        const fetchCookies = async () => {
-            const cookiesArray = await getCookies()
-            setCookies(cookiesArray)
+        const fetchSessionStorage = async () => {
+            const token = await getSessionStorage('token')
+            setToken(token)
         }
-        fetchCookies()
     }, [])
-
-    const email = cookies
-        ?.find((cookie) => cookie.includes('email'))
-        ?.split('=')[1]
-    const password = cookies
-        ?.find((cookie) => cookie.includes('password'))
-        ?.split('=')[1]
 
     const form = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
     })
 
     async function onSubmit(values: z.infer<typeof schema>) {
-        if (true /*await register(email, password, values)*/) {
-            // envia email, senha e dados de pagamento para o servidor
-            router.push('/autenticacao/cadastrar_se/confirmacao')
-        } else {
-            toast({
-                title: 'Erro ao fazer cadastro',
-                description: 'Erro na conexão com o servidor, tente novamente',
-            })
+        try {
+            if (!token && values && token !== null) {
+                toast({
+                    variant: 'destructive',
+                    description: 'Ocorreu um erro, tente novamente',
+                })
+                setTimeout(() => {
+                    router.push('/cadastrar_se')
+                }, 1000)
+            } else {
+                // const response = await registerPaymentMethod(
+                //     token as string,
+                //     values
+                // )
+                // if (response.status === 200) {
+                //     toast({
+                //         title: 'Sucesso',
+                //         description: 'Pagamento efetuado',
+                //     })
+                //     router.push('/cadastrar_se/confirmacao')
+                // } else {
+                //     toast({
+                //         variant: 'destructive',
+                //         description: 'Erro ao salvar os dados de pagamento',
+                //     })
+                // }
+            }
+        } catch (error) {
+            if (error instanceof Error) {
+                toast({ variant: 'destructive', description: error.message })
+            }
         }
     }
 
@@ -265,7 +279,7 @@ const PaymentForm = () => {
                 </div>
                 <div className="flex w-full items-center justify-center space-x-7 text-center lg:space-x-16">
                     <div className="w-[25%] py-6 md:w-[15%] md:py-0">
-                        <Link href="/autenticacao/entrar" className="w-full">
+                        <Link href="/entrar" className="w-full">
                             <Button
                                 type="button"
                                 className="w-full"
