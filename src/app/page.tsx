@@ -65,12 +65,31 @@ export default function Home() {
                 />
                 <div className="h-full w-full space-y-10">
                     <div className="text-center">
-                        <h1 className="text-4xl">
+                        <motion.h1
+                            className="text-4xl"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.5 }}
+                        >
                             Filmes e séries sob demanda
-                        </h1>
-                        <h2 className="text-xl">
-                            Assine agora, sem compromisso
-                        </h2>
+                        </motion.h1>
+                        <div className="flex w-full justify-center text-xl">
+                            <motion.h2
+                                initial={{ opacity: 0, x: 100 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: 1, duration: 1 }}
+                                className=""
+                            >
+                                Assine agora,
+                            </motion.h2>
+                            <motion.h2
+                                initial={{ opacity: 0, x: -100 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: 1.4, duration: 1 }}
+                            >
+                                &nbsp;sem compromiso
+                            </motion.h2>
+                        </div>
                     </div>
                     <div className="flex h-full w-full items-center justify-center">
                         <div className="flex h-full w-[76%] flex-col items-center justify-center space-y-2 md:w-[47%]">
