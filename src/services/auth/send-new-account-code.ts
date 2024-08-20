@@ -3,13 +3,16 @@ export default async function sendNewAccountCode(
     password: string
 ): Promise<{ status: number }> {
     try {
-        const response = await fetch('http://localhost:8080/api/users/login', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ email, password }),
-        })
+        const response = await fetch(
+            'http://localhost:8080/api/auth/send_email_code',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email, password }),
+            }
+        )
 
         if (!response.ok) {
             const errorText = await response.text()
@@ -19,7 +22,7 @@ export default async function sendNewAccountCode(
         }
 
         const data = await response.json()
-        return { status: response.status } // Return the token and status code
+        return { status: data.status }
     } catch (error) {
         if (error instanceof TypeError) {
             throw new Error('Network error')

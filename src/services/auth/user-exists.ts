@@ -1,20 +1,29 @@
-export default async function userExists(email: string): Promise<Response> {
+'use client'
+
+export default async function userExists(
+    email: string
+): Promise<{ status: number }> {
     try {
+        const queryParams = new URLSearchParams({ email }).toString()
         const response = await fetch(
-            'http://localhost:8080/api/user/user_exists',
+            `http://localhost:8080/api/users/user_exists?${queryParams}`,
             {
-                method: 'POST',
+                method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ email }),
             }
         )
 
-        return response
+        if (response.status === 404) {
+            return { status: 404 }
+        }
+
+        return { status: response.status }
     } catch (error) {
-        // Handle network or fetch errors
-        console.error('Fetch error:', error)
+        if (error instanceof TypeError) {
+            throw new Error('Ocorreu um erro na conexão com o servidor')
+        }
         throw error
     }
 }

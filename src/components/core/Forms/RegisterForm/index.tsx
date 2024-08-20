@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { useForm } from 'react-hook-form'
+import { set, useForm } from 'react-hook-form'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/use-toast'
@@ -54,8 +54,8 @@ const RegisterForm = () => {
         const email = getSessionStorage('signup')
         if (email) {
             form.setValue('email', email)
+            setSessionStorage('signup', '')
         }
-        setSessionStorage('signup', '') // clean up after use
     }, [])
 
     const form = useForm({
@@ -75,8 +75,8 @@ const RegisterForm = () => {
                 const expires = new Date()
                 expires.setHours(expires.getHours() + 2) // 2 hour
                 const cookies: Cookie[] = [
-                    { name: 'email', value: values.email, expires },
-                    { name: 'password', value: values.password1, expires },
+                    { name: 'emailR', value: values.email, expires },
+                    { name: 'passwordR', value: values.password1, expires },
                 ]
                 sendCookies(cookies, '/cadastrar_se/codigo')
                 router.push(`/cadastrar_se/codigo`)

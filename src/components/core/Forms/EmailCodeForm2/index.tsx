@@ -23,7 +23,7 @@ import sendNewAccountCode from '@/services/auth/send-new-account-code'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import sendCode from '@/services/auth/send-code'
-import { motion, useTime } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { getCookies } from '@/services/cookies/cookies'
 import { setSessionStorage } from '@/services/session-storage/session-data'
 
@@ -36,9 +36,11 @@ const FormSchema = z.object({
 const EmailCodeForm2 = () => {
     const router = useRouter()
 
+    const [firstSend, setFirstSend] = useState<boolean>(true)
     const [cookies, setCookies] = useState<string[] | null>(null)
 
     useEffect(() => {
+        firstSendCall()
         const fetchCookies = async () => {
             const cookiesArray = await getCookies()
             setCookies(cookiesArray)
@@ -47,11 +49,38 @@ const EmailCodeForm2 = () => {
     }, [])
 
     const email = cookies
-        ?.find((cookie) => cookie.includes('email'))
+        ?.find((cookie) => cookie.includes('emailR'))
         ?.split('=')[1]
     const password = cookies
-        ?.find((cookie) => cookie.includes('password'))
+        ?.find((cookie) => cookie.includes('passwordR'))
         ?.split('=')[1]
+
+    async function firstSendCall() {
+        if (firstSend && email && password) {
+            try {
+                const response = await sendNewAccountCode(email, password)
+                if (response.status === 200) {
+                    toast({
+                        title: 'Sucesso',
+                        description: 'Código enviado ao email',
+                    })
+                } else {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Erro ao enviar código, tente novamente',
+                    })
+                }
+            } catch (error) {
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Erro na conexão com o servidor',
+                })
+            }
+            setFirstSend(false)
+        }
+    }
 
     const form = useForm<z.infer<typeof FormSchema>>({
         resolver: zodResolver(FormSchema),
@@ -64,7 +93,7 @@ const EmailCodeForm2 = () => {
         if (email && password) {
             // sends a new code to the email
             const code = form.getValues().pin
-            const response = await sendCode(email, code)
+            const response = await sendCode(email, password, code)
             if (response.status === 200) {
                 toast({
                     title: 'Sucesso',
@@ -122,7 +151,7 @@ const EmailCodeForm2 = () => {
                 variant: 'destructive',
                 title: 'Erro',
                 description:
-                    'Código não pode ser enviado ao servidor, tente novamente',
+                    'Erro ao reenviar código, tente novamente mais tarde',
             })
             router.push('/cadastrar_se')
         }

@@ -51,7 +51,7 @@ export default function Home() {
                         height={3540 / 2}
                         className="h-full w-full object-cover"
                         quality={100}
-                        loading="eager"
+                        loading="lazy"
                     />
                 </div>
                 <div className="absolute inset-0 -z-10 hidden bg-gradient-to-b from-black/10 to-black md:flex"></div>
