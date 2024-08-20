@@ -13,19 +13,16 @@ export default async function login(
 
         if (!response.ok) {
             if (response.status === 401) {
-                throw new Error('Incorrect email or password')
+                throw new Error('Email ou senha incorretos')
             }
-            const errorText = await response.text()
-            throw new Error(
-                `HTTP error! Status: ${response.status}, Message: ${errorText}`
-            )
+            throw new Error('Ocorreu um erro, tente novamente mais tarde')
         }
 
         const data = await response.json()
         return { token: data.token, status: response.status } // Return the token and status code
     } catch (error) {
         if (error instanceof TypeError) {
-            throw new Error('Network error')
+            throw new Error('Ocorreu um erro na conexão com o servidor')
         }
         throw error
     }

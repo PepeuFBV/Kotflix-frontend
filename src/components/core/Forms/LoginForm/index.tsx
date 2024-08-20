@@ -120,22 +120,16 @@ const LoginForm = () => {
             }
         } catch (error) {
             const err = error as Error
-            if (err.message === 'Incorrect email or password') {
+            if (err.message === 'Email ou senha incorretos') {
                 toast({
                     title: 'Erro',
-                    description: 'Email ou senha incorretos',
-                })
-            } else if (err.message === 'Network error') {
-                toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: 'Erro na conexão com o servidor',
+                    description: err.message,
                 })
             } else {
                 toast({
                     variant: 'destructive',
                     title: 'Erro',
-                    description: 'Ocorreu um erro ao tentar fazer login',
+                    description: err.message,
                 })
             }
         }
