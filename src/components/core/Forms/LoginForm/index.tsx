@@ -106,6 +106,7 @@ const LoginForm = () => {
                 toast({
                     title: 'Sucesso',
                     description: 'Login efetuado com sucesso',
+                    duration: 3500,
                 })
                 if (rememberMe) {
                     saveCurrentLogin()
