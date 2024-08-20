@@ -11,9 +11,9 @@ export default function Dashboard() {
         router.push('/entrar')
     } else {
         return (
-            <div className="flex h-full w-full items-center justify-center">
+            <div className="flex h-full w-full flex-col items-center justify-center space-y-1">
                 <h1>Dashboard</h1>
-                <p>Bem vindo, </p>
+                <h2>token</h2>
             </div>
         )
     }
