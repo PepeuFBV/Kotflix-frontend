@@ -53,10 +53,15 @@ const EmailCodeForm2 = () => {
             setEmail(sessionStorage.getItem('signup') || '')
             if (!firstSend) {
                 setFirstSend(true)
-                firstSendCall()
             }
         }
     }, [])
+
+    useEffect(() => {
+        if (firstSend) {
+            firstSendCall()
+        }
+    }, [firstSend])
 
     const form = useForm<z.infer<typeof FormSchema>>({
         resolver: zodResolver(FormSchema),
