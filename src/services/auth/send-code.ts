@@ -14,10 +14,6 @@ export default async function sendCode(
             }
         )
 
-        if (response.status !== 200) {
-            throw new Error(`Code is wrong: ${response.statusText}`)
-        }
-
         const data = await response.json()
         return { token: data.token, status: response.status } // Return the token and status code
     } catch (error) {
