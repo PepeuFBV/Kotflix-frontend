@@ -82,7 +82,6 @@ const RegisterForm = () => {
                 setTimeout(() => {
                     setSessionStorage('signup-token', response)
                     setSessionStorage('signup', values.email)
-                    setSessionStorage('signup-password', values.password1)
                     router.push('/cadastrar_se/codigo')
                 }, 1000)
             } else {
