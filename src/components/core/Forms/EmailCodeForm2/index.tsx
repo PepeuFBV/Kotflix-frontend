@@ -25,6 +25,7 @@ import { useRouter } from 'next/navigation'
 import sendCode from '@/services/auth/send-code'
 import { motion } from 'framer-motion'
 import { setSessionStorage } from '@/services/session-storage/session-data'
+import { on } from 'events'
 
 const FormSchema = z.object({
     pin: z.string().min(6, {
@@ -35,9 +36,10 @@ const FormSchema = z.object({
 const EmailCodeForm2 = () => {
     const router = useRouter()
 
-    const [firstSend, setFirstSend] = useState<boolean>(false)
     const [token, setToken] = useState<string>('')
     const [email, setEmail] = useState<string>('')
+    const [loading, setLoading] = useState<boolean>(false)
+    const [firstSend, setFirstSend] = useState<boolean>(false) // checks if the code was sent for the first time (when the page is loaded)
 
     useEffect(() => {
         // checks if user already confirmed email
@@ -50,19 +52,28 @@ const EmailCodeForm2 = () => {
             setToken(sessionStorage.getItem('signup-token') || '')
             setEmail(sessionStorage.getItem('signup') || '')
             if (!firstSend) {
+                setFirstSend(true)
                 firstSendCall()
             }
         }
     }, [])
 
-    async function firstSendCall() {
-        if (token) {
+    const form = useForm<z.infer<typeof FormSchema>>({
+        resolver: zodResolver(FormSchema),
+        defaultValues: {
+            pin: '',
+        },
+    })
+
+    // TODO fix this function
+    const firstSendCall = async () => {
+        if (email && token) {
             try {
-                const response = await sendNewAccountCode(token)
+                const response = await sendNewAccountCode(token) // sends a new code to the email
                 if (response.status === 200) {
                     toast({
                         title: 'Sucesso',
-                        description: 'Código enviado ao email',
+                        description: 'Código enviado',
                     })
                 } else {
                     toast({
@@ -78,16 +89,16 @@ const EmailCodeForm2 = () => {
                     description: 'Erro na conexão com o servidor',
                 })
             }
-            setFirstSend(true)
+        } else {
+            toast({
+                variant: 'destructive',
+                title: 'Erro',
+                description:
+                    'Erro ao enviar código, tente novamente mais tarde',
+            })
+            router.push('/cadastrar_se')
         }
     }
-
-    const form = useForm<z.infer<typeof FormSchema>>({
-        resolver: zodResolver(FormSchema),
-        defaultValues: {
-            pin: '',
-        },
-    })
 
     const onSubmit = async () => {
         if (token) {
@@ -128,8 +139,8 @@ const EmailCodeForm2 = () => {
     const onResend = async () => {
         if (email && token) {
             try {
-                const answer = await sendNewAccountCode(token) // sends a new code to the email
-                if (answer.status === 200) {
+                const response = await sendNewAccountCode(token) // sends a new code to the email
+                if (response.status === 200) {
                     toast({
                         title: 'Sucesso',
                         description: 'Código reenviado',
