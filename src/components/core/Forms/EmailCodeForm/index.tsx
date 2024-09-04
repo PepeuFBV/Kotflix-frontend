@@ -21,10 +21,9 @@ import {
 } from '@/components/ui/input-otp'
 import createCode from '@/services/auth/create-code'
 import { useRouter } from 'next/navigation'
-import sendCode from '@/services/auth/send-code'
+import sendCodeEmail from '@/services/auth/send-code-email'
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { getCookies } from '@/services/cookies/cookies'
 import { setSessionStorage } from '@/services/session-storage/session-data'
 
 const FormSchema = z.object({
@@ -35,19 +34,18 @@ const FormSchema = z.object({
 
 const InputOTPForm = () => {
     const router = useRouter()
-    const [cookies, setCookies] = useState<string[] | null>(null)
+
+    const [email, setEmail] = useState<string>('')
 
     useEffect(() => {
-        const fetchCookies = async () => {
-            const cookiesArray = await getCookies()
-            setCookies(cookiesArray)
+        const fetchSession = async () => {
+            const storedEmail = sessionStorage.getItem('recovery-email')
+            if (storedEmail) {
+                setEmail(storedEmail)
+            }
         }
-        fetchCookies()
+        fetchSession()
     }, [])
-
-    const email = cookies
-        ?.find((cookie) => cookie.includes('email'))
-        ?.split('=')[1]
 
     const form = useForm<z.infer<typeof FormSchema>>({
         resolver: zodResolver(FormSchema),
@@ -69,14 +67,22 @@ const InputOTPForm = () => {
             }, 1000)
         } else {
             try {
-                const token = /*await sendCode(email, code)*/ '123456'
-                toast({
-                    description: 'Código correto',
-                })
-                setTimeout(() => {
-                    setSessionStorage('token', token)
-                    router.push(`/esqueci_senha/atualizar_senha`)
-                }, 1000)
+                const response = await sendCodeEmail(email, code)
+                if (response.status !== 200) {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Código incorreto, tente novamente',
+                    })
+                } else {
+                    toast({
+                        description: 'Código correto',
+                    })
+                    setTimeout(() => {
+                        setSessionStorage('recovery-token', response.token)
+                        router.push(`/esqueci_senha/atualizar_senha`)
+                    }, 1000)
+                }
             } catch (error) {
                 toast({
                     variant: 'destructive',
@@ -87,7 +93,7 @@ const InputOTPForm = () => {
         }
     }
 
-    async function onResend(email?: string | null) {
+    async function onResend(email: string) {
         if (!email) {
             toast({
                 variant: 'destructive',

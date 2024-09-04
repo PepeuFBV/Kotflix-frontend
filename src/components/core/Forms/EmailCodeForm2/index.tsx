@@ -1,7 +1,7 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
+import { set, useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { Button } from '@/components/ui/button'
 import {
@@ -24,8 +24,8 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import sendCode from '@/services/auth/send-code'
 import { motion } from 'framer-motion'
-import { getCookies } from '@/services/cookies/cookies'
 import { setSessionStorage } from '@/services/session-storage/session-data'
+import { on } from 'events'
 
 const FormSchema = z.object({
     pin: z.string().min(6, {
@@ -36,33 +36,49 @@ const FormSchema = z.object({
 const EmailCodeForm2 = () => {
     const router = useRouter()
 
-    const [firstSend, setFirstSend] = useState<boolean>(true)
-    const [cookies, setCookies] = useState<string[] | null>(null)
+    const [token, setToken] = useState<string>('')
+    const [email, setEmail] = useState<string>('')
+    const [loading, setLoading] = useState<boolean>(false)
+    const [firstSend, setFirstSend] = useState<boolean>(false) // checks if the code was sent for the first time (when the page is loaded)
 
     useEffect(() => {
-        firstSendCall()
-        const fetchCookies = async () => {
-            const cookiesArray = await getCookies()
-            setCookies(cookiesArray)
+        // checks if user already confirmed email
+        const confirmedCode = sessionStorage.getItem('signup-confirmedCode')
+        if (confirmedCode) {
+            sessionStorage.clear()
+            setSessionStorage('signup-token', token)
+            router.push('/cadastrar_se/pagamento')
+        } else {
+            setToken(sessionStorage.getItem('signup-token') || '')
+            setEmail(sessionStorage.getItem('signup') || '')
+            if (!firstSend) {
+                setFirstSend(true)
+            }
         }
-        fetchCookies()
     }, [])
 
-    const email = cookies
-        ?.find((cookie) => cookie.includes('emailR'))
-        ?.split('=')[1]
-    const password = cookies
-        ?.find((cookie) => cookie.includes('passwordR'))
-        ?.split('=')[1]
+    useEffect(() => {
+        if (firstSend) {
+            firstSendCall()
+        }
+    }, [firstSend])
 
-    async function firstSendCall() {
-        if (firstSend && email && password) {
+    const form = useForm<z.infer<typeof FormSchema>>({
+        resolver: zodResolver(FormSchema),
+        defaultValues: {
+            pin: '',
+        },
+    })
+
+    // TODO fix this function
+    const firstSendCall = async () => {
+        if (email && token) {
             try {
-                const response = await sendNewAccountCode(email, password)
+                const response = await sendNewAccountCode(token) // sends a new code to the email
                 if (response.status === 200) {
                     toast({
                         title: 'Sucesso',
-                        description: 'Código enviado ao email',
+                        description: 'Código enviado',
                     })
                 } else {
                     toast({
@@ -78,30 +94,32 @@ const EmailCodeForm2 = () => {
                     description: 'Erro na conexão com o servidor',
                 })
             }
-            setFirstSend(false)
+        } else {
+            toast({
+                variant: 'destructive',
+                title: 'Erro',
+                description:
+                    'Erro ao enviar código, tente novamente mais tarde',
+            })
+            router.push('/cadastrar_se')
         }
     }
 
-    const form = useForm<z.infer<typeof FormSchema>>({
-        resolver: zodResolver(FormSchema),
-        defaultValues: {
-            pin: '',
-        },
-    })
-
     const onSubmit = async () => {
-        if (email && password) {
+        if (token) {
             // sends a new code to the email
             const code = form.getValues().pin
-            const response = await sendCode(email, password, code)
+            const response = await sendCode(token, code)
             if (response.status === 200) {
                 toast({
                     title: 'Sucesso',
                     description: 'Código verificado',
                 })
                 setTimeout(() => {
-                    // get token and save it to the session storage
-                    setSessionStorage('token', response.token)
+                    sessionStorage.clear() // clears the sessionStorage
+                    // the sessionStorage already contains the email, password and token, so we just need to redirect to the next page with a new item in the sessionStorage, confirmedCode as true
+                    setSessionStorage('signup-token', token)
+                    setSessionStorage('signup-confirmedCode', 'true')
                     router.push(`/cadastrar_se/pagamento`)
                 }, 1000)
             } else {
@@ -124,10 +142,10 @@ const EmailCodeForm2 = () => {
     }
 
     const onResend = async () => {
-        if (email && password) {
+        if (email && token) {
             try {
-                const answer = await sendNewAccountCode(email, password) // sends a new code to the email
-                if (answer.status === 200) {
+                const response = await sendNewAccountCode(token) // sends a new code to the email
+                if (response.status === 200) {
                     toast({
                         title: 'Sucesso',
                         description: 'Código reenviado',

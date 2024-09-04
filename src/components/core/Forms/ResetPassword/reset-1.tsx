@@ -41,33 +41,23 @@ export default function ResetPassword1() {
     const onSubmit = async (values: z.infer<typeof schema>) => {
         try {
             const responseEmailExists = await userExists(values.email)
-            const response = await createCode(values.email)
-            if (responseEmailExists.ok) {
+            if (responseEmailExists === 200) {
+                // user exists in the system
+
+                const response = await createCode(values.email) // creates code in backend by sending email
                 if (!response) {
                     toast({
                         variant: 'destructive',
                         title: 'Erro',
                         description: 'Erro na conexão com o servidor',
                     })
-                    return
                 } else {
                     toast({
                         title: 'Sucesso',
                         description: 'Email enviado com sucesso',
                     })
                     setTimeout(() => {
-                        const dateOfExpiration = new Date()
-                        dateOfExpiration.setHours(
-                            dateOfExpiration.getHours() + 2
-                        ) // 2 hours from now
-                        const cookies: Cookie[] = [
-                            {
-                                name: 'email',
-                                value: values.email,
-                                expires: dateOfExpiration,
-                            },
-                        ]
-                        sendCookies(cookies, 'esqueci_senha/codigo')
+                        sessionStorage.setItem('recovery-email', values.email)
                         router.push(`/esqueci_senha/codigo`)
                     }, 1000)
                 }

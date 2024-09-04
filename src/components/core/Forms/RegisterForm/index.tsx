@@ -15,15 +15,13 @@ import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/use-toast'
 import Link from 'next/link'
-import userExists from '@/services/auth/user-exists'
 import { motion } from 'framer-motion'
-import { sendCookies } from '@/services/cookies/cookies'
-import { Cookie } from '@/services/cookies/cookie'
 import {
     getSessionStorage,
     setSessionStorage,
 } from '@/services/session-storage/session-data'
 import { useEffect } from 'react'
+import register from '@/services/auth/register'
 
 const schema = z
     .object({
@@ -51,10 +49,16 @@ const RegisterForm = () => {
     const router = useRouter()
 
     useEffect(() => {
-        const email = getSessionStorage('signup')
-        if (email) {
-            form.setValue('email', email)
-            setSessionStorage('signup', '')
+        const token = getSessionStorage('signup-token')
+        const hasConfirmedCode = getSessionStorage('signup-confirmedCode')
+        if (token && hasConfirmedCode) {
+            router.push('/cadastrar_se/pagamento')
+        } else {
+            const email = getSessionStorage('signup')
+            // gets email from '/' path
+            if (email) {
+                form.setValue('email', email)
+            }
         }
     }, [])
 
@@ -69,29 +73,42 @@ const RegisterForm = () => {
 
     const onSubmit = async (values: any) => {
         try {
-            const response = await userExists(values.email)
-            if (response.status === 404) {
-                // 404 means email is not in use
-                const expires = new Date()
-                expires.setHours(expires.getHours() + 2) // 2 hour
-                const cookies: Cookie[] = [
-                    { name: 'emailR', value: values.email, expires },
-                    { name: 'passwordR', value: values.password1, expires },
-                ]
-                sendCookies(cookies, '/cadastrar_se/codigo')
-                router.push(`/cadastrar_se/codigo`)
+            const response = await register(values.email, values.password1)
+            if (response) {
+                toast({
+                    title: 'Sucesso',
+                    description: 'Cadastro realizado com sucesso',
+                })
+                setTimeout(() => {
+                    setSessionStorage('signup-token', response)
+                    setSessionStorage('signup', values.email)
+                    router.push('/cadastrar_se/codigo')
+                }, 1000)
             } else {
                 toast({
+                    variant: 'destructive',
                     title: 'Erro',
-                    description: 'Erro ao criar conta, email já em uso',
+                    description: 'Erro ao cadastrar', // user already exists
                 })
             }
-        } catch (error) {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Erro na conexão com o servidor',
-            })
+        } catch (error: any) {
+            if (error.message === 'User already exists') {
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Usuário já existe',
+                })
+                setTimeout(() => {
+                    setSessionStorage('user-exists', values.email)
+                    router.push('/entrar')
+                }, 1000)
+            } else {
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Erro na conexão com o servidor',
+                })
+            }
         }
     }
 

@@ -44,12 +44,16 @@ const schema = z
 
 const ResetPassword2 = () => {
     const router = useRouter()
-    const [token, setToken] = useState<string | null>(null)
+    const [token, setToken] = useState<string>('')
 
     useEffect(() => {
-        // fetch token from session storage
-        const token = getSessionStorage('token')
-        setToken(token)
+        const fetchToken = async () => {
+            const storedToken = getSessionStorage('recovery-token')
+            if (storedToken) {
+                setToken(storedToken)
+            }
+        }
+        fetchToken()
     }, [])
 
     const form = useForm({
@@ -72,13 +76,14 @@ const ResetPassword2 = () => {
             })
         } else {
             const response = await changePassword(token, values.password1)
-            if (response.status === 200) {
+            if (response === 200) {
                 toast({
                     title: 'Sucesso',
                     description:
                         'Senha atualizada com sucesso, redirecionando...',
                 })
                 setTimeout(() => {
+                    sessionStorage.clear()
                     router.push('/entrar')
                 }, 1000)
             } else {

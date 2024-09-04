@@ -1,28 +1,18 @@
 export default async function registerPayment(
     token: string,
-    paymentMethod: string
+    payment: string
 ): Promise<{ status: number }> {
     try {
         const response = await fetch(
-            'http://localhost:8080/api/payment/register',
+            'http://localhost:8080/user/auth/send_payment',
             {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ token, paymentMethod }),
+                body: JSON.stringify({ token, payment }),
             }
         )
-
-        if (!response.ok) {
-            if (response.status === 401) {
-                throw new Error('Unauthorized')
-            }
-            const errorText = await response.text()
-            throw new Error(
-                `HTTP error! Status: ${response.status}, Message: ${errorText}`
-            )
-        }
 
         return { status: response.status }
     } catch (error) {
