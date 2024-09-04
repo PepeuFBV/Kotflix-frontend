@@ -3,9 +3,14 @@
 export default async function login(
     email: string,
     password: string
-): Promise<{ token: string; status: number }> {
+): Promise<{
+    token: string
+    hasConfirmedEmail: boolean
+    hasConfirmedPayment: boolean
+    status: number
+}> {
     try {
-        const response = await fetch('http://localhost:8080/api/users/login', {
+        const response = await fetch('http://localhost:8080/user/auth/login', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -13,15 +18,17 @@ export default async function login(
             body: JSON.stringify({ email, password }),
         })
 
-        if (!response.ok) {
-            if (response.status === 401) {
-                throw new Error('Email ou senha incorretos')
-            }
-            throw new Error('Ocorreu um erro, tente novamente mais tarde')
+        if (response.status === 401) {
+            throw new Error('Email ou senha inválidos')
         }
 
         const data = await response.json()
-        return { token: data.token, status: response.status } // Return the token and status code
+        return {
+            token: data.token,
+            hasConfirmedEmail: data.hasConfirmedEmail,
+            hasConfirmedPayment: data.hasConfirmedPayment,
+            status: response.status,
+        } // Return the token, hasConfirmedEmail, hasConfirmedPayment and status
     } catch (error) {
         if (error instanceof TypeError) {
             throw new Error('Ocorreu um erro na conexão com o servidor')
