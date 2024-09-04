@@ -27,7 +27,7 @@ export default function Confirmacao() {
                 description: 'Ocorreu um erro',
             })
             setTimeout(() => {
-                router.push('/dashboard')
+                router.push('/login')
             }, 1000)
         }
         try {
@@ -42,15 +42,16 @@ export default function Confirmacao() {
                         router.push('/dashboard')
                     }, 1000)
                 }
+            } else {
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Ocorreu um erro',
+                })
+                setTimeout(() => {
+                    router.push('/entrar')
+                }, 1000)
             }
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Ocorreu um erro',
-            })
-            setTimeout(() => {
-                router.push('/dashboard')
-            }, 1000)
         } catch (error) {
             toast({
                 variant: 'destructive',
@@ -58,7 +59,7 @@ export default function Confirmacao() {
                 description: 'Erro na conexão com o servidor',
             })
             setTimeout(() => {
-                router.push('/dashboard')
+                router.push('/login')
             }, 1000)
         }
     }
