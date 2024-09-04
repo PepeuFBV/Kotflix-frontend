@@ -13,12 +13,6 @@ export default function Confirmacao() {
     const email = searchParams.get('email')
     const password = searchParams.get('password')
 
-    // useEffect(() => {
-    //     if (!email || !password) {
-    //         router.push('/cadastrar_se')
-    //     }
-    // }, [email, password])
-
     const onClick = async () => {
         if (!email || !password) {
             toast({
