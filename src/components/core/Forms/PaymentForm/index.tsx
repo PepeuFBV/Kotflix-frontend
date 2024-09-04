@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/form'
 import { Button } from '@/components/ui/button'
 import { z } from 'zod'
-import { set, useForm } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import { toast } from '@/components/ui/use-toast'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'next/navigation'
@@ -27,16 +27,6 @@ import { motion } from 'framer-motion'
 import { getSessionStorage } from '@/services/session-storage/session-data'
 import { useEffect, useState } from 'react'
 import registerPaymentMethod from '@/services/auth/register-payment'
-
-type PaymentMethod = {
-    cardName: string
-    cardNumber: string
-    cardExpirationMonth: string
-    cardExpirationYear: string
-    cardCVV: string
-    country: string
-    cpf: string
-}
 
 const schema = z
     .object({
@@ -78,13 +68,18 @@ const schema = z
 const PaymentForm = () => {
     const router = useRouter()
 
-    const [token, setToken] = useState<string | null>('')
+    const [token, setToken] = useState<string>('')
 
     useEffect(() => {
-        const fetchSessionStorage = async () => {
-            const token = await getSessionStorage('token')
-            setToken(token)
+        const fetchData = async () => {
+            const token = getSessionStorage('signup-token')
+            if (!token) {
+                router.push('/cadastrar_se/codigo')
+            } else {
+                setToken(token)
+            }
         }
+        fetchData()
     }, [])
 
     const form = useForm<z.infer<typeof schema>>({
@@ -93,33 +88,41 @@ const PaymentForm = () => {
 
     async function onSubmit(values: z.infer<typeof schema>) {
         try {
-            if (!token && values && token !== null) {
+            if (!token) {
                 toast({
                     variant: 'destructive',
                     title: 'Erro',
                     description: 'Ocorreu um erro, tente novamente',
                 })
                 setTimeout(() => {
-                    router.push('/cadastrar_se')
+                    router.push('/cadastrar_se/codigo')
                 }, 1000)
             } else {
-                // const response = await registerPaymentMethod(
-                //     token as string,
-                //     values
-                // )
-                // if (response.status === 200) {
-                //     toast({
-                //         title: 'Sucesso',
-                //         description: 'Pagamento efetuado',
-                //     })
-                //     router.push('/cadastrar_se/confirmacao')
-                // } else {
-                //     toast({
-                //         variant: 'destructive',
-                //         title: 'Erro',
-                //         description: 'Erro ao salvar os dados de pagamento',
-                //     })
-                // }
+                const paymentMethod: string = 'credit_card' // hardcoded payment method for now
+                // TODO: add payment method to form
+
+                const response = await registerPaymentMethod(
+                    token as string,
+                    paymentMethod
+                )
+                if (response.status === 200) {
+                    toast({
+                        title: 'Sucesso',
+                        description: 'Método de pagamento salvo com sucesso',
+                    })
+                    setTimeout(() => {
+                        sessionStorage.clear()
+                        sessionStorage.setItem('token', token as string)
+                        router.push('/cadastrar_se/confirmacao')
+                    }, 1000)
+                } else {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Erro ao salvar os dados de pagamento',
+                    })
+                    console.log(response)
+                }
             }
         } catch (error) {
             if (error instanceof Error) {

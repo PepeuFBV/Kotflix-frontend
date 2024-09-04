@@ -39,6 +39,15 @@ const LoginForm = () => {
     const [cookies, setCookies] = useState<string[] | null>(null)
 
     useEffect(() => {
+        // if the user already tried to register, but the email already exists, take the user to the login page with the email filled in
+        const email = sessionStorage.getItem('signup-token')
+        if (email) {
+            form.setValue('email', email)
+            sessionStorage.removeItem('signup')
+        }
+    }, [])
+
+    useEffect(() => {
         const fetchCookies = async () => {
             const cookiesArray = await getCookies()
             setCookies(cookiesArray)
