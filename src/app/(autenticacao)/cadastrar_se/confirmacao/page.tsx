@@ -38,7 +38,6 @@ export default function Confirmacao() {
         }
         try {
             toast({
-                title: 'Sucesso',
                 description: 'Indo ao seu dashboard...',
             })
             setTimeout(() => {
