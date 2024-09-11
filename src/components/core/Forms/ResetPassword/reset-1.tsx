@@ -19,8 +19,8 @@ import {
 import { toast } from '@/components/ui/use-toast'
 import userExists from '@/services/auth/user-exists'
 import { motion } from 'framer-motion'
-import { sendCookies } from '@/services/cookies/cookies'
-import { Cookie } from '@/services/cookies/cookie'
+import { useState } from 'react'
+import { Spinner } from '@/components/ui/spinner'
 
 const schema = z.object({
     email: z
@@ -31,6 +31,8 @@ const schema = z.object({
 export default function ResetPassword1() {
     const router = useRouter()
 
+    const [loading, setLoading] = useState<boolean>(false)
+
     const form = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         defaultValues: {
@@ -39,6 +41,7 @@ export default function ResetPassword1() {
     })
 
     const onSubmit = async (values: z.infer<typeof schema>) => {
+        setLoading(true)
         try {
             const responseEmailExists = await userExists(values.email)
             if (responseEmailExists === 200) {
@@ -74,6 +77,7 @@ export default function ResetPassword1() {
                 description: 'Erro na conexão com o servidor',
             })
         }
+        setLoading(false)
     }
 
     return (
@@ -124,9 +128,14 @@ export default function ResetPassword1() {
                         <Button
                             type="submit"
                             variant="default"
-                            className="w-[80%]"
+                            className={`flex w-[80%] items-center space-x-2 ${loading ? 'cursor-not-allowed' : ''}`}
+                            disabled={loading}
                         >
-                            Enviar código
+                            <Spinner
+                                hidden={!loading}
+                                className="flex-shrink-0"
+                            />
+                            <p>Enviar código</p>
                         </Button>
                     </motion.div>
                 </div>

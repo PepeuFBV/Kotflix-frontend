@@ -1,7 +1,7 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { set, useForm } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { Button } from '@/components/ui/button'
 import {
@@ -25,7 +25,7 @@ import { useRouter } from 'next/navigation'
 import sendCode from '@/services/auth/send-code'
 import { motion } from 'framer-motion'
 import { setSessionStorage } from '@/services/session-storage/session-data'
-import { on } from 'events'
+import { Spinner } from '@/components/ui/spinner'
 
 const FormSchema = z.object({
     pin: z.string().min(6, {
@@ -70,8 +70,8 @@ const EmailCodeForm2 = () => {
         },
     })
 
-    // TODO fix this function
     const firstSendCall = async () => {
+        setLoading(true)
         if (email && token) {
             try {
                 const response = await sendNewAccountCode(token) // sends a new code to the email
@@ -103,6 +103,7 @@ const EmailCodeForm2 = () => {
             })
             router.push('/cadastrar_se')
         }
+        setLoading(false)
     }
 
     const onSubmit = async () => {
@@ -142,6 +143,7 @@ const EmailCodeForm2 = () => {
     }
 
     const onResend = async () => {
+        setLoading(true)
         if (email && token) {
             try {
                 const response = await sendNewAccountCode(token) // sends a new code to the email
@@ -173,6 +175,7 @@ const EmailCodeForm2 = () => {
             })
             router.push('/cadastrar_se')
         }
+        setLoading(false)
     }
 
     return (
@@ -221,10 +224,14 @@ const EmailCodeForm2 = () => {
                     >
                         <Button
                             type="button"
-                            className="w-full text-wrap text-xs md:text-sm"
-                            onClick={() => onResend()}
+                            className={`flex w-full items-center space-x-2 text-wrap text-xs md:text-sm ${loading ? 'cursor-not-allowed' : ''}`}
+                            disabled={loading}
                         >
-                            Reenviar código
+                            <Spinner
+                                hidden={!loading}
+                                className="flex-shrink-0"
+                            />
+                            <p>Reenviar código</p>
                         </Button>
                     </motion.div>
                     <motion.div
