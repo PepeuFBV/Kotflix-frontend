@@ -151,6 +151,12 @@ const LoginForm = () => {
                         router.push('/dashboard')
                     }, 1000)
                 }
+            } else {
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Email ou senha inválidos',
+                })
             }
         } catch (error) {
             if (error instanceof Error) {
