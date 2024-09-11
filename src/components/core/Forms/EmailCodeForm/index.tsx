@@ -25,6 +25,7 @@ import sendCodeEmail from '@/services/auth/send-code-email'
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { setSessionStorage } from '@/services/session-storage/session-data'
+import { Spinner } from '@/components/ui/spinner'
 
 const FormSchema = z.object({
     pin: z.string().min(6, {
@@ -36,6 +37,7 @@ const InputOTPForm = () => {
     const router = useRouter()
 
     const [email, setEmail] = useState<string>('')
+    const [loading, setLoading] = useState<boolean>(false)
 
     useEffect(() => {
         const fetchSession = async () => {
@@ -94,6 +96,7 @@ const InputOTPForm = () => {
     }
 
     async function onResend(email: string) {
+        setLoading(true)
         if (!email) {
             toast({
                 variant: 'destructive',
@@ -117,6 +120,7 @@ const InputOTPForm = () => {
                 })
             }
         }
+        setLoading(false)
     }
 
     return (
@@ -165,10 +169,15 @@ const InputOTPForm = () => {
                     >
                         <Button
                             type="button"
-                            className="w-full text-wrap text-xs md:text-sm"
-                            onClick={() => onResend(email)}
+                            className={`flex w-full items-center space-x-2 text-wrap text-xs md:text-sm ${loading ? 'cursor-not-allowed' : ''}`}
+                            onClick={() => !loading && onResend(email)}
+                            disabled={loading}
                         >
-                            Mandar código novamente
+                            <Spinner
+                                hidden={!loading}
+                                className="flex-shrink-0"
+                            />
+                            <p>Reenviar código</p>
                         </Button>
                     </motion.div>
                     <motion.div
