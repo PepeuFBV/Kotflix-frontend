@@ -226,6 +226,7 @@ const EmailCodeForm2 = () => {
                             type="button"
                             className={`flex w-full items-center space-x-2 text-wrap text-xs md:text-sm ${loading ? 'cursor-not-allowed' : ''}`}
                             disabled={loading}
+                            onClick={() => onResend()}
                         >
                             <Spinner
                                 hidden={!loading}
