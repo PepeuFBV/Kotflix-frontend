@@ -20,6 +20,8 @@ import { useEffect, useState } from 'react'
 import changePassword from '@/services/auth/change-password'
 import { motion } from 'framer-motion'
 import { getSessionStorage } from '@/services/session-storage/session-data'
+import { sendCookies } from '@/services/cookies/cookies'
+import { Cookie } from '@/services/cookies/cookie'
 
 const schema = z
     .object({
@@ -84,6 +86,16 @@ const ResetPassword2 = () => {
                 })
                 setTimeout(() => {
                     sessionStorage.clear()
+                    const cookies: Cookie[] = [
+                        {
+                            name: 'password',
+                            value: values.password1,
+                            expires: new Date(
+                                Date.now() + 30 * 24 * 60 * 60 * 1000
+                            ), // 30 days
+                        },
+                    ]
+                    sendCookies(cookies, '/entrar')
                     router.push('/entrar')
                 }, 1000)
             } else {
