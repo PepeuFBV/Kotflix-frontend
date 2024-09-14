@@ -39,6 +39,16 @@ const LoginForm = () => {
     const [cookies, setCookies] = useState<string[] | null>(null)
 
     useEffect(() => {
+        // if the user already tried to register, but the email already exists, take the user to the login page with the email filled in
+        const email = sessionStorage.getItem('signup-token')
+        if (email) {
+            form.setValue('email', email)
+            sessionStorage.removeItem('signup')
+        }
+    }, [])
+
+    useEffect(() => {
+        // fetch the cookies to check if the user has a saved login
         const fetchCookies = async () => {
             const cookiesArray = await getCookies()
             setCookies(cookiesArray)
@@ -106,7 +116,7 @@ const LoginForm = () => {
                 toast({
                     title: 'Sucesso',
                     description: 'Login efetuado com sucesso',
-                    duration: 3500,
+                    duration: 1000,
                 })
                 if (rememberMe) {
                     saveCurrentLogin()
@@ -114,23 +124,52 @@ const LoginForm = () => {
                     // if the user unchecks the remember me checkbox, clear the previously saved login
                     clearSavedLogin()
                 }
-                setSessionStorage('token', response.token)
-                setTimeout(() => {
-                    router.push('/dashboard')
-                }, 1000)
+
+                sessionStorage.clear()
+                if (!response.hasConfirmedEmail) {
+                    toast({
+                        description: 'Confirme seu email para continuar',
+                    })
+                    setTimeout(() => {
+                        setSessionStorage('signup', values.email)
+                        setSessionStorage('signup-token', response.token)
+                        router.push('/cadastrar_se/codigo')
+                    }, 1000)
+                } else if (!response.hasConfirmedPayment) {
+                    toast({
+                        description: 'Confirme seu pagamento para continuar',
+                    })
+                    setTimeout(() => {
+                        setSessionStorage('signup', values.email)
+                        setSessionStorage('signup-token', response.token)
+                        setSessionStorage('signup-confirmedCode', 'true')
+                        router.push('/cadastrar_se/pagamento')
+                    }, 1000)
+                } else {
+                    setSessionStorage('token', response.token)
+                    setTimeout(() => {
+                        router.push('/dashboard')
+                    }, 1000)
+                }
+            } else {
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Email ou senha inválidos',
+                })
             }
         } catch (error) {
-            const err = error as Error
-            if (err.message === 'Email ou senha incorretos') {
+            if (error instanceof Error) {
                 toast({
+                    variant: 'destructive',
                     title: 'Erro',
-                    description: err.message,
+                    description: error.message,
                 })
             } else {
                 toast({
                     variant: 'destructive',
                     title: 'Erro',
-                    description: err.message,
+                    description: 'Erro na conexão com o servidor',
                 })
             }
         }

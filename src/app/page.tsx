@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { setSessionStorage } from '@/services/session-storage/session-data'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 
 export default function Home() {
@@ -18,6 +18,20 @@ export default function Home() {
         setSessionStorage('signup', email)
         router.push('/cadastrar_se')
     }
+
+    // event handler for enter key
+    const handleEnter = (e: KeyboardEvent) => {
+        if (e.key === 'Enter') {
+            handleSignup()
+        }
+    }
+
+    useEffect(() => {
+        window.addEventListener('keydown', handleEnter)
+        return () => {
+            window.removeEventListener('keydown', handleEnter)
+        }
+    }, [email])
 
     return (
         <div className="flex h-full w-full flex-col items-center justify-center space-y-56">
