@@ -100,7 +100,7 @@ export default function Dashboard() {
 
     return (
         <div className="flex h-full w-full flex-col items-center justify-center">
-            <div className="flex h-full w-full flex-col space-y-24 pl-16 pt-36">
+            <div className="flex h-full w-full flex-col space-y-24 pl-12 pt-36">
                 <MovieScroll title="Em alta" movies={movies} />
             </div>
         </div>
