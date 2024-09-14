@@ -4,6 +4,7 @@ import { getSessionStorage } from '@/services/session-storage/session-data'
 import { useRouter } from 'next/navigation'
 import MovieScroll from '@/components/core/MovieScroll'
 import { Movie } from '@/types/movie'
+import { useEffect } from 'react'
 
 const movies: Movie[] = [
     {
@@ -87,20 +88,21 @@ const movies: Movie[] = [
 ]
 
 export default function Dashboard() {
-    //const router = useRouter()
+    const router = useRouter()
 
-    //const token = getSessionStorage('token')
+    const token = getSessionStorage('token')
 
-    // if (!token || token === '') {
-    // TODO: send token to backend to check if it's valid
-    //router.push('/entrar')
-    //} else {
+    useEffect(() => {
+        if (!token || token === '') {
+            router.push('/entrar')
+        }
+    }, [token])
+
     return (
         <div className="flex h-full w-full flex-col items-center justify-center">
-            <div className="flex h-full w-full flex-col space-y-24 pl-28 pt-36">
+            <div className="flex h-full w-full flex-col space-y-24 pl-16 pt-36">
                 <MovieScroll title="Em alta" movies={movies} />
             </div>
         </div>
     )
-    //}
 }
