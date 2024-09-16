@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { Movie } from '@/types/movie'
 import { Rating } from '@mui/material'
+import { AgeTag } from '@/components/ui/age-tag'
 
 interface MainMovieProps {
     movie: Movie
@@ -30,6 +31,9 @@ const MainMovie: React.FC<MainMovieProps> = ({ movie }) => {
                             <Rating name="read-only" value={3} readOnly />
                         </div>
                         <div className="w-px self-stretch bg-gradient-to-tr from-transparent via-neutral-500 to-transparent opacity-20 dark:opacity-100"></div>
+                        <div className="flex items-center space-x-4">
+                            <AgeTag age={18} plus={false} />
+                        </div>
                     </div>
                     <div>
                         <p className="">test</p>
