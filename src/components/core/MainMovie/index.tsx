@@ -1,0 +1,40 @@
+import Image from 'next/image'
+import { Movie } from '@/types/movie'
+import { Rating } from '@mui/material'
+
+interface MainMovieProps {
+    movie: Movie
+}
+
+const MainMovie: React.FC<MainMovieProps> = ({ movie }) => {
+    return (
+        <div className="flex h-full w-full">
+            {/* <div className="absolute -z-10 flex h-1/2 min-w-full object-cover">
+                <Image
+                    src="/entrypage.png"
+                    alt={movie.title}
+                    width={1920}
+                    height={1080}
+                    className="h-full w-full object-cover"
+                    style={{
+                        boxShadow: '-50px 50px 100px 75px rgba(0, 0, 0, 0.8)',
+                    }}
+                    loading="eager"
+                />
+            </div> */}
+            <div className="mx-20 my-20 flex h-full w-full flex-row">
+                <div className="flex w-full basis-1/2 flex-col items-center">
+                    <div className="flex items-center space-x-4">
+                        <h2 className="text-3xl">{movie.title}</h2>
+                        <Rating name="read-only" value={3} readOnly />
+                    </div>
+                    <div>
+                        <p className="">test</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default MainMovie

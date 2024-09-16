@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import MovieScroll from '@/components/core/MovieScroll'
 import { Movie } from '@/types/movie'
 import { useEffect } from 'react'
+import MainMovie from '@/components/core/MainMovie'
 
 const movies: Movie[] = [
     {
@@ -87,6 +88,13 @@ const movies: Movie[] = [
     },
 ]
 
+const mainMovie = {
+    id: 1,
+    title: 'Test main movie',
+    poster_path: 'https://via.placeholder.com/300',
+    release_date: '2021-09-01',
+}
+
 export default function Dashboard() {
     const router = useRouter()
 
@@ -99,9 +107,13 @@ export default function Dashboard() {
     }, [token])
 
     return (
-        <div className="flex h-full w-full flex-col items-center justify-center">
-            <div className="flex h-full w-full flex-col space-y-24 pl-12 pt-36">
+        <div className="mb-28 flex h-full w-full flex-col items-center justify-center">
+            <div className="flex h-[30rem] w-full pb-28">
+                <MainMovie movie={mainMovie} />
+            </div>
+            <div className="flex h-full w-full flex-col space-y-24 pl-12">
                 <MovieScroll title="Em alta" movies={movies} />
+                <MovieScroll title="Lançamentos" movies={movies} />
             </div>
         </div>
     )

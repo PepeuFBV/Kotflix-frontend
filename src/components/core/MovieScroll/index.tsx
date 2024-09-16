@@ -14,7 +14,7 @@ const MovieList: React.FC<MovieListProps> = ({ title, movies }) => {
             if (scrollRef.current) {
                 console.log('Wheel event detected: ' + e.deltaY) // debugging log
 
-                e.preventDefault() // prevent vertical scrolling, only allow horizontal scroll
+                //e.preventDefault() // prevent vertical scrolling, only allow horizontal scroll
                 scrollRef.current.scrollLeft += e.deltaY // scroll horizontally based on vertical scroll direction
             }
         }
