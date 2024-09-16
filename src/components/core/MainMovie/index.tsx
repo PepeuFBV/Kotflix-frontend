@@ -32,7 +32,8 @@ const MainMovie: React.FC<MainMovieProps> = ({ movie }) => {
                         </div>
                         <div className="w-px self-stretch bg-gradient-to-tr from-transparent via-neutral-500 to-transparent opacity-20 dark:opacity-100"></div>
                         <div className="flex items-center space-x-4">
-                            <AgeTag age={18} plus={false} />
+                            <AgeTag age={18} plus={true} />
+                            <p className="text-md">2024</p>
                         </div>
                     </div>
                     <div>
