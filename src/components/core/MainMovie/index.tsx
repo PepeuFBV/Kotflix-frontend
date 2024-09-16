@@ -24,9 +24,12 @@ const MainMovie: React.FC<MainMovieProps> = ({ movie }) => {
             </div> */}
             <div className="mx-20 my-20 flex h-full w-full flex-row">
                 <div className="flex w-full basis-1/2 flex-col items-center">
-                    <div className="flex items-center space-x-4">
-                        <h2 className="text-3xl">{movie.title}</h2>
-                        <Rating name="read-only" value={3} readOnly />
+                    <div className="flex items-center space-x-3">
+                        <div className="flex items-center space-x-4">
+                            <h2 className="text-3xl">{movie.title}</h2>
+                            <Rating name="read-only" value={3} readOnly />
+                        </div>
+                        <div className="w-px self-stretch bg-gradient-to-tr from-transparent via-neutral-500 to-transparent opacity-20 dark:opacity-100"></div>
                     </div>
                     <div>
                         <p className="">test</p>
