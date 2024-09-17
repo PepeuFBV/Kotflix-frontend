@@ -40,7 +40,7 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                 />
             </div> */}
                 <div className="mx-20 my-20 flex h-full w-full flex-row">
-                    <div className="flex w-full basis-1/2 flex-col items-center">
+                    <div className="flex w-full basis-1/2 flex-col items-center space-y-6">
                         <div className="flex items-center space-x-3">
                             <div className="flex items-center space-x-4">
                                 <h2 className="text-3xl">{content.title}</h2>
@@ -64,8 +64,10 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                                 </div>
                             )}
                         </div>
-                        <div>
-                            <p className="text-lg">{content.overview}</p>
+                        <div className="ml-3 h-72 truncate">
+                            <p className="text-md text-balance text-justify">
+                                {content.overview}
+                            </p>
                         </div>
                     </div>
                 </div>
