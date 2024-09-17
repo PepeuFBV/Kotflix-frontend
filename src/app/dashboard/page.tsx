@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import MovieScroll from '@/components/core/MovieScroll'
 import { Movie } from '@/types/movie'
 import { useEffect } from 'react'
-import MainMovie from '@/components/core/MainMovie'
+import Showcase from '@/components/core/Showcase'
 
 const movies: Movie[] = [
     {
@@ -93,6 +93,8 @@ const mainMovie = {
     title: 'Test main movie',
     poster_path: 'https://via.placeholder.com/300',
     release_date: '2021-09-01',
+    overview:
+        'Lore ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum.',
 }
 
 const mainSeries = {
@@ -101,6 +103,8 @@ const mainSeries = {
     poster_path: 'https://via.placeholder.com/300',
     first_air_date: '2021-09-01',
     seasons: 1,
+    overview:
+        'Lore ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum.',
 }
 
 export default function Dashboard() {
@@ -117,7 +121,7 @@ export default function Dashboard() {
     return (
         <div className="mb-28 flex h-full w-full flex-col items-center justify-center">
             <div className="flex h-[30rem] w-full pb-28">
-                <MainMovie content={mainSeries} />
+                <Showcase content={mainSeries} />
             </div>
             <div className="flex h-full w-full flex-col space-y-24 pl-12">
                 <MovieScroll title="Em alta" movies={movies} />

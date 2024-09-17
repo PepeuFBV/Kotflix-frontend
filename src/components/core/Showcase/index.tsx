@@ -4,11 +4,11 @@ import { Series } from '@/types/series'
 import { Rating } from '@mui/material'
 import { AgeTag } from '@/components/ui/age-tag'
 
-interface MainMovieProps {
+interface ShowcaseProps {
     content: Movie | Series
 }
 
-const MainMovie: React.FC<MainMovieProps> = ({ content }) => {
+const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
     const isSeries = (content: Movie | Series): content is Series => {
         return (content as Series).seasons !== undefined
     }
@@ -74,4 +74,4 @@ const MainMovie: React.FC<MainMovieProps> = ({ content }) => {
     }
 }
 
-export default MainMovie
+export default Showcase
