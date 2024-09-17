@@ -1,7 +1,10 @@
 type Series = {
     id: number
-    name: string
+    title: string
     poster_path: string
-    first_air_date: string
+    first_air_date?: string
     seasons: number
+    overview?: string
 }
+
+export type { Series }

@@ -3,6 +3,7 @@ type Movie = {
     title: string
     poster_path: string
     release_date: string
+    overview?: string
 }
 
 export type { Movie }
