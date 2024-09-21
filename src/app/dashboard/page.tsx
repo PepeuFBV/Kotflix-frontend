@@ -123,7 +123,7 @@ export default function Dashboard() {
             <div className="flex h-[30rem] w-full pb-28">
                 <Showcase content={mainSeries} />
             </div>
-            <div className="flex h-full w-full flex-col space-y-24 pl-12">
+            <div className="mt-16 flex h-full w-full flex-col space-y-24 pl-12">
                 <MovieScroll title="Em alta" movies={movies} />
                 <MovieScroll title="Lançamentos" movies={movies} />
             </div>
