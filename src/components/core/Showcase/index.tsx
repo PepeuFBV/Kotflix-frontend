@@ -42,15 +42,15 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                     loading="eager"
                 />
             </div> */}
-                <div className="mx-20 my-20 flex h-full w-full flex-row">
-                    <div className="flex w-full basis-1/2 flex-col items-center space-y-6">
+                <div className="mx-16 my-20 flex h-full w-full flex-row md:mx-20">
+                    <div className="flex w-full flex-col items-center space-y-6 md:basis-2/3 lg:basis-1/2">
                         <div className="flex items-center space-x-3">
-                            <div className="flex items-center space-x-4">
+                            <div className="flex flex-col items-center space-x-4 space-y-1 lg:flex-row lg:space-y-0">
                                 <h2 className="text-3xl">{content.title}</h2>
                                 <Rating name="read-only" value={3} readOnly />
                             </div>
                             <div className="w-px self-stretch bg-gradient-to-tr from-transparent via-neutral-500 to-transparent opacity-20 dark:opacity-100"></div>
-                            <div className="flex items-center space-x-4">
+                            <div className="flex flex-col items-center space-y-1 lg:flex-row lg:space-x-4 lg:space-y-0">
                                 <AgeTag age={18} plus={true} />
                                 <p className="text-md">2024</p>
                             </div>
@@ -58,7 +58,7 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                                 <div className="flex h-full items-center space-x-3">
                                     <div className="w-px self-stretch bg-gradient-to-tr from-transparent via-neutral-500 to-transparent opacity-20 dark:opacity-100"></div>
                                     <div className="flex items-center space-x-4">
-                                        <p className="text-md">
+                                        <p className="text-md whitespace-nowrap">
                                             {calculateNumSeasons(
                                                 content.seasons
                                             )}
