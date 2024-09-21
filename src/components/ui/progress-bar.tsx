@@ -4,28 +4,28 @@ import { cn } from '@/lib/utils'
 
 export interface ProgressBarProps {
     progress: number // 0 - 100
-    className: string
+    className?: string
 }
-
-const ProgressBar: React.FC<ProgressBarProps> = (
-    { className, progress, ...props },
-    ref
-) => {
+const ProgressBar: React.FC<ProgressBarProps> = ({
+    className,
+    progress,
+    ...props
+}) => {
     // Ensure progress is within the valid range
-    const validProgress = Math.min(100, Math.max(0, progress))
+    if (progress < 0) progress = 0
+    if (progress > 100) progress = 100
 
     return (
         <div
             className={cn(
-                'relative h-2 w-full overflow-hidden rounded-lg bg-neutral-300',
+                'relative h-1 w-[200%] overflow-hidden rounded-lg bg-neutral-300',
                 className
             )}
-            ref={ref}
             {...props}
         >
             <div
                 className={cn('absolute h-full bg-black')}
-                style={{ width: `${validProgress}%` }}
+                style={{ width: `${progress}%` }}
             ></div>
         </div>
     )

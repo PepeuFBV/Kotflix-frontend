@@ -4,6 +4,8 @@ import { Series } from '@/types/series'
 import { Rating } from '@mui/material'
 import { AgeTag } from '@/components/ui/age-tag'
 import { Button } from '@/components/ui/button'
+import { ProgressBar } from '@/components/ui/progress-bar'
+import { MdOutlinePlayCircleFilled, MdInfoOutline } from 'react-icons/md'
 
 interface ShowcaseProps {
     content: Movie | Series
@@ -78,23 +80,18 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                                 {content.overview}
                             </p>
                         </div>
-                        <div className="flex gap-3">
+                        <div className="flex gap-4">
                             <Button
                                 variant="default"
                                 size="lg"
-                                className="text-md"
+                                className="text-md h-14 py-4"
                             >
                                 <div className="flex flex-col">
                                     <div className="flex flex-col space-y-0">
                                         <div className="flex space-x-1">
-                                            <div className="flex w-full items-center">
-                                                <Image
-                                                    src="/play.png"
-                                                    width={12}
-                                                    height={15}
-                                                    alt="Play button"
-                                                />
-                                            </div>
+                                            <MdOutlinePlayCircleFilled
+                                                size={24}
+                                            />
                                             <p>Assistir</p>
                                         </div>
                                         {
@@ -111,9 +108,12 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                             <Button
                                 variant="secondary"
                                 size="lg"
-                                className="text-md"
+                                className="text-sm"
                             >
-                                Informações
+                                <div className="flex space-x-2">
+                                    <MdInfoOutline size={24} />
+                                    <p>Informações</p>
+                                </div>
                             </Button>
                         </div>
                     </div>
