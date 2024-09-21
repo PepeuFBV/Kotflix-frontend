@@ -3,6 +3,7 @@ import { Movie } from '@/types/movie'
 import { Series } from '@/types/series'
 import { Rating } from '@mui/material'
 import { AgeTag } from '@/components/ui/age-tag'
+import { Button } from '@/components/ui/button'
 
 interface ShowcaseProps {
     content: Movie | Series
@@ -64,10 +65,56 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                                 </div>
                             )}
                         </div>
-                        <div className="ml-3 h-72 truncate">
-                            <p className="text-md text-balance text-justify">
+                        <div className="mx-16 flex h-72 items-center justify-center">
+                            <p
+                                style={{
+                                    overflow: 'hidden',
+                                    display: '-webkit-box',
+                                    WebkitBoxOrient: 'vertical',
+                                    WebkitLineClamp: 10,
+                                }}
+                                className="text-md text-balance text-center"
+                            >
                                 {content.overview}
                             </p>
+                        </div>
+                        <div className="flex gap-3">
+                            <Button
+                                variant="default"
+                                size="lg"
+                                className="text-md"
+                            >
+                                <div className="flex flex-col">
+                                    <div className="flex flex-col space-y-0">
+                                        <div className="flex space-x-1">
+                                            <div className="flex w-full items-center">
+                                                <Image
+                                                    src="/play.png"
+                                                    width={12}
+                                                    height={15}
+                                                    alt="Play button"
+                                                />
+                                            </div>
+                                            <p>Assistir</p>
+                                        </div>
+                                        {
+                                            /* todo: add content bar, current season and episode if previously watched */
+                                            isSeries(content) ? (
+                                                <p className="text-sm">S1 E1</p>
+                                            ) : (
+                                                <p></p>
+                                            )
+                                        }
+                                    </div>
+                                </div>
+                            </Button>
+                            <Button
+                                variant="secondary"
+                                size="lg"
+                                className="text-md"
+                            >
+                                Informações
+                            </Button>
                         </div>
                     </div>
                 </div>
