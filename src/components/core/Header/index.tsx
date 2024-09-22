@@ -1,6 +1,17 @@
 import Image from 'next/image'
 import { Avatar } from '@mui/material'
-
+import {
+    Sheet,
+    SheetClose,
+    SheetContent,
+    SheetDescription,
+    SheetFooter,
+    SheetHeader,
+    SheetTitle,
+    SheetTrigger,
+} from '@/components/ui/sheet'
+import { Button } from '@/components/ui/button'
+import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 
 interface HeaderProps {
@@ -8,6 +19,22 @@ interface HeaderProps {
     avatar?: string
 }
 const Header: React.FC<HeaderProps> = ({ className, ...props }) => {
+    const [isSheetOpen, setIsSheetOpen] = useState(false)
+
+    useEffect(() => {
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'ArrowLeft') {
+                setIsSheetOpen(true)
+            }
+        }
+
+        window.addEventListener('keydown', handleKeyDown)
+
+        return () => {
+            window.removeEventListener('keydown', handleKeyDown)
+        }
+    }, [])
+
     return (
         <header
             className={cn(
@@ -17,18 +44,40 @@ const Header: React.FC<HeaderProps> = ({ className, ...props }) => {
             {...props}
         >
             <div className="ml-6 flex h-full w-full items-center justify-start space-x-6">
-                {props.avatar ? (
-                    <Avatar
-                        src={props.avatar}
-                        alt="Avatar do Usuário"
-                        sx={{ height: '70px', width: '70px' }}
-                    />
-                ) : (
-                    <Avatar
-                        alt="Avatar"
-                        sx={{ height: '56px', width: '56px' }}
-                    />
-                )}
+                <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
+                    <SheetTrigger asChild>
+                        {props.avatar ? (
+                            <Avatar
+                                src={props.avatar}
+                                alt="Avatar do Usuário"
+                                sx={{ height: '70px', width: '70px' }}
+                                className="cursor-pointer"
+                            />
+                        ) : (
+                            <Avatar
+                                alt="Avatar"
+                                sx={{ height: '56px', width: '56px' }}
+                                className="cursor-pointer"
+                            />
+                        )}
+                    </SheetTrigger>
+                    <SheetContent side="left" className="w-12 md:w-96">
+                        <SheetHeader>
+                            <SheetTitle>Nome da conta</SheetTitle>
+                            <SheetDescription>
+                                Ajuste suas configurações
+                            </SheetDescription>
+                        </SheetHeader>
+                        <div>
+                            <p>content</p>
+                        </div>
+                        <SheetFooter>
+                            <SheetClose asChild>
+                                <Button>Fechar</Button>
+                            </SheetClose>
+                        </SheetFooter>
+                    </SheetContent>
+                </Sheet>
                 <Image
                     className="h-9 w-[7.75rem]"
                     src="/logo.png"
