@@ -49,14 +49,14 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                                 <h2 className="text-3xl">{content.title}</h2>
                                 <Rating name="read-only" value={3} readOnly />
                             </div>
-                            <div className="w-px self-stretch bg-gradient-to-tr from-transparent via-neutral-500 to-transparent opacity-20 dark:opacity-100"></div>
+                            <div className="w-px self-stretch bg-gradient-to-tr from-transparent via-neutral-500 opacity-20 dark:opacity-100"></div>
                             <div className="flex flex-col items-center space-y-1 lg:flex-row lg:space-x-4 lg:space-y-0">
                                 <AgeTag age={18} plus={true} />
                                 <p className="text-md">2024</p>
                             </div>
                             {isSeries(content) && (
                                 <div className="flex h-full items-center space-x-3">
-                                    <div className="w-px self-stretch bg-gradient-to-tr from-transparent via-neutral-500 to-transparent opacity-20 dark:opacity-100"></div>
+                                    <div className="w-px self-stretch bg-gradient-to-tr from-transparent via-neutral-500 opacity-20 dark:opacity-100"></div>
                                     <div className="flex items-center space-x-4">
                                         <p className="text-md whitespace-nowrap">
                                             {calculateNumSeasons(
