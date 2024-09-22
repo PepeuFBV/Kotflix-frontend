@@ -59,7 +59,7 @@ const Header: React.FC<HeaderProps> = ({ className, ...props }) => {
                             />
                         )}
                     </SheetTrigger>
-                    <SheetContent side="left" className="w-12 md:w-96">
+                    <SheetContent side="left" className="w-64 md:w-96">
                         <SheetHeader className="space-y-0">
                             <SheetTitle>Nome da conta</SheetTitle>
                         </SheetHeader>
