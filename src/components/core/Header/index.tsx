@@ -4,7 +4,6 @@ import {
     Sheet,
     SheetClose,
     SheetContent,
-    SheetDescription,
     SheetFooter,
     SheetHeader,
     SheetTitle,
@@ -65,16 +64,13 @@ const Header: React.FC<HeaderProps> = ({ className, ...props }) => {
                     <SheetContent side="left" className="w-12 md:w-96">
                         <SheetHeader className="space-y-0">
                             <SheetTitle>Nome da conta</SheetTitle>
-                            <SheetDescription>
-                                Ajuste suas configurações
-                            </SheetDescription>
                         </SheetHeader>
                         <HeaderContent />
-                        <SheetFooter>
+                        {/* <SheetFooter>
                             <SheetClose asChild>
                                 <Button>Fechar</Button>
                             </SheetClose>
-                        </SheetFooter>
+                        </SheetFooter> */}
                     </SheetContent>
                 </Sheet>
                 <Image

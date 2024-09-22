@@ -1,3 +1,4 @@
+import { MdSettings } from 'react-icons/md'
 import { cn } from '@/lib/utils'
 
 interface HeaderContentProps {
@@ -6,10 +7,15 @@ interface HeaderContentProps {
 const HeaderContent: React.FC<HeaderContentProps> = ({ className }) => {
     return (
         <div className="my-10">
-            <div className={cn('flex h-full w-full flex-col space-y-3 pr-2')}>
+            <div
+                className={cn(
+                    'flex h-full w-full flex-col space-y-3 pr-2',
+                    className
+                )}
+            >
                 <Option
                     title="Configurações"
-                    icon={<></>}
+                    icon={<MdSettings />}
                     description="Mude as configurações de sua conta"
                 />
             </div>
@@ -34,19 +40,21 @@ const Option: React.FC<OptionProps> = ({
     return (
         <div
             className={cn(
-                'flex h-full w-full flex-col space-y-1 rounded-lg border border-gray-600',
+                'flex h-full w-full cursor-pointer flex-col rounded-lg bg-background px-3 py-1 hover:bg-accent hover:text-foreground',
                 className
             )}
             onClick={() => onClick}
         >
-            {icon && <>{icon}</>}
-            {title && (
-                <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
-                    {title}
-                </h2>
-            )}
+            <div className="flex w-full items-center space-x-2">
+                {icon && <>{icon}</>}
+                {title && (
+                    <h2 className="text-md text-neutral-900 dark:text-neutral-100">
+                        {title}
+                    </h2>
+                )}
+            </div>
             {description && (
-                <p className="text-md text-neutral-700 dark:text-neutral-300">
+                <p className="text-sm text-neutral-700 dark:text-neutral-400">
                     {description}
                 </p>
             )}
