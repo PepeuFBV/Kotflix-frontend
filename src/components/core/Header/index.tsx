@@ -2,9 +2,7 @@ import Image from 'next/image'
 import { Avatar } from '@mui/material'
 import {
     Sheet,
-    SheetClose,
     SheetContent,
-    SheetFooter,
     SheetHeader,
     SheetTitle,
     SheetTrigger,
