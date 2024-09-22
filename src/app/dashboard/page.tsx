@@ -6,6 +6,7 @@ import MovieScroll from '@/components/core/MovieScroll'
 import { Movie } from '@/types/movie'
 import { useEffect } from 'react'
 import Showcase from '@/components/core/Showcase'
+import Header from '@/components/core/Header'
 
 const movies: Movie[] = [
     {
@@ -110,22 +111,25 @@ const mainSeries = {
 export default function Dashboard() {
     const router = useRouter()
 
-    const token = getSessionStorage('token')
+    // const token = getSessionStorage('token')
 
-    useEffect(() => {
-        if (!token || token === '') {
-            router.push('/entrar')
-        }
-    }, [token])
+    // useEffect(() => {
+    //     if (!token || token === '') {
+    //         router.push('/entrar')
+    //     }
+    // }, [token])
 
     return (
-        <div className="mb-28 flex h-full w-full flex-col items-center justify-center">
-            <div className="flex h-[30rem] w-full pb-28">
-                <Showcase content={mainSeries} />
-            </div>
-            <div className="mt-16 flex h-full w-full flex-col space-y-24 pl-12">
-                <MovieScroll title="Em alta" movies={movies} />
-                <MovieScroll title="Lançamentos" movies={movies} />
+        <div className="flex h-full w-full">
+            <Header className="absolute z-10" />
+            <div className="mb-28 flex h-full w-full flex-col items-center justify-center">
+                <div className="flex h-[34rem] w-full pb-28">
+                    <Showcase content={mainSeries} />
+                </div>
+                <div className="mt-16 flex h-full w-full flex-col space-y-24 pl-12">
+                    <MovieScroll title="Em alta" movies={movies} />
+                    <MovieScroll title="Lançamentos" movies={movies} />
+                </div>
             </div>
         </div>
     )

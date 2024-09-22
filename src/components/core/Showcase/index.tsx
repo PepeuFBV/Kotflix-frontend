@@ -42,7 +42,7 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                     loading="eager"
                 />
             </div> */}
-                <div className="mx-16 my-20 flex h-full w-full flex-row md:mx-20">
+                <div className="mx-16 mb-20 mt-28 flex h-full w-full flex-row md:mx-20">
                     <div className="flex w-full flex-col items-center space-y-6 md:basis-2/3 lg:basis-1/2">
                         <div className="flex items-center space-x-3">
                             <div className="flex flex-col items-center space-x-4 space-y-1 lg:flex-row lg:space-y-0">
@@ -67,7 +67,7 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                                 </div>
                             )}
                         </div>
-                        <div className="mx-16 flex h-72 items-center justify-center">
+                        <div className="mx-3 flex h-64 items-center justify-center md:mx-8">
                             <p
                                 style={{
                                     overflow: 'hidden',
