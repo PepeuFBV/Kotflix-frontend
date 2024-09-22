@@ -12,80 +12,63 @@ const movies: Movie[] = [
     {
         id: 1,
         title: 'Movie 1',
-        poster_path: 'https://via.placeholder.com/300',
         release_date: '2021-09-01',
     },
     {
         id: 2,
         title: 'Movie 2',
-        poster_path: 'https://via.placeholder.com/300',
         release_date: '2021-09-02',
     },
     {
         id: 3,
         title: 'Movie 3',
-        poster_path: 'https://via.placeholder.com/300',
-        release_date: '2021-09-03',
     },
     {
         id: 4,
         title: 'Movie 4',
-        poster_path: 'https://via.placeholder.com/300',
-        release_date: '2021-09-04',
     },
     {
         id: 5,
         title: 'Movie 5',
-        poster_path: 'https://via.placeholder.com/300',
         release_date: '2021-09-05',
     },
     {
         id: 6,
         title: 'Movie 6',
-        poster_path: 'https://via.placeholder.com/300',
         release_date: '2021-09-06',
     },
     {
         id: 7,
         title: 'Movie 7',
-        poster_path: 'https://via.placeholder.com/300',
         release_date: '2021-09-07',
     },
     {
         id: 8,
         title: 'Movie 8',
-        poster_path: 'https://via.placeholder.com/300',
         release_date: '2021-09-08',
     },
     {
         id: 9,
         title: 'Movie 9',
-        poster_path: 'https://via.placeholder.com/300',
-        release_date: '2021-09-09',
     },
     {
         id: 10,
         title: 'Movie 10',
-        poster_path: 'https://via.placeholder.com/300',
         release_date: '2021-09-10',
     },
     {
         id: 11,
         title: 'Movie 11',
-        poster_path: 'https://via.placeholder.com/300',
         release_date: '2021-09-11',
     },
     {
         id: 12,
         title: 'Movie 12',
-        poster_path: 'https://via.placeholder.com/300',
         release_date: '2021-09-12',
     },
     {
         id: 13,
         title: 'Movie 13',
-        poster_path: 'https://via.placeholder.com/300',
-        release_date: '2021-09-13',
     },
 ]
 
@@ -126,7 +109,7 @@ export default function Dashboard() {
                 <div className="flex h-[34rem] w-full pb-28">
                     <Showcase content={mainSeries} />
                 </div>
-                <div className="mt-16 flex h-full w-full flex-col space-y-24 pl-12">
+                <div className="mt-16 flex h-full w-full flex-col space-y-32 pl-12">
                     <MovieScroll title="Em alta" movies={movies} />
                     <MovieScroll title="Lançamentos" movies={movies} />
                 </div>

@@ -1,15 +1,26 @@
 import { Movie } from '@/types/movie'
+import Image from 'next/image'
 
 const MovieCard = ({ movie }: { movie: Movie }) => {
+    const posterSrc = movie.poster_path ?? '/empty-movie.png'
+
     return (
         <div className="flex h-full w-40 flex-col">
-            <img
-                src={movie.poster_path}
+            <Image
+                src={posterSrc}
                 alt={movie.title}
                 className="h-64 w-full object-cover"
+                width={300}
+                height={450}
+                loading="lazy"
+                quality={100}
             />
-            <h2 className="mt-2 text-lg font-bold">{movie.title}</h2>
-            <p className="text-sm">{movie.release_date}</p>
+            <div className="mx-1 flex w-full flex-col">
+                <h2 className="mt-2 text-lg font-semibold">{movie.title}</h2>
+                {movie.release_date && (
+                    <p className="text-sm">{movie.release_date}</p>
+                )}
+            </div>
         </div>
     )
 }

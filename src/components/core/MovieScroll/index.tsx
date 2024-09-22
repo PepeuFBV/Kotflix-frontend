@@ -33,8 +33,10 @@ const MovieList: React.FC<MovieListProps> = ({ title, movies }) => {
     }, [])
 
     return (
-        <div className="flex h-full w-full flex-col items-start space-y-1 overflow-x-hidden">
-            <h2 className="pl-3 text-2xl font-bold text-gray-800">{title}</h2>
+        <div className="flex h-full w-full flex-col items-start space-y-2 overflow-x-hidden">
+            <h2 className="pl-3 text-2xl font-semibold text-gray-800 dark:text-white">
+                {title}
+            </h2>
             <div ref={scrollRef} className="flex flex-row space-x-4">
                 {movies.map((movie, index) => (
                     <MovieCard key={index} movie={movie} />
