@@ -11,6 +11,7 @@ import {
     SheetTrigger,
 } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
+import HeaderContent from '@/components/core/Header/HeaderContent'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -62,15 +63,13 @@ const Header: React.FC<HeaderProps> = ({ className, ...props }) => {
                         )}
                     </SheetTrigger>
                     <SheetContent side="left" className="w-12 md:w-96">
-                        <SheetHeader>
+                        <SheetHeader className="space-y-0">
                             <SheetTitle>Nome da conta</SheetTitle>
                             <SheetDescription>
                                 Ajuste suas configurações
                             </SheetDescription>
                         </SheetHeader>
-                        <div>
-                            <p>content</p>
-                        </div>
+                        <HeaderContent />
                         <SheetFooter>
                             <SheetClose asChild>
                                 <Button>Fechar</Button>
