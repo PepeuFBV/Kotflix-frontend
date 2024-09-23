@@ -29,19 +29,21 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
     } else {
         return (
             <div className="flex h-full w-full">
-                {/* <div className="absolute -z-10 flex h-1/2 min-w-full object-cover">
-                <Image
-                    src="/entrypage.png"
-                    alt={movie.title}
-                    width={1920}
-                    height={1080}
-                    className="h-full w-full object-cover"
-                    style={{
-                        boxShadow: '-50px 50px 100px 75px rgba(0, 0, 0, 0.8)',
-                    }}
-                    loading="eager"
-                />
-            </div> */}
+                <div className="absolute -z-10 flex h-[78%] min-w-full object-cover">
+                    <div className="relative h-full w-full">
+                        <Image
+                            src={content.poster_path ?? '/entrypage.png'}
+                            alt={content.title ?? 'Filme'}
+                            fill={true}
+                            className="absolute -z-20 w-full object-cover"
+                            loading="eager"
+                            quality={100}
+                        />
+                        <div className="absolute -z-20 h-[70vh] w-full bg-gradient-to-r from-black via-black to-20% lg:h-[80vh]" />
+                        <div className="absolute -z-20 h-[70vh] w-full bg-gradient-to-t from-black via-black to-15% lg:h-[80vh]" />
+                        <div className="absolute -z-20 h-[70vh] w-full bg-gradient-to-tr from-black via-black lg:h-[80vh]" />
+                    </div>
+                </div>
                 <div className="mx-16 mb-20 mt-28 flex h-full w-full flex-row md:mx-20">
                     <div className="flex w-full flex-col items-center space-y-6 md:basis-2/3 lg:basis-1/2">
                         <div className="flex items-center space-x-3">
