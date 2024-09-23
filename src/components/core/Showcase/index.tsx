@@ -6,7 +6,6 @@ import { AgeTag } from '@/components/ui/age-tag'
 import { Button } from '@/components/ui/button'
 import { ProgressBar } from '@/components/ui/progress-bar'
 import { MdOutlinePlayCircleFilled } from 'react-icons/md'
-import InfoCard from '@/components/core/Showcase/InfoCard'
 
 interface ShowcaseProps {
     content: Movie | Series
