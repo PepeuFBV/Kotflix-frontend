@@ -5,12 +5,12 @@ import { Rating } from '@mui/material'
 import { AgeTag } from '@/components/ui/age-tag'
 import { Button } from '@/components/ui/button'
 import { ProgressBar } from '@/components/ui/progress-bar'
-import { MdOutlinePlayCircleFilled, MdInfoOutline } from 'react-icons/md'
+import { MdOutlinePlayCircleFilled } from 'react-icons/md'
+import InfoCard from '@/components/core/Showcase/InfoCard'
 
 interface ShowcaseProps {
     content: Movie | Series
 }
-
 const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
     const isSeries = (content: Movie | Series): content is Series => {
         return (content as Series).seasons !== undefined
@@ -107,16 +107,7 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                                     </div>
                                 </div>
                             </Button>
-                            <Button
-                                variant="secondary"
-                                size="lg"
-                                className="text-sm"
-                            >
-                                <div className="flex space-x-2">
-                                    <MdInfoOutline size={24} />
-                                    <p>Informações</p>
-                                </div>
-                            </Button>
+                            {/* <InfoCard content={content} /> */}
                         </div>
                     </div>
                 </div>
