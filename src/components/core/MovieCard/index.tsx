@@ -9,7 +9,7 @@ const MovieCard = ({ movie }: { movie: Movie }) => {
             <Image
                 src={posterSrc}
                 alt={movie.title}
-                className="h-64 w-full object-cover"
+                className="h-64 w-full rounded-lg object-cover"
                 width={300}
                 height={450}
                 loading="lazy"
