@@ -72,13 +72,14 @@ const Header: React.FC<HeaderProps> = ({ className, ...props }) => {
                     </SheetContent>
                 </Sheet>
                 <Image
-                    className="h-9 w-[7.75rem]"
+                    className="h-9 w-[7.75rem] cursor-pointer"
                     src="/logo.png"
                     alt="Logo Kotflix"
                     width={100}
                     height={100}
                     quality={100}
                     loading="eager"
+                    onClick={() => window.location.reload()}
                 />
             </div>
         </header>
