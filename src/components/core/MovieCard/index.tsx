@@ -5,7 +5,7 @@ const MovieCard = ({ movie }: { movie: Movie }) => {
     const posterSrc = movie.poster_path ?? '/empty-movie.png'
 
     return (
-        <div className="flex h-full w-40 flex-col">
+        <div className="flex h-full w-40 cursor-pointer flex-col">
             <Image
                 src={posterSrc}
                 alt={movie.title}
