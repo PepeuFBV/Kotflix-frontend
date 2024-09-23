@@ -23,9 +23,9 @@ import sendNewAccountCode from '@/services/auth/send-new-account-code'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import sendCode from '@/services/auth/send-code'
-import { motion, useTime } from 'framer-motion'
-import { getCookies } from '@/services/cookies/cookies'
+import { motion } from 'framer-motion'
 import { setSessionStorage } from '@/services/session-storage/session-data'
+import { Spinner } from '@/components/ui/spinner'
 
 const FormSchema = z.object({
     pin: z.string().min(6, {
@@ -36,22 +36,32 @@ const FormSchema = z.object({
 const EmailCodeForm2 = () => {
     const router = useRouter()
 
-    const [cookies, setCookies] = useState<string[] | null>(null)
+    const [token, setToken] = useState<string>('')
+    const [email, setEmail] = useState<string>('')
+    const [loading, setLoading] = useState<boolean>(false)
+    const [firstSend, setFirstSend] = useState<boolean>(false) // checks if the code was sent for the first time (when the page is loaded)
 
     useEffect(() => {
-        const fetchCookies = async () => {
-            const cookiesArray = await getCookies()
-            setCookies(cookiesArray)
+        // checks if user already confirmed email
+        const confirmedCode = sessionStorage.getItem('signup-confirmedCode')
+        if (confirmedCode) {
+            sessionStorage.clear()
+            setSessionStorage('signup-token', token)
+            router.push('/cadastrar_se/pagamento')
+        } else {
+            setToken(sessionStorage.getItem('signup-token') || '')
+            setEmail(sessionStorage.getItem('signup') || '')
+            if (!firstSend) {
+                setFirstSend(true)
+            }
         }
-        fetchCookies()
     }, [])
 
-    const email = cookies
-        ?.find((cookie) => cookie.includes('email'))
-        ?.split('=')[1]
-    const password = cookies
-        ?.find((cookie) => cookie.includes('password'))
-        ?.split('=')[1]
+    useEffect(() => {
+        if (firstSend) {
+            firstSendCall()
+        }
+    }, [firstSend])
 
     const form = useForm<z.infer<typeof FormSchema>>({
         resolver: zodResolver(FormSchema),
@@ -60,19 +70,57 @@ const EmailCodeForm2 = () => {
         },
     })
 
+    const firstSendCall = async () => {
+        setLoading(true)
+        if (email && token) {
+            try {
+                const response = await sendNewAccountCode(token) // sends a new code to the email
+                if (response.status === 200) {
+                    toast({
+                        title: 'Sucesso',
+                        description: 'Código enviado',
+                    })
+                } else {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Erro ao enviar código, tente novamente',
+                    })
+                }
+            } catch (error) {
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Erro na conexão com o servidor',
+                })
+            }
+        } else {
+            toast({
+                variant: 'destructive',
+                title: 'Erro',
+                description:
+                    'Erro ao enviar código, tente novamente mais tarde',
+            })
+            router.push('/cadastrar_se')
+        }
+        setLoading(false)
+    }
+
     const onSubmit = async () => {
-        if (email && password) {
+        if (token) {
             // sends a new code to the email
             const code = form.getValues().pin
-            const response = await sendCode(email, code)
+            const response = await sendCode(token, code)
             if (response.status === 200) {
                 toast({
                     title: 'Sucesso',
                     description: 'Código verificado',
                 })
                 setTimeout(() => {
-                    // get token and save it to the session storage
-                    setSessionStorage('token', response.token)
+                    sessionStorage.clear() // clears the sessionStorage
+                    // the sessionStorage already contains the email, password and token, so we just need to redirect to the next page with a new item in the sessionStorage, confirmedCode as true
+                    setSessionStorage('signup-token', token)
+                    setSessionStorage('signup-confirmedCode', 'true')
                     router.push(`/cadastrar_se/pagamento`)
                 }, 1000)
             } else {
@@ -95,10 +143,11 @@ const EmailCodeForm2 = () => {
     }
 
     const onResend = async () => {
-        if (email && password) {
+        setLoading(true)
+        if (email && token) {
             try {
-                const answer = await sendNewAccountCode(email, password) // sends a new code to the email
-                if (answer.status === 200) {
+                const response = await sendNewAccountCode(token) // sends a new code to the email
+                if (response.status === 200) {
                     toast({
                         title: 'Sucesso',
                         description: 'Código reenviado',
@@ -122,10 +171,11 @@ const EmailCodeForm2 = () => {
                 variant: 'destructive',
                 title: 'Erro',
                 description:
-                    'Código não pode ser enviado ao servidor, tente novamente',
+                    'Erro ao reenviar código, tente novamente mais tarde',
             })
             router.push('/cadastrar_se')
         }
+        setLoading(false)
     }
 
     return (
@@ -174,10 +224,15 @@ const EmailCodeForm2 = () => {
                     >
                         <Button
                             type="button"
-                            className="w-full text-wrap text-xs md:text-sm"
+                            className={`flex w-full items-center space-x-2 text-wrap text-xs md:text-sm ${loading ? 'cursor-not-allowed' : ''}`}
+                            disabled={loading}
                             onClick={() => onResend()}
                         >
-                            Reenviar código
+                            <Spinner
+                                hidden={!loading}
+                                className="flex-shrink-0"
+                            />
+                            <p>Reenviar código</p>
                         </Button>
                     </motion.div>
                     <motion.div

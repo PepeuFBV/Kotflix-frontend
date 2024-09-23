@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { setSessionStorage } from '@/services/session-storage/session-data'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 
 export default function Home() {
@@ -19,9 +19,23 @@ export default function Home() {
         router.push('/cadastrar_se')
     }
 
+    // event handler for enter key
+    const handleEnter = (e: KeyboardEvent) => {
+        if (e.key === 'Enter') {
+            handleSignup()
+        }
+    }
+
+    useEffect(() => {
+        window.addEventListener('keydown', handleEnter)
+        return () => {
+            window.removeEventListener('keydown', handleEnter)
+        }
+    }, [email])
+
     return (
         <div className="flex h-full w-full flex-col items-center justify-center space-y-56">
-            <div className="absolute right-12 top-8">
+            <div className="absolute top-8 md:right-12">
                 <div className="flex flex-col items-end">
                     <p className="text-xxs mb-1 rounded-md text-white lg:text-xs">
                         Já tem uma conta?
@@ -43,16 +57,18 @@ export default function Home() {
                 </div>
             </div>
             <div className="flex h-full w-full flex-col items-center justify-center space-y-3">
-                <Image
-                    src="/entrypage.png"
-                    alt="Kotflix logo"
-                    width={5744 / 2}
-                    height={3540 / 2}
-                    className="absolute -z-20 h-full w-full"
-                    quality={100}
-                    loading="eager"
-                />
-                <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/10 to-black"></div>
+                <div className="absolute -z-20 hidden h-full w-full overflow-hidden md:flex">
+                    <Image
+                        src="/entrypage.png"
+                        alt="Background image"
+                        width={5744 / 2}
+                        height={3540 / 2}
+                        className="h-full w-full object-cover"
+                        quality={100}
+                        loading="lazy"
+                    />
+                </div>
+                <div className="absolute inset-0 -z-10 hidden bg-gradient-to-b from-black/10 to-black md:flex"></div>
                 <Image
                     src="/logo.png"
                     alt="Kotflix logo"
@@ -63,16 +79,35 @@ export default function Home() {
                 />
                 <div className="h-full w-full space-y-10">
                     <div className="text-center">
-                        <h1 className="text-4xl">
+                        <motion.h1
+                            className="text-4xl"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.5 }}
+                        >
                             Filmes e séries sob demanda
-                        </h1>
-                        <h2 className="text-xl">
-                            Assine agora, sem compromisso
-                        </h2>
+                        </motion.h1>
+                        <div className="flex w-full justify-center text-xl">
+                            <motion.h2
+                                initial={{ opacity: 0, x: 100 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: 1, duration: 1 }}
+                                className=""
+                            >
+                                Assine agora,
+                            </motion.h2>
+                            <motion.h2
+                                initial={{ opacity: 0, x: -100 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: 1.4, duration: 1 }}
+                            >
+                                &nbsp;sem compromiso
+                            </motion.h2>
+                        </div>
                     </div>
                     <div className="flex h-full w-full items-center justify-center">
-                        <div className="flex h-full w-[47%] flex-col items-center justify-center space-y-2">
-                            <div className="flex h-full w-full justify-center space-x-4">
+                        <div className="flex h-full w-[76%] flex-col items-center justify-center space-y-2 md:w-[47%]">
+                            <div className="flex h-full w-full flex-col justify-center space-x-0 space-y-6 md:flex-row md:space-x-4 md:space-y-0">
                                 <Input
                                     placeholder="Digite seu e-mail"
                                     className="grow"
@@ -84,7 +119,7 @@ export default function Home() {
                                     onClick={() => handleSignup()}
                                 >
                                     <motion.div
-                                        className="h-full w-full"
+                                        className="flex h-full w-full justify-center"
                                         initial={{ scale: 0.98 }}
                                         whileHover={{ scale: 1.03 }}
                                     >
@@ -101,10 +136,12 @@ export default function Home() {
                     </div>
                 </div>
             </div>
-            <div className="grid h-full w-full grid-cols-2 items-center justify-center space-x-28 px-40 pt-16">
-                <div className="col-span-1 flex flex-col items-center space-y-2 text-center">
-                    <h2 className="text-4xl">Aproveite sem limites</h2>
-                    <h3 className="text-wrap text-2xl">
+            <div className="flex h-full w-full flex-col items-center justify-center gap-6 px-6 pt-16 md:grid md:grid-cols-2 md:gap-0 md:space-x-28 md:px-40">
+                <div className="order-2 flex flex-col items-center space-y-1 text-center md:order-1 md:col-span-1 md:space-y-2">
+                    <h2 className="text-2xl md:text-4xl">
+                        Aproveite sem limites
+                    </h2>
+                    <h3 className="text-wrap text-lg md:text-2xl">
                         Desfrute de um catálogo de mais de 17 mil filmes e
                         séries
                     </h3>
@@ -116,21 +153,21 @@ export default function Home() {
                     height={200}
                     quality={100}
                     loading="lazy"
-                    className="col-span-1"
+                    className="order-1 md:col-span-1"
                 />
                 <div className="absolute shadow-[0_35px_60px_-15px_rgba(35,35,35,20)]"></div>
             </div>
             <div className="flex h-full w-full items-center justify-center space-x-28 pb-60 pt-12">
-                <div className="flex flex-col items-center space-y-2 text-center">
-                    <h2 className="text-4xl">
+                <div className="flex flex-col items-center space-y-1 text-center md:space-y-2">
+                    <h2 className="text-2xl md:text-4xl">
                         Filmes e séries personalizados para você
                     </h2>
-                    <div className="flex flex-col items-center justify-center">
-                        <h3 className="text-wrap text-center text-2xl">
+                    <div className="flex flex-col items-center justify-center px-6 text-lg md:text-2xl">
+                        <h3 className="text-wrap text-center">
                             Explore um sistema de recomendação refinado
                             especialistas em Inteligência Artifícial
                         </h3>
-                        <p className="text-2xl">
+                        <p className="hidden md:flex">
                             Descubra os seus favoritos filmes e series
                         </p>
                     </div>

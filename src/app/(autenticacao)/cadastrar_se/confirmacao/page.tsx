@@ -1,54 +1,48 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import login from '@/services/auth/login'
 import { toast } from '@/components/ui/use-toast'
 import { Steps } from '@/components/ui/steps'
 import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
 
 export default function Confirmacao() {
     const router = useRouter()
-    const searchParams = useSearchParams()
-    const email = searchParams.get('email')
-    const password = searchParams.get('password')
 
-    // useEffect(() => {
-    //     if (!email || !password) {
-    //         router.push('/cadastrar_se')
-    //     }
-    // }, [email, password])
+    const [token, setToken] = useState<string>('')
+
+    useEffect(() => {
+        let token = sessionStorage.getItem('token')
+        if (token) {
+            setToken(token)
+        } else {
+            token = localStorage.getItem('signup-token')
+            if (token) {
+                setToken(token)
+            }
+        }
+    }, [])
 
     const onClick = async () => {
-        if (!email || !password) {
+        if (!token) {
             toast({
                 variant: 'destructive',
                 title: 'Erro',
                 description: 'Ocorreu um erro',
             })
             setTimeout(() => {
-                router.push('/dashboard')
+                router.push('/login')
             }, 1000)
         }
         try {
-            if (email && password) {
-                const response = await login(email, password)
-                if (response.status === 200) {
-                    toast({
-                        title: 'Sucesso',
-                        description: 'Login realizado com sucesso',
-                    })
-                    setTimeout(() => {
-                        router.push('/dashboard')
-                    }, 1000)
-                }
-            }
             toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Ocorreu um erro',
+                description: 'Indo ao seu dashboard...',
             })
             setTimeout(() => {
+                sessionStorage.clear()
+                sessionStorage.setItem('token', token)
                 router.push('/dashboard')
             }, 1000)
         } catch (error) {
@@ -58,7 +52,7 @@ export default function Confirmacao() {
                 description: 'Erro na conexão com o servidor',
             })
             setTimeout(() => {
-                router.push('/dashboard')
+                router.push('/login')
             }, 1000)
         }
     }

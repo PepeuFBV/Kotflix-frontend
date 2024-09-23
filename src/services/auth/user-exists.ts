@@ -1,7 +1,9 @@
-export default async function userExists(email: string): Promise<Response> {
+'use client'
+
+export default async function userExists(email: string): Promise<number> {
     try {
         const response = await fetch(
-            'http://localhost:8080/api/user/user_exists',
+            'http://localhost:8080/user/auth/user_exists',
             {
                 method: 'POST',
                 headers: {
@@ -11,10 +13,11 @@ export default async function userExists(email: string): Promise<Response> {
             }
         )
 
-        return response
+        return response.status
     } catch (error) {
-        // Handle network or fetch errors
-        console.error('Fetch error:', error)
+        if (error instanceof TypeError) {
+            throw new Error('Ocorreu um erro na conexão com o servidor')
+        }
         throw error
     }
 }
