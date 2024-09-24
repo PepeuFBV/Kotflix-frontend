@@ -100,9 +100,16 @@ export default function Dashboard() {
     //     }
     // }, [token])
 
+    function onClickSettings() {
+        router.push('/settings')
+    }
+
     return (
         <div className="flex h-full w-full">
-            <Header className="absolute z-10" />
+            <Header
+                className="absolute z-10"
+                onClickSettings={() => onClickSettings()}
+            />
             <div className="mb-28 flex h-full w-full flex-col items-center justify-center">
                 <div className="flex h-[34rem] w-full pb-28">
                     <Showcase content={mainSeries} />

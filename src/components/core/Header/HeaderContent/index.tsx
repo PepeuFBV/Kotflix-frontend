@@ -2,9 +2,10 @@ import { MdSettings } from 'react-icons/md'
 import { cn } from '@/lib/utils'
 
 interface HeaderContentProps {
-    className?: string
+    className?: string,
+    onClickSettings: () => void
 }
-const HeaderContent: React.FC<HeaderContentProps> = ({ className }) => {
+const HeaderContent: React.FC<HeaderContentProps> = ({ className, onClickSettings }) => {
     return (
         <div className="my-10">
             <div
@@ -17,6 +18,7 @@ const HeaderContent: React.FC<HeaderContentProps> = ({ className }) => {
                     title="Configurações"
                     icon={<MdSettings />}
                     description="Mude as configurações de sua conta"
+                    onClick={() => onClickSettings()}
                 />
             </div>
         </div>
@@ -27,7 +29,7 @@ interface OptionProps {
     title?: string
     icon?: React.ReactNode
     description?: string
-    onClick?: () => void
+    onClick: () => void
     className?: string
 }
 const Option: React.FC<OptionProps> = ({
@@ -43,7 +45,7 @@ const Option: React.FC<OptionProps> = ({
                 'flex h-full w-full cursor-pointer flex-col rounded-lg bg-background px-3 py-1 hover:bg-accent hover:text-foreground',
                 className
             )}
-            onClick={() => onClick}
+            onClick={() => onClick()}
         >
             <div className="flex w-full items-center space-x-2">
                 {icon && <>{icon}</>}

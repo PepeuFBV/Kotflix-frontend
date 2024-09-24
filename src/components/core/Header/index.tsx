@@ -15,8 +15,13 @@ import { cn } from '@/lib/utils'
 interface HeaderProps {
     className?: string
     avatar?: string
+    onClickSettings: () => void
 }
-const Header: React.FC<HeaderProps> = ({ className, ...props }) => {
+const Header: React.FC<HeaderProps> = ({
+    className,
+    onClickSettings,
+    ...props
+}) => {
     const [isSheetOpen, setIsSheetOpen] = useState(false)
 
     useEffect(() => {
@@ -63,7 +68,9 @@ const Header: React.FC<HeaderProps> = ({ className, ...props }) => {
                         <SheetHeader className="space-y-0">
                             <SheetTitle>Nome da conta</SheetTitle>
                         </SheetHeader>
-                        <HeaderContent />
+                        <HeaderContent
+                            onClickSettings={() => onClickSettings()}
+                        />
                         {/* <SheetFooter>
                             <SheetClose asChild>
                                 <Button>Fechar</Button>
