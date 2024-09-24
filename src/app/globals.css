@@ -105,3 +105,8 @@
         @apply bg-background text-foreground;
     }
 }
+
+/* for overriding material ui styles applied on empty stars*/
+.MuiRating-iconEmpty {
+    color: #faaf00 !important;
+}

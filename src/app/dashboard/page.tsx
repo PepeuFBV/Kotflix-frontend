@@ -2,22 +2,116 @@
 
 import { getSessionStorage } from '@/services/session-storage/session-data'
 import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import MovieScroll from '@/components/core/MovieScroll'
+import { Movie } from '@/types/movie'
+import { useEffect } from 'react'
+import Showcase from '@/components/core/Showcase'
+import Header from '@/components/core/Header'
+
+const movies: Movie[] = [
+    {
+        id: 1,
+        title: 'Movie 1',
+        release_date: '2021-09-01',
+    },
+    {
+        id: 2,
+        title: 'Movie 2',
+        release_date: '2021-09-02',
+    },
+    {
+        id: 3,
+        title: 'Movie 3',
+    },
+    {
+        id: 4,
+        title: 'Movie 4',
+    },
+    {
+        id: 5,
+        title: 'Movie 5',
+        release_date: '2021-09-05',
+    },
+    {
+        id: 6,
+        title: 'Movie 6',
+        release_date: '2021-09-06',
+    },
+    {
+        id: 7,
+        title: 'Movie 7',
+        release_date: '2021-09-07',
+    },
+    {
+        id: 8,
+        title: 'Movie 8',
+        release_date: '2021-09-08',
+    },
+    {
+        id: 9,
+        title: 'Movie 9',
+    },
+    {
+        id: 10,
+        title: 'Movie 10',
+        release_date: '2021-09-10',
+    },
+    {
+        id: 11,
+        title: 'Movie 11',
+        release_date: '2021-09-11',
+    },
+    {
+        id: 12,
+        title: 'Movie 12',
+        release_date: '2021-09-12',
+    },
+    {
+        id: 13,
+        title: 'Movie 13',
+    },
+]
+
+const mainMovie = {
+    id: 1,
+    title: 'Test main movie',
+    release_date: '2021-09-01',
+    overview:
+        'Lore ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum.',
+}
+
+const mainSeries = {
+    id: 1,
+    title: 'Test main series',
+    release_date: '2021-09-01',
+    seasons: 1,
+    overview:
+        'Lore ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum. Lore ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum.',
+}
 
 export default function Dashboard() {
     const router = useRouter()
 
-    const token = getSessionStorage('token')
+    // const token = getSessionStorage('token')
 
-    if (!token || token === '') {
-        // TODO: send token to backend to check if it's valid
-        router.push('/entrar')
-    } else {
-        return (
-            <div className="flex h-full w-full flex-col items-center justify-center space-y-1">
-                <h1>Dashboard</h1>
-                <h2>Token do usuário: {token}</h2>
+    // useEffect(() => {
+    //     if (!token || token === '') {
+    //         router.push('/entrar')
+    //     }
+    // }, [token])
+
+    return (
+        <div className="flex h-full w-full">
+            <Header className="absolute z-10" />
+            <div className="mb-28 flex h-full w-full flex-col items-center justify-center">
+                <div className="flex h-[34rem] w-full pb-28">
+                    <Showcase content={mainSeries} />
+                </div>
+                <div className="mt-16 flex h-full w-full flex-col space-y-32 pl-12">
+                    <MovieScroll title="Em alta" movies={movies} />
+                    <MovieScroll title="Lançamentos" movies={movies} />
+                </div>
             </div>
-        )
-    }
+        </div>
+    )
 }

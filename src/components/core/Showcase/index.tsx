@@ -1,0 +1,118 @@
+import Image from 'next/image'
+import { Movie } from '@/types/movie'
+import { Series } from '@/types/series'
+import { Rating } from '@mui/material'
+import { AgeTag } from '@/components/ui/age-tag'
+import { Button } from '@/components/ui/button'
+import { ProgressBar } from '@/components/ui/progress-bar'
+import { MdOutlinePlayCircleFilled } from 'react-icons/md'
+
+interface ShowcaseProps {
+    content: Movie | Series
+}
+const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
+    const isSeries = (content: Movie | Series): content is Series => {
+        return (content as Series).seasons !== undefined
+    }
+
+    function calculateNumSeasons(seasons: number) {
+        if (seasons === 1) {
+            return `${seasons} temporada`
+        } else {
+            return `${seasons} temporadas`
+        }
+    }
+
+    if (!content) {
+        return <div>Loading...</div>
+    } else {
+        return (
+            <div className="flex h-full w-full">
+                <div className="absolute -z-10 flex h-[78vh] min-w-full object-cover">
+                    <div className="relative h-full w-full">
+                        <Image
+                            src={content.poster_path ?? '/entrypage.png'}
+                            alt={content.title ?? 'Filme'}
+                            fill={true}
+                            className="absolute -z-20 w-full object-cover"
+                            loading="eager"
+                            quality={100}
+                        />
+                        <div className="absolute -z-20 h-[70vh] w-full bg-gradient-to-r from-black via-black to-20% lg:h-[80vh]" />
+                        <div className="absolute -z-20 h-[70vh] w-full bg-gradient-to-t from-black via-black to-15% lg:h-[80vh]" />
+                        <div className="absolute -z-20 h-[70vh] w-full bg-gradient-to-tr from-black via-black lg:h-[80vh]" />
+                    </div>
+                </div>
+                <div className="mx-16 mb-20 mt-28 flex h-full w-full flex-row md:mx-20">
+                    <div className="flex w-full flex-col items-center space-y-6 md:basis-2/3 lg:basis-1/2">
+                        <div className="flex items-center space-x-3">
+                            <div className="flex flex-col items-center space-x-4 space-y-1 lg:flex-row lg:space-y-0">
+                                <h2 className="text-3xl">{content.title}</h2>
+                                <Rating name="read-only" value={3} readOnly />
+                            </div>
+                            <div className="w-px self-stretch bg-gradient-to-tr from-transparent via-neutral-500 opacity-20 dark:opacity-100"></div>
+                            <div className="flex flex-col items-center space-y-1 lg:flex-row lg:space-x-4 lg:space-y-0">
+                                <AgeTag age={18} plus={true} />
+                                <p className="text-md">2024</p>
+                            </div>
+                            {isSeries(content) && (
+                                <div className="flex h-full items-center space-x-3">
+                                    <div className="w-px self-stretch bg-gradient-to-tr from-transparent via-neutral-500 opacity-20 dark:opacity-100"></div>
+                                    <div className="flex items-center space-x-4">
+                                        <p className="text-md whitespace-nowrap">
+                                            {calculateNumSeasons(
+                                                content.seasons
+                                            )}
+                                        </p>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                        <div className="mx-3 flex h-64 items-center justify-center md:mx-8">
+                            <p
+                                style={{
+                                    overflow: 'hidden',
+                                    display: '-webkit-box',
+                                    WebkitBoxOrient: 'vertical',
+                                    WebkitLineClamp: 10,
+                                }}
+                                className="text-md text-balance text-center"
+                            >
+                                {content.overview}
+                            </p>
+                        </div>
+                        <div className="flex gap-4">
+                            <Button
+                                variant="default"
+                                size="lg"
+                                className="text-md h-14 py-4"
+                            >
+                                <div className="flex flex-col">
+                                    <div className="flex flex-col space-y-0">
+                                        <div className="flex space-x-1">
+                                            <MdOutlinePlayCircleFilled
+                                                size={24}
+                                            />
+                                            <p>Assistir</p>
+                                        </div>
+                                        {
+                                            /* todo: add content bar, current season and episode if previously watched */
+                                            isSeries(content) ? (
+                                                <p className="text-sm">S1 E1</p>
+                                            ) : (
+                                                <p></p>
+                                            )
+                                        }
+                                    </div>
+                                </div>
+                            </Button>
+                            {/* <InfoCard content={content} /> */}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        )
+    }
+}
+
+export default Showcase
