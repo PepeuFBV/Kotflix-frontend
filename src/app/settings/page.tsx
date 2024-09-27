@@ -8,8 +8,6 @@ import AgeForm from '@/components/core/Forms/AgeForm'
 import PaymentFormS from '@/components/core/Forms/PaymentFormS'
 import ProfilesForm from '@/components/core/Forms/ProfilesForm'
 import Logo from '@/components/core/Logo'
-import { useSearchParams } from 'next/navigation'
-import { useEffect } from 'react'
 
 export default function Settings() {
     const router = useRouter()
