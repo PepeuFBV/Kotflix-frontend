@@ -6,15 +6,15 @@ import {
     CarouselNext,
     CarouselPrevious,
 } from '@/components/ui/carousel'
-// import Autoplay from 'embla-carousel-autoplay'
 
 interface MovieListProps {
     title: string
     content: any[]
 }
-const MovieList: React.FC<MovieListProps> = ({ title, content }) => {
-    // picks a random number between 8 and 20
-    // const randomAutoPlay = Math.floor(Math.random() * 12) + 8
+const MovieScroll: React.FC<MovieListProps> = ({ title, content }) => {
+    const handleMovieClick = (movieId: string) => {
+        console.log('movie ' + movieId)
+    }
 
     return (
         <div className="flex h-full w-full flex-col items-start space-y-2">
@@ -28,20 +28,19 @@ const MovieList: React.FC<MovieListProps> = ({ title, content }) => {
                     dragFree: true,
                     watchDrag: false,
                 }}
-                // plugins={[
-                //     Autoplay({
-                //         delay: 1000 * randomAutoPlay,
-                //     }),
-                // ]}
                 className="w-full"
             >
-                <CarouselContent>
+                <CarouselContent className="flex">
                     {content.map((movie) => (
                         <CarouselItem
                             key={movie.id}
-                            className="basis-[12%] pl-[11rem]"
+                            className="xs:basis-[38%] xxs:basis-[54%] sm:basis-[28%] md:basis-[23%] lg:basis-[17%] xl:basis-[14%] 2xl:basis-[12%]"
                         >
-                            <MovieCard movie={movie} />
+                            <MovieCard
+                                movie={movie}
+                                className="cursor-pointer"
+                                onClick={() => handleMovieClick(movie.id)}
+                            />
                         </CarouselItem>
                     ))}
                 </CarouselContent>
@@ -52,4 +51,4 @@ const MovieList: React.FC<MovieListProps> = ({ title, content }) => {
     )
 }
 
-export default MovieList
+export default MovieScroll
