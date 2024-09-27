@@ -11,12 +11,12 @@ import ProfilesForm from '@/components/core/Forms/ProfilesForm'
 export default function Settings() {
     return (
         <div className="flex h-full w-full items-center justify-center">
-            <div className="my-16 flex w-[90%] flex-col items-center justify-center space-y-12 bg-black text-white lg:w-[37%]">
-                <div className="flex w-full max-w-2xl items-center justify-between space-x-4 px-24">
+            <div className="my-20 flex w-[90%] flex-col items-center justify-center space-y-24 bg-black text-white sm:w-[80%] md:w-[56%] lg:w-[40%]">
+                <div className="flex w-full items-center justify-between space-x-5 px-12 md:space-x-8 lg:px-16 xl:px-20">
                     <Image
                         src="/default-user.png"
                         alt="Foto de perfil"
-                        className="h-32 w-32 rounded-md lg:h-40 lg:w-40" // Increasing image size
+                        className="h-20 w-20 rounded-md md:h-32 md:w-32 lg:h-40 lg:w-40" // Increasing image size
                         width={200}
                         height={200}
                         quality={100}

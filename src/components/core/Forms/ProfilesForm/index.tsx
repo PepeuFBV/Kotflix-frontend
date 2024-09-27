@@ -16,7 +16,7 @@ const ProfilesForm = () => {
     return (
         <div className="flex w-full flex-col space-y-2 px-5 text-left">
             <p className="text-lg">Mudar perfis:</p>
-            <div className="space-y-4">
+            <div className="space-y-7 md:space-y-4">
                 {['Perfil 1', 'Perfil 2', 'Perfil 3', 'Perfil 4'].map(
                     (profile, index) => (
                         <ProfileForm index={index} profile={profile} />
@@ -61,8 +61,11 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ index, profile }) => {
     }
 
     return (
-        <div key={index} className="flex items-center justify-between px-2">
-            <div className="flex w-1/2 items-center space-x-2">
+        <div
+            key={index}
+            className="flex flex-col justify-between space-y-2 md:flex-row md:items-center md:space-y-0 md:px-2"
+        >
+            <div className="flex items-center space-x-2 md:w-1/2">
                 <Image
                     src="/default-user.png"
                     alt="Foto de perfil"
@@ -78,7 +81,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ index, profile }) => {
                 <form
                     onSubmit={form.handleSubmit(onSubmit)}
                     id="age-form"
-                    className="flex w-full space-x-5"
+                    className="flex w-full space-x-2 lg:space-x-4"
                 >
                     <FormField
                         control={form.control}

@@ -37,7 +37,7 @@ const NameForm = () => {
                     control={form.control}
                     name="name"
                     render={({ field }) => (
-                        <FormItem className="flex w-full flex-col items-center pl-5">
+                        <FormItem className="flex w-full flex-col items-center">
                             <FormControl className="flex w-full justify-center">
                                 <Input
                                     {...field}

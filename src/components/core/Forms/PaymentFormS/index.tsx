@@ -53,17 +53,20 @@ const PaymentForm = () => {
                             <SelectItem value="Boleto">Boleto</SelectItem>
                         </SelectContent>
                     </Select>
-                    <div className="mt-4 flex items-center justify-between">
+                    <div className="mt-4 flex flex-wrap items-center justify-center space-x-2 space-y-2 sm:justify-between">
                         <Button
                             size="sm"
                             onClick={() => console.log('Alterar')}
                             variant="destructive"
+                            className="my-1"
                         >
                             Cancelar plano
                         </Button>
-                        <span className="text-sm">Próxima cobrança: xx/xx</span>
+                        <span className="my-1 text-sm">
+                            Próxima cobrança: xx/xx
+                        </span>
                         <Button
-                            className="flex items-center justify-center space-x-1"
+                            className="my-1 flex items-center justify-center space-x-1"
                             size="sm"
                             onClick={() => console.log('Alterar')}
                             variant="secondary"
