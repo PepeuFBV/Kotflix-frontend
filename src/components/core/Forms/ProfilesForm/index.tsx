@@ -1,5 +1,16 @@
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
+import { z } from 'zod'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { Form, FormField, FormControl } from '@/components/ui/form'
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select'
 
 const ProfilesForm = () => {
     return (
@@ -32,9 +43,26 @@ interface ProfileFormProps {
     profile: string
 }
 const ProfileForm: React.FC<ProfileFormProps> = ({ index, profile }) => {
+    const schema = z.object({
+        age: z.string({
+            required_error: 'Por favor escolha uma categoria de idade',
+        }),
+    })
+
+    const form = useForm<z.infer<typeof schema>>({
+        resolver: zodResolver(schema),
+        defaultValues: {
+            age: '',
+        },
+    })
+
+    function onSubmit(data: z.infer<typeof schema>) {
+        console.log(data)
+    }
+
     return (
         <div key={index} className="flex items-center justify-between px-2">
-            <div className="flex items-center space-x-2">
+            <div className="flex w-1/2 items-center space-x-2">
                 <Image
                     src="/default-user.png"
                     alt="Foto de perfil"
@@ -46,26 +74,57 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ index, profile }) => {
                 />
                 <p>{profile}</p>
             </div>
-            <select className="ml-2 rounded-md bg-[#343434] p-2 text-lg text-white">
-                <option value="infantil">Infantil</option>
-                <option value="nao-infantil">Não-infantil</option>
-            </select>
-            <div className="flex items-center space-x-2">
-                <Button
-                    size="sm"
-                    onClick={() => console.log('Salvar')}
-                    variant="outline"
+            <Form {...form}>
+                <form
+                    onSubmit={form.handleSubmit(onSubmit)}
+                    id="age-form"
+                    className="flex w-full space-x-5"
                 >
-                    Salvar
-                </Button>
-                <Button
-                    size="sm"
-                    onClick={() => console.log('Excluir')}
-                    variant="destructive"
-                >
-                    Excluir
-                </Button>
-            </div>
+                    <FormField
+                        control={form.control}
+                        name="age"
+                        render={({ field }) => (
+                            <FormControl className="flex w-full justify-center">
+                                <Select
+                                    value={field.value}
+                                    onValueChange={field.onChange}
+                                >
+                                    <SelectTrigger className="w-full">
+                                        <SelectValue>
+                                            {field.value ||
+                                                'Selecione a configuração de idade'}
+                                        </SelectValue>
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="Infantil">
+                                            Infantil
+                                        </SelectItem>
+                                        <SelectItem value="Não Infantil">
+                                            Não Infantil
+                                        </SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </FormControl>
+                        )}
+                    />
+                    <div className="flex w-1/2 items-center space-x-2">
+                        <Button
+                            size="sm"
+                            onClick={() => console.log('Salvar')}
+                            variant="outline"
+                        >
+                            Salvar
+                        </Button>
+                        <Button
+                            size="sm"
+                            onClick={() => console.log('Excluir')}
+                            variant="destructive"
+                        >
+                            Excluir
+                        </Button>
+                    </div>
+                </form>
+            </Form>
         </div>
     )
 }
