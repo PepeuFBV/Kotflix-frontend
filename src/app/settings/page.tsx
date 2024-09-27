@@ -1,6 +1,6 @@
 'use client'
 
-import { useRouter } from 'next/router'
+import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import NameForm from '@/components/core/Forms/NameForm'
@@ -8,11 +8,22 @@ import AgeForm from '@/components/core/Forms/AgeForm'
 import PaymentFormS from '@/components/core/Forms/PaymentFormS'
 import ProfilesForm from '@/components/core/Forms/ProfilesForm'
 import Logo from '@/components/core/Logo'
+import { useSearchParams } from 'next/navigation'
+import { useEffect } from 'react'
 
 export default function Settings() {
+    const router = useRouter()
+
+    function goToDashboard() {
+        router.push('/dashboard')
+    }
+
     return (
         <div className="flex h-full w-full items-center justify-center">
-            <div className="absolute left-0 top-0 flex w-full justify-center sm:justify-start">
+            <div
+                className="absolute left-0 top-0 flex w-full justify-center sm:justify-start"
+                onClick={() => goToDashboard()}
+            >
                 <Logo className="ml-6 mt-6" />
             </div>
             <div className="my-20 mt-36 flex w-[90%] flex-col items-center justify-center space-y-24 bg-black text-white sm:w-[80%] md:mt-20 md:w-[56%] lg:w-[40%]">
