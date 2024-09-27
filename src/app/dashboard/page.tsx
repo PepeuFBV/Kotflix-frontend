@@ -115,8 +115,8 @@ export default function Dashboard() {
                     <Showcase content={mainSeries} />
                 </div>
                 <div className="mt-16 flex h-full w-full flex-col space-y-32 pl-12">
-                    <MovieScroll title="Em alta" movies={movies} />
-                    <MovieScroll title="Lançamentos" movies={movies} />
+                    <MovieScroll title="Em alta" content={movies} />
+                    <MovieScroll title="Lançamentos" content={movies} />
                 </div>
             </div>
         </div>
