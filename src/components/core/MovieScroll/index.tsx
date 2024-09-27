@@ -25,6 +25,8 @@ const MovieList: React.FC<MovieListProps> = ({ title, content }) => {
                 opts={{
                     align: 'start',
                     loop: true,
+                    dragFree: true,
+                    watchDrag: false,
                 }}
                 // plugins={[
                 //     Autoplay({
