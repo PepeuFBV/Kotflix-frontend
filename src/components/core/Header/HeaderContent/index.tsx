@@ -2,10 +2,13 @@ import { MdSettings } from 'react-icons/md'
 import { cn } from '@/lib/utils'
 
 interface HeaderContentProps {
-    className?: string,
+    className?: string
     onClickSettings: () => void
 }
-const HeaderContent: React.FC<HeaderContentProps> = ({ className, onClickSettings }) => {
+const HeaderContent: React.FC<HeaderContentProps> = ({
+    className,
+    onClickSettings,
+}) => {
     return (
         <div className="my-10">
             <div
