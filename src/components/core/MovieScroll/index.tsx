@@ -6,12 +6,16 @@ import {
     CarouselNext,
     CarouselPrevious,
 } from '@/components/ui/carousel'
+// import Autoplay from 'embla-carousel-autoplay'
 
 interface MovieListProps {
     title: string
     content: any[]
 }
 const MovieList: React.FC<MovieListProps> = ({ title, content }) => {
+    // picks a random number between 8 and 20
+    // const randomAutoPlay = Math.floor(Math.random() * 12) + 8
+
     return (
         <div className="flex h-full w-full flex-col items-start space-y-2">
             <h2 className="pl-3 text-2xl font-semibold text-gray-800 dark:text-white">
@@ -22,6 +26,11 @@ const MovieList: React.FC<MovieListProps> = ({ title, content }) => {
                     align: 'start',
                     loop: true,
                 }}
+                // plugins={[
+                //     Autoplay({
+                //         delay: 1000 * randomAutoPlay,
+                //     }),
+                // ]}
                 className="w-full"
             >
                 <CarouselContent>
