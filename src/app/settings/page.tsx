@@ -7,11 +7,15 @@ import NameForm from '@/components/core/Forms/NameForm'
 import AgeForm from '@/components/core/Forms/AgeForm'
 import PaymentFormS from '@/components/core/Forms/PaymentFormS'
 import ProfilesForm from '@/components/core/Forms/ProfilesForm'
+import Logo from '@/components/core/Logo'
 
 export default function Settings() {
     return (
         <div className="flex h-full w-full items-center justify-center">
-            <div className="my-20 flex w-[90%] flex-col items-center justify-center space-y-24 bg-black text-white sm:w-[80%] md:w-[56%] lg:w-[40%]">
+            <div className="absolute left-0 top-0 flex w-full justify-center sm:justify-start">
+                <Logo className="ml-6 mt-6" />
+            </div>
+            <div className="my-20 mt-36 flex w-[90%] flex-col items-center justify-center space-y-24 bg-black text-white sm:w-[80%] md:mt-20 md:w-[56%] lg:w-[40%]">
                 <div className="flex w-full items-center justify-between space-x-5 px-12 md:space-x-8 lg:px-16 xl:px-20">
                     <Image
                         src="/default-user.png"
