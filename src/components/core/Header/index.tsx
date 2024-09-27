@@ -71,11 +71,6 @@ const Header: React.FC<HeaderProps> = ({
                         <HeaderContent
                             onClickSettings={() => onClickSettings()}
                         />
-                        {/* <SheetFooter>
-                            <SheetClose asChild>
-                                <Button>Fechar</Button>
-                            </SheetClose>
-                        </SheetFooter> */}
                     </SheetContent>
                 </Sheet>
                 <Image
