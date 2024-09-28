@@ -6,6 +6,14 @@ import {
     CarouselNext,
     CarouselPrevious,
 } from '@/components/ui/carousel'
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from '@/components/ui/dialog'
 
 interface MovieListProps {
     title: string
@@ -36,11 +44,22 @@ const MovieScroll: React.FC<MovieListProps> = ({ title, content }) => {
                             key={movie.id}
                             className="xs:basis-[38%] xxs:basis-[54%] sm:basis-[28%] md:basis-[23%] lg:basis-[17%] xl:basis-[14%] 2xl:basis-[12%]"
                         >
-                            <MovieCard
-                                movie={movie}
-                                className="cursor-pointer"
-                                onClick={() => handleMovieClick(movie.id)}
-                            />
+                            <Dialog>
+                                <DialogTrigger>
+                                    <MovieCard
+                                        movie={movie}
+                                        className="cursor-pointer"
+                                    />
+                                </DialogTrigger>
+                                <DialogContent>
+                                    <DialogHeader>
+                                        <DialogTitle>{movie.title}</DialogTitle>
+                                    </DialogHeader>
+                                    <DialogDescription>
+                                        {movie.overview}
+                                    </DialogDescription>
+                                </DialogContent>
+                            </Dialog>
                         </CarouselItem>
                     ))}
                 </CarouselContent>
