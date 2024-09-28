@@ -29,7 +29,7 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
         return (
             <div className="flex h-full w-full">
                 <div className="absolute -z-10 flex h-[78vh] min-w-full object-cover">
-                    <div className="relative h-full w-full">
+                    <div className="relative h-[70vh] w-full lg:h-full">
                         <Image
                             src={content.poster_path ?? '/entrypage.png'}
                             alt={content.title ?? 'Filme'}

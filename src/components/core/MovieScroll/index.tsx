@@ -1,49 +1,73 @@
-import React, { useRef, useEffect } from 'react'
 import MovieCard from '@/components/core/MovieCard'
+import MovieCardContent from '@/components/core/MovieCard/MovieCardContent'
+import MovieCardHeader from '@/components/core/MovieCard/MovieCardHeader'
+import {
+    Carousel,
+    CarouselContent,
+    CarouselItem,
+    CarouselNext,
+    CarouselPrevious,
+} from '@/components/ui/carousel'
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from '@/components/ui/dialog'
 
 interface MovieListProps {
     title: string
-    movies: any[]
+    content: any[]
 }
-
-const MovieList: React.FC<MovieListProps> = ({ title, movies }) => {
-    const scrollRef = useRef<HTMLDivElement>(null)
-
-    useEffect(() => {
-        const handleWheel = (e: WheelEvent) => {
-            if (scrollRef.current) {
-                console.log('Wheel event detected: ' + e.deltaY) // debugging log
-
-                //e.preventDefault() // prevent vertical scrolling, only allow horizontal scroll
-                scrollRef.current.scrollLeft += e.deltaY // scroll horizontally based on vertical scroll direction
-            }
-        }
-
-        const currentRef = scrollRef.current
-        if (currentRef) {
-            currentRef.addEventListener('wheel', handleWheel)
-        }
-
-        // cleanup event listener on component unmount
-        return () => {
-            if (currentRef) {
-                currentRef.removeEventListener('wheel', handleWheel)
-            }
-        }
-    }, [])
-
+const MovieScroll: React.FC<MovieListProps> = ({ title, content }) => {
     return (
-        <div className="flex h-full w-full flex-col items-start space-y-2 overflow-x-hidden">
+        <div className="flex h-full w-full flex-col items-start space-y-2">
             <h2 className="pl-3 text-2xl font-semibold text-gray-800 dark:text-white">
                 {title}
             </h2>
-            <div ref={scrollRef} className="flex flex-row space-x-4">
-                {movies.map((movie, index) => (
-                    <MovieCard key={index} movie={movie} />
-                ))}
-            </div>
+            <Carousel
+                opts={{
+                    align: 'start',
+                    loop: true,
+                    dragFree: true,
+                    watchDrag: false,
+                }}
+                className="w-full"
+            >
+                <CarouselContent className="flex">
+                    {content.map((movie) => (
+                        <CarouselItem
+                            key={movie.id}
+                            className="xs:basis-[38%] xxs:basis-[54%] sm:basis-[28%] md:basis-[23%] lg:basis-[17%] xl:basis-[14%] 2xl:basis-[12%]"
+                        >
+                            <Dialog>
+                                <DialogTrigger>
+                                    <MovieCard
+                                        movie={movie}
+                                        className="cursor-pointer"
+                                    />
+                                </DialogTrigger>
+                                <DialogContent>
+                                    <DialogHeader>
+                                        <DialogTitle>
+                                            <MovieCardHeader content={movie} />
+                                        </DialogTitle>
+                                    </DialogHeader>
+                                    <DialogDescription>
+                                        <MovieCardContent content={movie} />
+                                    </DialogDescription>
+                                </DialogContent>
+                            </Dialog>
+                        </CarouselItem>
+                    ))}
+                </CarouselContent>
+                <CarouselPrevious className="z-10 ml-16" />
+                <CarouselNext className="z-10 mr-16" />
+            </Carousel>
         </div>
     )
 }
 
-export default MovieList
+export default MovieScroll

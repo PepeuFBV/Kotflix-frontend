@@ -13,62 +13,88 @@ const movies: Movie[] = [
         id: 1,
         title: 'Movie 1',
         release_date: '2021-09-01',
+        overview:
+            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     },
     {
         id: 2,
         title: 'Movie 2',
         release_date: '2021-09-02',
+        overview:
+            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     },
     {
         id: 3,
         title: 'Movie 3',
+        overview:
+            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     },
     {
         id: 4,
         title: 'Movie 4',
+        overview:
+            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     },
     {
         id: 5,
         title: 'Movie 5',
         release_date: '2021-09-05',
+        overview:
+            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     },
     {
         id: 6,
         title: 'Movie 6',
         release_date: '2021-09-06',
+        overview:
+            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     },
     {
         id: 7,
         title: 'Movie 7',
         release_date: '2021-09-07',
+        overview:
+            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     },
     {
         id: 8,
         title: 'Movie 8',
         release_date: '2021-09-08',
+        overview:
+            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     },
     {
         id: 9,
         title: 'Movie 9',
+        overview:
+            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     },
     {
         id: 10,
         title: 'Movie 10',
         release_date: '2021-09-10',
+        overview:
+            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     },
     {
         id: 11,
         title: 'Movie 11',
         release_date: '2021-09-11',
+        overview:
+            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     },
     {
         id: 12,
         title: 'Movie 12',
         release_date: '2021-09-12',
+        overview:
+            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     },
     {
         id: 13,
         title: 'Movie 13',
+        overview:
+            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     },
 ]
 
@@ -115,8 +141,8 @@ export default function Dashboard() {
                     <Showcase content={mainSeries} />
                 </div>
                 <div className="mt-16 flex h-full w-full flex-col space-y-32 pl-12">
-                    <MovieScroll title="Em alta" movies={movies} />
-                    <MovieScroll title="Lançamentos" movies={movies} />
+                    <MovieScroll title="Em alta" content={movies} />
+                    <MovieScroll title="Lançamentos" content={movies} />
                 </div>
             </div>
         </div>
