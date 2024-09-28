@@ -1,4 +1,6 @@
 import MovieCard from '@/components/core/MovieCard'
+import MovieCardContent from '@/components/core/MovieCard/MovieCardContent'
+import MovieCardHeader from '@/components/core/MovieCard/MovieCardHeader'
 import {
     Carousel,
     CarouselContent,
@@ -20,10 +22,6 @@ interface MovieListProps {
     content: any[]
 }
 const MovieScroll: React.FC<MovieListProps> = ({ title, content }) => {
-    const handleMovieClick = (movieId: string) => {
-        console.log('movie ' + movieId)
-    }
-
     return (
         <div className="flex h-full w-full flex-col items-start space-y-2">
             <h2 className="pl-3 text-2xl font-semibold text-gray-800 dark:text-white">
@@ -53,10 +51,12 @@ const MovieScroll: React.FC<MovieListProps> = ({ title, content }) => {
                                 </DialogTrigger>
                                 <DialogContent>
                                     <DialogHeader>
-                                        <DialogTitle>{movie.title}</DialogTitle>
+                                        <DialogTitle>
+                                            <MovieCardHeader content={movie} />
+                                        </DialogTitle>
                                     </DialogHeader>
                                     <DialogDescription>
-                                        {movie.overview}
+                                        <MovieCardContent content={movie} />
                                     </DialogDescription>
                                 </DialogContent>
                             </Dialog>
