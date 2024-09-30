@@ -16,6 +16,7 @@ import {
     SelectValue,
 } from '@/components/ui/select'
 import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
 
 interface AddProfileFormProps {
     handleAddProfile: (name: string, age: string) => void
@@ -24,12 +25,16 @@ const AddProfileForm: React.FC<AddProfileFormProps> = ({
     handleAddProfile,
 }) => {
     const schema = z.object({
-        name: z.string({
-            required_error: 'Por favor insira um nome',
-        }),
-        age: z.string({
-            required_error: 'Por favor escolha uma categoria de idade',
-        }),
+        name: z
+            .string({
+                required_error: 'Por favor insira um nome',
+            })
+            .nonempty('Por favor insira um nome'),
+        age: z
+            .string({
+                required_error: 'Por favor escolha uma categoria de idade',
+            })
+            .nonempty('Por favor escolha uma categoria de idade'),
     })
 
     const form = useForm<z.infer<typeof schema>>({
@@ -93,7 +98,11 @@ const AddProfileForm: React.FC<AddProfileFormProps> = ({
                         </FormItem>
                     )}
                 />
-                <FormTrigger />
+                <div className="flex items-center justify-end">
+                    <Button variant="default" type="submit">
+                        Criar Perfil
+                    </Button>
+                </div>
             </form>
         </Form>
     )
