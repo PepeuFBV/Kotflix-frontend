@@ -148,7 +148,7 @@ const LoginForm = () => {
                 } else {
                     setSessionStorage('token', response.token)
                     setTimeout(() => {
-                        router.push('/dashboard')
+                        router.push('/perfis')
                     }, 1000)
                 }
             } else {

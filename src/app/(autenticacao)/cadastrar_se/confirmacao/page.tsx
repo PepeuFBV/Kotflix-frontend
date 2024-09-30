@@ -43,7 +43,7 @@ export default function Confirmacao() {
             setTimeout(() => {
                 sessionStorage.clear()
                 sessionStorage.setItem('token', token)
-                router.push('/dashboard')
+                router.push('/perfis')
             }, 1000)
         } catch (error) {
             toast({
