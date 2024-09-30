@@ -7,6 +7,7 @@ import { Movie } from '@/types/movie'
 import { useEffect } from 'react'
 import Showcase from '@/components/core/Showcase'
 import Header from '@/components/core/Header'
+import { toast } from '@/components/ui/use-toast'
 
 const movies: Movie[] = [
     {
@@ -118,13 +119,31 @@ const mainSeries = {
 export default function Dashboard() {
     const router = useRouter()
 
-    // const token = getSessionStorage('token')
+    const token = getSessionStorage('token')
+    const account = getSessionStorage('account') // will be an id
 
-    // useEffect(() => {
-    //     if (!token || token === '') {
-    //         router.push('/entrar')
-    //     }
-    // }, [token])
+    useEffect(() => {
+        // verify the user has all necessary data to access the dashboard
+        if (!token || token === '') {
+            toast({
+                variant: 'destructive',
+                title: 'Erro',
+                description: 'Ocorreu um erro',
+            })
+            setTimeout(() => {
+                router.push('/entrar')
+            }, 1000)
+        } else if (!account || account === '') {
+            toast({
+                variant: 'destructive',
+                title: 'Erro',
+                description: 'Ocorreu um erro',
+            })
+            setTimeout(() => {
+                router.push('/perfis')
+            }, 1000)
+        }
+    }, [token, account])
 
     function onClickSettings() {
         router.push('/settings')

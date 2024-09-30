@@ -1,0 +1,102 @@
+import {
+    Form,
+    FormField,
+    FormItem,
+    FormControl,
+    FormMessage,
+} from '@/components/ui/form'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select'
+import { Input } from '@/components/ui/input'
+
+interface AddProfileFormProps {
+    handleAddProfile: (name: string, age: string) => void
+}
+const AddProfileForm: React.FC<AddProfileFormProps> = ({
+    handleAddProfile,
+}) => {
+    const schema = z.object({
+        name: z.string({
+            required_error: 'Por favor insira um nome',
+        }),
+        age: z.string({
+            required_error: 'Por favor escolha uma categoria de idade',
+        }),
+    })
+
+    const form = useForm<z.infer<typeof schema>>({
+        resolver: zodResolver(schema),
+        defaultValues: {
+            name: '',
+            age: '',
+        },
+    })
+
+    function onSubmit(data: z.infer<typeof schema>) {
+        handleAddProfile(data.name, data.age)
+    }
+
+    return (
+        <Form {...form}>
+            <form
+                className="flex w-full flex-col space-y-4 text-left"
+                onSubmit={form.handleSubmit(onSubmit)}
+                id="add-profile-form"
+            >
+                <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormControl>
+                                <Input {...field} placeholder="Nome" />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="age"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormControl>
+                                <Select
+                                    value={field.value}
+                                    onValueChange={field.onChange}
+                                >
+                                    <SelectTrigger>
+                                        <SelectValue>
+                                            {field.value ||
+                                                'Selecione a configuração de idade'}
+                                        </SelectValue>
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="Infantil">
+                                            Infantil
+                                        </SelectItem>
+                                        <SelectItem value="Não Infantil">
+                                            Não Infantil
+                                        </SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+                <FormTrigger />
+            </form>
+        </Form>
+    )
+}
+
+export default AddProfileForm
