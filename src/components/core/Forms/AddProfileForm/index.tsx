@@ -17,13 +17,21 @@ import {
 } from '@/components/ui/select'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+import { useRouter } from 'next/navigation'
+import { getSessionStorage } from '@/services/session-storage/session-data'
+import { Profile } from '@/types/profile'
+import createNewProfile from '@/services/push/create-new-profile'
 
-interface AddProfileFormProps {
-    handleAddProfile: (name: string, age: string) => void
-}
-const AddProfileForm: React.FC<AddProfileFormProps> = ({
-    handleAddProfile,
-}) => {
+const AddProfileForm = ({}) => {
+    const router = useRouter()
+
+    function closeModal() {
+        // todo: fix this shit
+        router.push('/perfis')
+    }
+
+    const token = getSessionStorage('token')
+
     const schema = z.object({
         name: z
             .string({
@@ -45,8 +53,19 @@ const AddProfileForm: React.FC<AddProfileFormProps> = ({
         },
     })
 
-    function onSubmit(data: z.infer<typeof schema>) {
-        handleAddProfile(data.name, data.age)
+    async function onSubmit(values: z.infer<typeof schema>) {
+        let ageB = 'false'
+        if (values.age === 'Infantil') {
+            ageB = 'true'
+        }
+        const newProfile: Profile = {
+            name: values.name,
+            age: ageB,
+            image: '', // todo: add default image
+        }
+        await createNewProfile(token as string, newProfile)
+        closeModal() // also fix this shittier shit
+        window.location.reload() // mockup, todo: remove
     }
 
     return (

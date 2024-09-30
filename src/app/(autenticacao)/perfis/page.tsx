@@ -24,10 +24,9 @@ export default function UsersPage() {
     const router = useRouter()
 
     const [editMode, setEditMode] = useState(false)
+    const [profiles, setProfiles] = useState<Profile[]>([])
 
     const token = getSessionStorage('token')
-
-    const profiles: Profile[] = []
 
     useEffect(() => {
         // garantes that the token is present
@@ -49,7 +48,7 @@ export default function UsersPage() {
                 const response = await fetchProfiles(token as string)
                 if (response && Array.isArray(response.profiles)) {
                     // response returned array of profiles
-                    profiles.push(...response.profiles)
+                    setProfiles(response.profiles)
                 } else {
                     throw new Error('Invalid response format')
                 }
@@ -67,11 +66,7 @@ export default function UsersPage() {
         }
 
         fetchAndSetProfiles()
-    }, [])
-
-    function handleAddProfile(name: string, age: string) {
-        console.log(name, age)
-    }
+    }, [token])
 
     const defaultAnimationDelay = 0.5 // starting delay for the first element
 
@@ -82,7 +77,7 @@ export default function UsersPage() {
                     <Link href={'/entrar'} key={profile.id} className="py-4">
                         <motion.div
                             className="mx-4 flex flex-col items-center justify-center space-y-2"
-                            whileHover={{ scale: 1.1 }}
+                            whileHover={{ scale: 1.05 }}
                             transition={{ duration: 0.5 }}
                         >
                             {profile.image ? (
@@ -154,9 +149,7 @@ export default function UsersPage() {
                                 <DialogTitle>Adicionar perfil</DialogTitle>
                             </DialogHeader>
                             <DialogDescription>
-                                <AddProfileForm
-                                    handleAddProfile={handleAddProfile}
-                                />
+                                <AddProfileForm />
                             </DialogDescription>
                         </DialogContent>
                     </Dialog>

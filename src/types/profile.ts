@@ -1,7 +1,8 @@
 type Profile = {
-    id: number
+    id?: number
     name: string
-    image: string
+    image?: string
+    age?: string
 }
 
 export type { Profile }
