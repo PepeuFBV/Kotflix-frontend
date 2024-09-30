@@ -4,10 +4,12 @@ import { getSessionStorage } from '@/services/session-storage/session-data'
 import { useRouter } from 'next/navigation'
 import MovieScroll from '@/components/core/MovieScroll'
 import { Movie } from '@/types/movie'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Showcase from '@/components/core/Showcase'
 import Header from '@/components/core/Header'
 import { toast } from '@/components/ui/use-toast'
+import { Series } from '@/types/series'
+import fetchMainContent from '@/services/fetch/fetch-main-content'
 
 const movies: Movie[] = [
     {
@@ -99,28 +101,13 @@ const movies: Movie[] = [
     },
 ]
 
-const mainMovie = {
-    id: 1,
-    title: 'Test main movie',
-    release_date: '2021-09-01',
-    overview:
-        'Lore ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum.',
-}
-
-const mainSeries = {
-    id: 1,
-    title: 'Test main series',
-    release_date: '2021-09-01',
-    seasons: 1,
-    overview:
-        'Lore ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum. Lore ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum.',
-}
-
 export default function Dashboard() {
     const router = useRouter()
 
     const token = getSessionStorage('token')
-    const account = getSessionStorage('account') // will be an id
+    const profile = getSessionStorage('profile-id') // will be an id
+
+    const [mainContent, setMainContent] = useState<Movie | Series>()
 
     useEffect(() => {
         // verify the user has all necessary data to access the dashboard
@@ -133,7 +120,7 @@ export default function Dashboard() {
             setTimeout(() => {
                 router.push('/entrar')
             }, 1000)
-        } else if (!account || account === '') {
+        } else if (!profile || profile === '') {
             toast({
                 variant: 'destructive',
                 title: 'Erro',
@@ -143,11 +130,21 @@ export default function Dashboard() {
                 router.push('/perfis')
             }, 1000)
         }
-    }, [token, account])
+    }, [token, profile])
 
     function onClickSettings() {
         router.push('/settings')
     }
+
+    async function getMainContent() {
+        // for now only receives movies
+        const { movie }: { movie: Movie } = await fetchMainContent()
+        setMainContent(movie)
+    }
+
+    useEffect(() => {
+        getMainContent()
+    }, [])
 
     return (
         <div className="flex h-full w-full">
@@ -157,7 +154,7 @@ export default function Dashboard() {
             />
             <div className="mb-28 flex h-full w-full flex-col items-center justify-center">
                 <div className="flex h-[34rem] w-full pb-28">
-                    <Showcase content={mainSeries} />
+                    <Showcase content={mainContent} />
                 </div>
                 <div className="mt-16 flex h-full w-full flex-col space-y-32 pl-12">
                     <MovieScroll title="Em alta" content={movies} />

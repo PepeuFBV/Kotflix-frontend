@@ -8,7 +8,8 @@ import { ProgressBar } from '@/components/ui/progress-bar'
 import { MdOutlinePlayCircleFilled } from 'react-icons/md'
 
 interface ShowcaseProps {
-    content: Movie | Series
+    // todo: fix undefined type
+    content: Movie | Series | undefined
 }
 const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
     const isSeries = (content: Movie | Series): content is Series => {
@@ -31,7 +32,7 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                 <div className="absolute -z-10 flex h-[78vh] min-w-full object-cover">
                     <div className="relative h-[70vh] w-full lg:h-full">
                         <Image
-                            src={content.poster_path ?? '/entrypage.png'}
+                            src={'/entrypage.png'} // todo: add this back (content.poster_path ?? '/entrypage.png')
                             alt={content.title ?? 'Filme'}
                             fill={true}
                             className="absolute -z-20 w-full object-cover"
