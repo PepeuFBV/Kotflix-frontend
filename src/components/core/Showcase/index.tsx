@@ -54,7 +54,11 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                             <div className="w-px self-stretch bg-gradient-to-tr from-transparent via-neutral-500 opacity-20 dark:opacity-100"></div>
                             <div className="flex flex-col items-center space-y-1 lg:flex-row lg:space-x-4 lg:space-y-0">
                                 <AgeTag age={18} plus={true} />
-                                <p className="text-md">2024</p>
+                                {content.release_date && (
+                                    <p className="text-md">
+                                        {content.release_date.substring(0, 4)}
+                                    </p>
+                                )}
                             </div>
                             {isSeries(content) && (
                                 <div className="flex h-full items-center space-x-3">
