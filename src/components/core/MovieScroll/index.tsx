@@ -40,7 +40,7 @@ const MovieScroll: React.FC<MovieListProps> = ({ title, content }) => {
                     {content.map((movie) => (
                         <CarouselItem
                             key={movie.id}
-                            className="xs:basis-[38%] xxs:basis-[54%] sm:basis-[28%] md:basis-[23%] lg:basis-[17%] xl:basis-[14%] 2xl:basis-[12%]"
+                            className="xxs:basis-[54%] xs:basis-[38%] sm:basis-[28%] md:basis-[23%] lg:basis-[17%] xl:basis-[14%] 2xl:basis-[12%]"
                         >
                             <Dialog>
                                 <DialogTrigger>
@@ -63,8 +63,8 @@ const MovieScroll: React.FC<MovieListProps> = ({ title, content }) => {
                         </CarouselItem>
                     ))}
                 </CarouselContent>
-                <CarouselPrevious className="z-10 ml-16" />
-                <CarouselNext className="z-10 mr-16" />
+                <CarouselPrevious className="top-[35%] z-10 ml-16" />
+                <CarouselNext className="top-[35%] z-10 mr-16" />
             </Carousel>
         </div>
     )
