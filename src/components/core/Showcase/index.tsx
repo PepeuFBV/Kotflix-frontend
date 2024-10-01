@@ -8,7 +8,8 @@ import { ProgressBar } from '@/components/ui/progress-bar'
 import { MdOutlinePlayCircleFilled } from 'react-icons/md'
 
 interface ShowcaseProps {
-    content: Movie | Series
+    // todo: fix undefined type
+    content: Movie | Series | undefined
 }
 const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
     const isSeries = (content: Movie | Series): content is Series => {
@@ -31,7 +32,7 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                 <div className="absolute -z-10 flex h-[78vh] min-w-full object-cover">
                     <div className="relative h-[70vh] w-full lg:h-full">
                         <Image
-                            src={content.poster_path ?? '/entrypage.png'}
+                            src={'/entrypage.png'} // todo: add this back (content.poster_path ?? '/entrypage.png')
                             alt={content.title ?? 'Filme'}
                             fill={true}
                             className="absolute -z-20 w-full object-cover"
@@ -53,7 +54,11 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                             <div className="w-px self-stretch bg-gradient-to-tr from-transparent via-neutral-500 opacity-20 dark:opacity-100"></div>
                             <div className="flex flex-col items-center space-y-1 lg:flex-row lg:space-x-4 lg:space-y-0">
                                 <AgeTag age={18} plus={true} />
-                                <p className="text-md">2024</p>
+                                {content.release_date && (
+                                    <p className="text-md">
+                                        {content.release_date.substring(0, 4)}
+                                    </p>
+                                )}
                             </div>
                             {isSeries(content) && (
                                 <div className="flex h-full items-center space-x-3">
