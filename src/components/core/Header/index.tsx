@@ -11,15 +11,18 @@ import { Button } from '@/components/ui/button'
 import HeaderContent from '@/components/core/Header/HeaderContent'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
+import { Profile } from '@/types/profile'
 
 interface HeaderProps {
     className?: string
     avatar?: string
+    profile: Profile
     onClickSettings: () => void
 }
 const Header: React.FC<HeaderProps> = ({
     className,
     onClickSettings,
+    profile,
     ...props
 }) => {
     const [isSheetOpen, setIsSheetOpen] = useState(false)
@@ -49,9 +52,9 @@ const Header: React.FC<HeaderProps> = ({
             <div className="ml-6 flex h-full w-full items-center justify-start space-x-6">
                 <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
                     <SheetTrigger asChild>
-                        {props.avatar ? (
+                        {profile.image ? (
                             <Avatar
-                                src={props.avatar}
+                                src={'/default-user.png'} // todo: fix this (profile.image || '/default-user.png')
                                 alt="Avatar do Usuário"
                                 sx={{ height: '70px', width: '70px' }}
                                 className="cursor-pointer"
@@ -66,7 +69,7 @@ const Header: React.FC<HeaderProps> = ({
                     </SheetTrigger>
                     <SheetContent side="left" className="w-64 md:w-96">
                         <SheetHeader className="space-y-0">
-                            <SheetTitle>Nome da conta</SheetTitle>
+                            <SheetTitle>{profile.name}</SheetTitle>
                         </SheetHeader>
                         <HeaderContent
                             onClickSettings={() => onClickSettings()}

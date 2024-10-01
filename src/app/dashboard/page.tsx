@@ -10,6 +10,8 @@ import Header from '@/components/core/Header'
 import { toast } from '@/components/ui/use-toast'
 import { Series } from '@/types/series'
 import fetchMainContent from '@/services/fetch/fetch-main-content'
+import { Profile } from '@/types/profile'
+import fetchCurrentProfile from '@/services/fetch/fetch-current-profile'
 
 const movies: Movie[] = [
     {
@@ -108,6 +110,7 @@ export default function Dashboard() {
     const profile = getSessionStorage('profile-id') // will be an id
 
     const [mainContent, setMainContent] = useState<Movie | Series>()
+    const [currentProfile, setCurrentProfile] = useState<Profile>()
 
     useEffect(() => {
         // verify the user has all necessary data to access the dashboard
@@ -130,7 +133,30 @@ export default function Dashboard() {
                 router.push('/perfis')
             }, 1000)
         }
-    }, [token, profile])
+    }, [token, profile, router])
+
+    async function getProfile(profileId: string) {
+        if (!token) return
+        try {
+            const { profile }: { profile: Profile } = await fetchCurrentProfile(
+                token,
+                profileId
+            )
+            return profile
+        } catch (error) {
+            console.error('Failed to fetch profile:', error)
+        }
+    }
+
+    useEffect(() => {
+        const fetchProfile = async () => {
+            if (profile) {
+                const fetchedProfile = await getProfile(profile)
+                setCurrentProfile(fetchedProfile)
+            }
+        }
+        fetchProfile()
+    }, [profile, token])
 
     function onClickSettings() {
         router.push('/settings')
@@ -151,6 +177,7 @@ export default function Dashboard() {
             <Header
                 className="absolute z-10"
                 onClickSettings={() => onClickSettings()}
+                profile={currentProfile || ({} as Profile)} // todo: fix this
             />
             <div className="mb-28 flex h-full w-full flex-col items-center justify-center">
                 <div className="flex h-[34rem] w-full pb-28">

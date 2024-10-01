@@ -11,7 +11,10 @@ import { z } from 'zod'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 
-const NameForm = () => {
+interface NameFormProps {
+    currentName: string | undefined
+}
+const NameForm: React.FC<NameFormProps> = ({ currentName }) => {
     const schema = z.object({
         name: z.string().nonempty('Nome é obrigatório'),
     })
@@ -19,7 +22,7 @@ const NameForm = () => {
     const form = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         defaultValues: {
-            name: '',
+            name: currentName,
         },
     })
 
@@ -43,6 +46,7 @@ const NameForm = () => {
                                     {...field}
                                     id="name"
                                     className="w-full"
+                                    defaultValue={currentName}
                                 />
                             </FormControl>
                             <FormMessage className="ml-2" />
