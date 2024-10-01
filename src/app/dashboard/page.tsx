@@ -12,96 +12,7 @@ import { Series } from '@/types/series'
 import fetchMainContent from '@/services/fetch/fetch-main-content'
 import { Profile } from '@/types/profile'
 import fetchCurrentProfile from '@/services/fetch/fetch-current-profile'
-
-const movies: Movie[] = [
-    {
-        id: 1,
-        title: 'Movie 1',
-        release_date: '2021-09-01',
-        overview:
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    {
-        id: 2,
-        title: 'Movie 2',
-        release_date: '2021-09-02',
-        overview:
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    {
-        id: 3,
-        title: 'Movie 3',
-        overview:
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    {
-        id: 4,
-        title: 'Movie 4',
-        overview:
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    {
-        id: 5,
-        title: 'Movie 5',
-        release_date: '2021-09-05',
-        overview:
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    {
-        id: 6,
-        title: 'Movie 6',
-        release_date: '2021-09-06',
-        overview:
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    {
-        id: 7,
-        title: 'Movie 7',
-        release_date: '2021-09-07',
-        overview:
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    {
-        id: 8,
-        title: 'Movie 8',
-        release_date: '2021-09-08',
-        overview:
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    {
-        id: 9,
-        title: 'Movie 9',
-        overview:
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    {
-        id: 10,
-        title: 'Movie 10',
-        release_date: '2021-09-10',
-        overview:
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    {
-        id: 11,
-        title: 'Movie 11',
-        release_date: '2021-09-11',
-        overview:
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    {
-        id: 12,
-        title: 'Movie 12',
-        release_date: '2021-09-12',
-        overview:
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    {
-        id: 13,
-        title: 'Movie 13',
-        overview:
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-]
+import fetchAllMovies from '@/services/fetch/fetch-all-movies'
 
 export default function Dashboard() {
     const router = useRouter()
@@ -111,6 +22,7 @@ export default function Dashboard() {
 
     const [mainContent, setMainContent] = useState<Movie | Series>()
     const [currentProfile, setCurrentProfile] = useState<Profile>()
+    const [movies, setMovies] = useState<Movie[]>([])
 
     useEffect(() => {
         // verify the user has all necessary data to access the dashboard
@@ -157,6 +69,16 @@ export default function Dashboard() {
         }
         fetchProfile()
     }, [profile, token])
+
+    async function getMovies() {
+        // for now only receives movies
+        const { movies }: { movies: Movie[] } = await fetchAllMovies()
+        setMovies(movies)
+    }
+
+    useEffect(() => {
+        getMovies()
+    }, [])
 
     function onClickSettings() {
         router.push('/settings')

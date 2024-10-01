@@ -11,7 +11,7 @@ interface MovieCardProps {
 
 const MovieCard = React.forwardRef<HTMLDivElement, MovieCardProps>(
     ({ movie, className, onClick, ...props }, ref) => {
-        const posterSrc = movie.poster_path ?? '/empty-movie.png'
+        const posterSrc = '/empty-movie.png' // todo: re-add this (movie.poster_path ?? '/empty-movie.png')
 
         return (
             <div
@@ -33,9 +33,6 @@ const MovieCard = React.forwardRef<HTMLDivElement, MovieCardProps>(
                     quality={100}
                 />
                 <h2 className="mt-2 text-lg font-semibold">{movie.title}</h2>
-                {movie.release_date && (
-                    <p className="text-sm">{movie.release_date}</p>
-                )}
             </div>
         )
     }
