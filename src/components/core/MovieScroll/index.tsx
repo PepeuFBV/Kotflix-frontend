@@ -16,6 +16,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '@/components/ui/dialog'
+import { toast } from '@/components/ui/use-toast'
 
 interface MovieListProps {
     title: string
@@ -23,6 +24,11 @@ interface MovieListProps {
 }
 const MovieScroll: React.FC<MovieListProps> = ({ title, content }) => {
     if (!content.length) {
+        toast({
+            variant: 'destructive',
+            title: 'Erro',
+            description: 'Ocorreu um erro ao buscar filmes ' + title,
+        })
         return null
     }
 
