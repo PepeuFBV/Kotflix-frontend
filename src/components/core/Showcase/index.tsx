@@ -25,7 +25,25 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
     }
 
     if (!content) {
-        return <div>Loading...</div>
+        return (
+            <div className="flex h-full w-full">
+                <div className="absolute -z-10 flex h-[78vh] min-w-full object-cover">
+                    <div className="relative h-[70vh] w-full lg:h-full">
+                        <Image
+                            src={'/entrypage.png'}
+                            alt={'Sem Filme'}
+                            fill={true}
+                            className="absolute -z-20 w-full object-cover"
+                            loading="eager"
+                            quality={100}
+                        />
+                        <div className="absolute -z-20 h-[70vh] w-full bg-gradient-to-r from-black via-black to-20% lg:h-[80vh]" />
+                        <div className="absolute -z-20 h-[70vh] w-full bg-gradient-to-t from-black via-black to-15% lg:h-[80vh]" />
+                        <div className="absolute -z-20 h-[70vh] w-full bg-gradient-to-tr from-black via-black lg:h-[80vh]" />
+                    </div>
+                </div>
+            </div>
+        )
     } else {
         return (
             <div className="flex h-full w-full">
