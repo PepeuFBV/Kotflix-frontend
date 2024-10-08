@@ -57,7 +57,7 @@ export default function Dashboard() {
             )
             return profile
         } catch (error) {
-            console.error('Failed to fetch profile:', error)
+            console.error('Failed to fetch profile:', error) // todo: make a toast
         }
     }
 
