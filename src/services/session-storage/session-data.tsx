@@ -2,16 +2,25 @@
 
 // for seting data in sessionStorage
 const setSessionStorage = (name: string, value: string) => {
-    sessionStorage.setItem(name, value)
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+        sessionStorage.setItem(name, value)
+    }
+    return null
 }
 
 // for getting data from sessionStorage
 const getSessionStorage = (name: string) => {
-    return sessionStorage.getItem(name)
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+        return sessionStorage.getItem(name)
+    }
+    return null
 }
 
 const removeFromSessionStorage = (name: string) => {
-    sessionStorage.removeItem(name)
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+        sessionStorage.removeItem(name)
+    }
+    return null
 }
 
 export { setSessionStorage, getSessionStorage, removeFromSessionStorage }
