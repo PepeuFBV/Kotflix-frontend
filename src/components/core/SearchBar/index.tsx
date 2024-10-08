@@ -2,16 +2,18 @@
 
 import { Input } from '@/components/ui/input'
 import { MdOutlineSearch } from 'react-icons/md'
+import { useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/lib/utils'
-import { useRef } from 'react'
 
 interface SearchBarProps {
     className?: string
+    initialSearch?: string
 }
 
-const SearchBar: React.FC<SearchBarProps> = ({ className }) => {
+const SearchBar: React.FC<SearchBarProps> = ({ className, initialSearch }) => {
     const inputRef = useRef<HTMLInputElement>(null) // Fixed typo
+    const [search, setSearch] = useState<string>('')
 
     // function to get ENTER key press and focus on search
     function enterKey(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -19,6 +21,13 @@ const SearchBar: React.FC<SearchBarProps> = ({ className }) => {
             trigger(inputRef.current?.value || '')
         }
     }
+
+    useEffect(() => {
+        if (initialSearch) {
+            setSearch(initialSearch)
+            inputRef.current?.focus()
+        }
+    }, [initialSearch])
 
     function trigger(search: string) {
         if (search === '') return
