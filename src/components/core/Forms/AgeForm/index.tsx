@@ -15,6 +15,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
+import { Button } from '@/components/ui/button'
 
 const AgeForm = () => {
     const schema = z.object({
@@ -72,6 +73,16 @@ const AgeForm = () => {
                         </FormItem>
                     )}
                 />
+                <div className="flex w-full justify-end">
+                    <Button
+                        type="submit"
+                        size="sm"
+                        variant="secondary"
+                        className="w-[20%]"
+                    >
+                        Alterar idade
+                    </Button>
+                </div>
             </form>
         </Form>
     )

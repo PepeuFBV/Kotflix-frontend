@@ -28,18 +28,18 @@ export default function Settings() {
                 title: 'Erro',
                 description: 'Ocorreu um erro',
             })
-            setTimeout(() => {
-                router.push('/entrar')
-            }, 1000)
+            // setTimeout(() => {
+            //     router.push('/entrar')
+            // }, 1000)
         } else if (!profileId || profileId === '') {
             toast({
                 variant: 'destructive',
                 title: 'Erro',
                 description: 'Ocorreu um erro',
             })
-            setTimeout(() => {
-                router.push('/perfis')
-            }, 1000)
+            // setTimeout(() => {
+            //     router.push('/perfis')
+            // }, 1000)
         }
     }, [token, profileId, router])
 

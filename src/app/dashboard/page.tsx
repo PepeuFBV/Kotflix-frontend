@@ -13,6 +13,7 @@ import fetchMainContent from '@/services/fetch/fetch-main-content'
 import { Profile } from '@/types/profile'
 import fetchCurrentProfile from '@/services/fetch/fetch-current-profile'
 import fetchAllMovies from '@/services/fetch/fetch-all-movies'
+import SearchBar from '@/components/core/SearchBar'
 
 export default function Dashboard() {
     const router = useRouter()
@@ -33,7 +34,7 @@ export default function Dashboard() {
                 description: 'Ocorreu um erro',
             })
             setTimeout(() => {
-                router.push('/entrar')
+                //router.push('/entrar') // todo: remove comment
             }, 1000)
         } else if (!profile || profile === '') {
             toast({
@@ -42,7 +43,7 @@ export default function Dashboard() {
                 description: 'Ocorreu um erro',
             })
             setTimeout(() => {
-                router.push('/perfis')
+                //router.push('/perfis') // todo: remove comment
             }, 1000)
         }
     }, [token, profile, router])
@@ -56,7 +57,7 @@ export default function Dashboard() {
             )
             return profile
         } catch (error) {
-            console.error('Failed to fetch profile:', error)
+            console.error('Failed to fetch profile:', error) // todo: make a toast
         }
     }
 
@@ -101,6 +102,7 @@ export default function Dashboard() {
                 onClickSettings={() => onClickSettings()}
                 profile={currentProfile || ({} as Profile)} // todo: fix this
             />
+            <SearchBar className="absolute z-10" />
             <div className="mb-28 flex h-full w-full flex-col items-center justify-center">
                 <div className="flex h-[34rem] w-full pb-28">
                     <Showcase content={mainContent} />

@@ -7,7 +7,6 @@ import {
 } from '@/services/session-storage/session-data'
 import { motion } from 'framer-motion'
 import Image from 'next/image'
-import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { toast } from '@/components/ui/use-toast'
 import { useRouter } from 'next/navigation'
