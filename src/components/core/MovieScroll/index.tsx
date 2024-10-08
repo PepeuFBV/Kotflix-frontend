@@ -22,6 +22,10 @@ interface MovieListProps {
     content: any[]
 }
 const MovieScroll: React.FC<MovieListProps> = ({ title, content }) => {
+    if (!content.length) {
+        return null
+    }
+
     return (
         <div className="flex h-full w-full flex-col items-start space-y-2">
             <h2 className="pl-3 text-2xl font-semibold text-gray-800 dark:text-white">
