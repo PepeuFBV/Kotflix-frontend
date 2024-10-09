@@ -4,9 +4,9 @@ import SearchBar from '@/components/core/SearchBar'
 import { toast } from '@/components/ui/use-toast'
 import {
     getSessionStorage,
-    setSessionStorage,
     removeFromSessionStorage,
 } from '@/services/session-storage/session-data'
+import { Movie } from '@/types/movie'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 import { useState } from 'react'
@@ -14,11 +14,13 @@ import { useState } from 'react'
 export default function Search() {
     const router = useRouter()
 
+    const [movies, setMovies] = useState<Movie[]>([])
+
     const [search, setSearch] = useState<string>('')
+    const [gotSearch, setGotSearch] = useState<boolean>(false)
 
     const token = getSessionStorage('token')
     const profile = getSessionStorage('profile-id')
-    const initialSearch = getSessionStorage('search')
 
     useEffect(() => {
         if (!token || token === '') {
@@ -43,17 +45,54 @@ export default function Search() {
     }, [token, profile, router])
 
     useEffect(() => {
-        if (!initialSearch) {
-            console.log('No search term found in session storage')
+        if (gotSearch === false) {
+            const initialSearch = getSessionStorage('search')
+            console.log('initialSearch:', initialSearch)
+
+            if (!initialSearch) {
+                console.log('No search term found in session storage')
+            } else {
+                setSearch(initialSearch)
+                removeFromSessionStorage('search')
+                console.log(
+                    'Search term found in session storage:',
+                    initialSearch
+                )
+            }
+            setGotSearch(true)
+        }
+    }, [])
+
+    // for constant searching
+    // useEffect(() => {
+    //     // trigger for searching
+    //     if (search !== '') {
+    //
+    //     }
+    // }, [search])
+
+    const handleSearch = async () => {
+        if (search === '') {
+            toast({
+                variant: 'destructive',
+                title: 'Erro',
+                description: 'Digite algo para pesquisar',
+            })
             return
         }
-        setSearch(initialSearch || '')
-        removeFromSessionStorage('search')
-    }, [initialSearch])
+
+        // router.push('/search-results')
+    }
 
     return (
-        <div className="flex justify-center">
-            <SearchBar initialSearch={initialSearch || ''} />
+        <div className="mx-10 my-24 flex flex-col items-center justify-center space-y-2">
+            <SearchBar
+                search={search}
+                setSearch={setSearch}
+                enterKey={() => {}}
+                size="md"
+            />
+            <div></div>
         </div>
     )
 }

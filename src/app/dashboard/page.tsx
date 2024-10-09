@@ -1,6 +1,9 @@
 'use client'
 
-import { getSessionStorage } from '@/services/session-storage/session-data'
+import {
+    getSessionStorage,
+    setSessionStorage,
+} from '@/services/session-storage/session-data'
 import { useRouter } from 'next/navigation'
 import MovieScroll from '@/components/core/MovieScroll'
 import { Movie } from '@/types/movie'
@@ -79,6 +82,7 @@ export default function Dashboard() {
 
     useEffect(() => {
         getMovies()
+        getMainContent()
     }, [])
 
     function onClickSettings() {
@@ -91,9 +95,12 @@ export default function Dashboard() {
         setMainContent(movie)
     }
 
-    useEffect(() => {
-        getMainContent()
-    }, [])
+    const [search, setSearch] = useState<string>('')
+
+    function enterKey() {
+        setSessionStorage('search', search)
+        router.push('/search')
+    }
 
     return (
         <div className="flex h-full w-full">
@@ -102,7 +109,15 @@ export default function Dashboard() {
                 onClickSettings={() => onClickSettings()}
                 profile={currentProfile || ({} as Profile)} // todo: fix this
             />
-            <SearchBar className="absolute z-10" />
+            <div className="absolute right-44 top-7 z-10">
+                <SearchBar
+                    className="w-72"
+                    setSearch={setSearch}
+                    search={search}
+                    enterKey={enterKey}
+                    size="sm"
+                />
+            </div>
             <div className="mb-28 flex h-full w-full flex-col items-center justify-center">
                 <div className="flex h-[34rem] w-full pb-28">
                     <Showcase content={mainContent} />

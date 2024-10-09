@@ -2,52 +2,56 @@
 
 import { Input } from '@/components/ui/input'
 import { MdOutlineSearch } from 'react-icons/md'
-import { useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/lib/utils'
 
 interface SearchBarProps {
     className?: string
-    initialSearch?: string
+    setSearch: (newSearch: string) => void // useState function
+    search: string // useState variable
+    enterKey: () => void
+    size?: string
 }
-
-const SearchBar: React.FC<SearchBarProps> = ({ className, initialSearch }) => {
-    const inputRef = useRef<HTMLInputElement>(null) // Fixed typo
-    const [search, setSearch] = useState<string>('')
-
-    // function to get ENTER key press and focus on search
-    function enterKey(e: React.KeyboardEvent<HTMLInputElement>) {
-        if (e.key === 'Enter' && document.activeElement === e.currentTarget) {
-            trigger(inputRef.current?.value || '')
-        }
+const SearchBar: React.FC<SearchBarProps> = ({
+    className,
+    setSearch,
+    search,
+    enterKey,
+    size = 'sm',
+}) => {
+    let sizeClass: string = 'w-72 h-10'
+    let textClass: string = ''
+    let iconSize: number = 16
+    if (size === 'md') {
+        sizeClass = 'w-96 h-14'
+        textClass = 'text-xl'
+        iconSize = 32
     }
 
-    useEffect(() => {
-        if (initialSearch) {
-            setSearch(initialSearch)
-            inputRef.current?.focus()
-        }
-    }, [initialSearch])
+    function setNewSearch(value: string) {
+        setSearch(value)
+    }
 
-    function trigger(search: string) {
-        if (search === '') return
-        console.log('Search:', search)
+    function enterKeyTrigger(e: React.KeyboardEvent<HTMLInputElement>) {
+        if (e.key === 'Enter') {
+            enterKey()
+        }
     }
 
     return (
-        <div className={cn('right-44 top-7 w-72', className)}>
-            <div className="relative w-full">
-                <Input
-                    placeholder="Buscar"
-                    onKeyDown={enterKey}
-                    ref={inputRef}
-                />{' '}
-                {/* Added ref */}
-                <MdOutlineSearch
-                    className="absolute right-3 top-3 cursor-pointer text-muted-foreground"
-                    onClick={() => trigger(inputRef.current?.value || '')}
-                />
-            </div>
+        <div className={cn('relative', sizeClass, className)}>
+            <Input
+                placeholder="Buscar"
+                value={search}
+                onChange={(e) => setNewSearch(e.target.value)}
+                onKeyDown={enterKeyTrigger}
+                className={cn('h-full w-full', textClass)}
+            />
+            <MdOutlineSearch
+                className="absolute right-3 top-3 cursor-pointer text-muted-foreground"
+                size={iconSize}
+                onClick={() => enterKey()}
+            />
         </div>
     )
 }
