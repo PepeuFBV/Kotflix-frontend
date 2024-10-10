@@ -17,7 +17,7 @@ const MovieCard = React.forwardRef<HTMLDivElement, MovieCardProps>(
             <div
                 ref={ref}
                 className={cn(
-                    'flex h-full w-40 cursor-pointer flex-col',
+                    'flex h-full w-40 cursor-pointer flex-col text-lg font-semibold',
                     className
                 )}
                 onClick={onClick}
@@ -32,7 +32,7 @@ const MovieCard = React.forwardRef<HTMLDivElement, MovieCardProps>(
                     loading="lazy"
                     quality={100}
                 />
-                <h2 className="mt-2 text-lg font-semibold">{movie.title}</h2>
+                <h2 className="mt-2">{movie.title}</h2>
             </div>
         )
     }
