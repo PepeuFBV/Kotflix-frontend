@@ -11,6 +11,75 @@ import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 import { useState } from 'react'
 
+const exampleMovies: Movie[] = [
+    {
+        id: 1,
+        title: 'The Shawshank Redemption',
+        overview:
+            'Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.',
+    },
+    {
+        id: 2,
+        title: 'The Godfather',
+        overview:
+            'The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.',
+    },
+    {
+        id: 3,
+        title: 'The Dark Knight',
+        overview:
+            'When the menace known as the Joker emerges from his mysterious past, he wreaks havoc and chaos on the people of Gotham.',
+    },
+    {
+        id: 4,
+        title: 'Pulp Fiction',
+        overview:
+            'The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of diner bandits intertwine in four tales of violence and redemption.',
+    },
+    {
+        id: 5,
+        title: "Schindler's List",
+        overview:
+            'In German-occupied Poland during World War II, industrialist Oskar Schindler gradually becomes concerned for his Jewish workforce after witnessing their persecution by the Nazis.',
+    },
+    {
+        id: 6,
+        title: 'The Lord of the Rings: The Return of the King',
+        overview:
+            "Gandalf and Aragorn lead the World of Men against Sauron's army to draw his gaze from Frodo and Sam as they approach Mount Doom with the One Ring.",
+    },
+    {
+        id: 7,
+        title: 'Fight Club',
+        overview:
+            'An insomniac office worker and a devil-may-care soap maker form an underground fight club that evolves into much more.',
+    },
+    {
+        id: 8,
+        title: 'Forrest Gump',
+        overview:
+            'The presidencies of Kennedy and Johnson, the Vietnam War, the Watergate scandal and other historical events unfold from the perspective of an Alabama man with an IQ of 75.',
+    },
+    {
+        id: 9,
+        title: 'Inception',
+        overview:
+            'A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.',
+    },
+    {
+        id: 10,
+        title: 'The Matrix',
+        overview:
+            'A computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers.',
+    },
+    {
+        id: 11,
+        title: 'Goodfellas',
+        overview:
+            'The story of Henry Hill and his life in the mob, covering his relationship with his wife Karen Hill and his mob partners Jimmy Conway and Tommy DeVito.',
+    },
+]
+
 export default function Search() {
     const router = useRouter()
 
