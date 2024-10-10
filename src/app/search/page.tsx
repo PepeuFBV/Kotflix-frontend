@@ -72,27 +72,29 @@ export default function Search() {
     // }, [search])
 
     const handleSearch = async () => {
-        if (search === '') {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Digite algo para pesquisar',
-            })
-            return
+        if (search !== '' && search !== null) {
+            // fetch search results and setMovies
         }
-
-        // router.push('/search-results')
     }
 
     return (
-        <div className="mx-10 my-24 flex flex-col items-center justify-center space-y-2">
-            <SearchBar
-                search={search}
-                setSearch={setSearch}
-                enterKey={() => {}}
-                size="md"
-            />
-            <div></div>
+        <div className="mx-4 my-16 flex flex-col items-center justify-center space-y-2">
+            <div className="mx-10 mt-4">
+                <SearchBar
+                    search={search}
+                    setSearch={setSearch}
+                    enterKey={() => handleSearch}
+                    size="md"
+                />
+            </div>
+            <div>
+                {movies.map((movie) => (
+                    <div key={movie.id} className="flex flex-col space-y-2">
+                        <h1>{movie.title}</h1>
+                        <p>{movie.overview}</p>
+                    </div>
+                ))}
+            </div>
         </div>
     )
 }
