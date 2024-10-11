@@ -11,7 +11,8 @@ interface MovieCardProps {
 
 const MovieCard = React.forwardRef<HTMLDivElement, MovieCardProps>(
     ({ movie, className, onClick, ...props }, ref) => {
-        const posterSrc = '/empty-movie.png' // todo: re-add this (movie.poster_path ?? '/empty-movie.png')
+        // Verifica se o filme tem um pôster, se não, usa uma imagem padrão
+        const posterSrc = movie.poster ? movie.poster : '/empty-movie.png'; 
 
         return (
             <div

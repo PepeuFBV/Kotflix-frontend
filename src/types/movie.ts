@@ -1,4 +1,5 @@
 type Movie = {
+    poster: any
     id: number
     title: string
     poster_path?: string

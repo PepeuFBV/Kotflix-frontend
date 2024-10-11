@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  reactStrictMode: false
+  reactStrictMode: true,
+  images: {
+    domains: ['image.tmdb.org'], // Adicione o domínio aqui
+  },
 }
 
-export default nextConfig
+
+export default nextConfig;
