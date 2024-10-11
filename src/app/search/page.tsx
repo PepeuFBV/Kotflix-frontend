@@ -22,18 +22,16 @@ import MovieCard from '@/components/core/MovieCard'
 import MovieCardHeader from '@/components/core/MovieCard/MovieCardHeader'
 import MovieCardContent from '@/components/core/MovieCard/MovieCardContent'
 
-const API_KEY = '0e6548872f64024777584161b387b53b'; // Defina sua chave da API aqui
-
 export default function Search() {
-    const router = useRouter();
+    const router = useRouter()
 
-    const [movies, setMovies] = useState<Movie[]>([]);
-    const [search, setSearch] = useState<string>('');
-    const [gotSearch, setGotSearch] = useState<boolean>(false);
-    const [selectedMovie, setSelectedMovie] = useState<any>(null); // Estado para armazenar detalhes do filme selecionado
+    const [movies, setMovies] = useState<Movie[]>([])
+    const [search, setSearch] = useState<string>('')
+    const [gotSearch, setGotSearch] = useState<boolean>(false)
+    const [selectedMovie, setSelectedMovie] = useState<any>(null) // Estado para armazenar detalhes do filme selecionado
 
-    const token = getSessionStorage('token');
-    const profile = getSessionStorage('profile-id');
+    const token = getSessionStorage('token')
+    const profile = getSessionStorage('profile-id')
 
     useEffect(() => {
         if (!token || token === '') {
@@ -41,103 +39,113 @@ export default function Search() {
                 variant: 'destructive',
                 title: 'Erro',
                 description: 'Ocorreu um erro ao entrar na conta',
-            });
+            })
         } else if (!profile || profile === '') {
             toast({
                 variant: 'destructive',
                 title: 'Erro',
                 description: 'Ocorreu um erro ao entrar no perfil',
-            });
+            })
         }
-    }, [token, profile, router]);
+    }, [token, profile, router])
 
     useEffect(() => {
         if (!gotSearch) {
-            const initialSearch = getSessionStorage('search');
+            const initialSearch = getSessionStorage('search')
             if (initialSearch) {
-                setSearch(initialSearch);
-                removeFromSessionStorage('search');
+                setSearch(initialSearch)
+                removeFromSessionStorage('search')
             }
-            setGotSearch(true);
+            setGotSearch(true)
         }
-    }, [gotSearch]);
+    }, [gotSearch])
 
     const fetchMovieData = async (searchQuery: string) => {
         try {
+            const key = process.env.API_KEY
             const response = await fetch(
-                `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&query=${searchQuery}&language=pt-BR`
-            );
-            
+                `https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${searchQuery}&language=pt-BR`
+            )
+
             if (!response.ok) {
-                throw new Error('Erro ao buscar dados dos filmes. Verifique a conexão ou a API.');
+                throw new Error(
+                    'Erro ao buscar dados dos filmes. Verifique a conexão ou a API.'
+                )
             }
 
-            const data = await response.json();
+            const data = await response.json()
 
             if (data && data.results && data.results.length > 0) {
                 const movieData = data.results.map((movie: any) => ({
                     id: movie.id,
                     title: movie.title,
-                    poster: movie.poster_path ? `https://image.tmdb.org/t/p/w500${movie.poster_path}` : null,
+                    poster: movie.poster_path
+                        ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+                        : null,
                     overview: movie.overview,
                     score: movie.vote_average,
-                    releaseDate: movie.release_date ? movie.release_date.split('-')[0] : 'Data desconhecida',
+                    releaseDate: movie.release_date
+                        ? movie.release_date.split('-')[0]
+                        : 'Data desconhecida',
                     adult: movie.adult,
-                }));
-                setMovies(movieData);
+                }))
+                setMovies(movieData)
             } else {
-                console.log('Nenhum filme encontrado');
-                setMovies([]);
+                console.log('Nenhum filme encontrado')
+                setMovies([])
             }
         } catch (error) {
-            console.error('Erro ao buscar dados dos filmes:', error);
+            console.error('Erro ao buscar dados dos filmes:', error)
             toast({
                 variant: 'destructive',
                 title: 'Erro',
                 description: 'Erro ao buscar os filmes',
-            });
+            })
         }
-    };
+    }
 
     // Função para buscar detalhes do filme
     const fetchMovieDetails = async (movieId: number) => {
         try {
+            const key = process.env.API_KEY
             const response = await fetch(
-                `https://api.themoviedb.org/3/movie/${movieId}?api_key=${API_KEY}&language=pt-BR`
-            );
+                `https://api.themoviedb.org/3/movie/${movieId}?api_key=${key}&language=pt-BR`
+            )
             if (!response.ok) {
-                throw new Error('Erro ao buscar detalhes do filme.');
+                throw new Error('Erro ao buscar detalhes do filme.')
             }
 
-            const movieData = await response.json();
+            const movieData = await response.json()
 
             return {
                 id: movieData.id,
-               // title: movieData.title,
-                poster: movieData.poster_path ? `https://image.tmdb.org/t/p/w500${movieData.poster_path}` : null,
+                // title: movieData.title,
+                poster: movieData.poster_path
+                    ? `https://image.tmdb.org/t/p/w500${movieData.poster_path}`
+                    : null,
                 overview: movieData.overview,
                 //score: movieData.vote_average,
                 //releaseDate: movieData.release_date ? movieData.release_date.split('-')[0] : 'Data desconhecida',
                 //adult: movieData.adult,
-            };
+            }
         } catch (error) {
-            console.error('Erro ao buscar detalhes do filme:', error);
-            return null;
+            console.error('Erro ao buscar detalhes do filme:', error)
+            return null
         }
-    };
+    }
 
     const handleSearch = async () => {
         if (search.trim() !== '') {
-            await fetchMovieData(search);
+            await fetchMovieData(search)
         }
-    };
+    }
 
     const handleMovieClick = async (movieId: number) => {
-        const movieDetails = await fetchMovieDetails(movieId); 
+        const movieDetails = await fetchMovieDetails(movieId)
         if (movieDetails) {
-            setSelectedMovie(movieDetails); // Armazena os detalhes do filme selecionado
+            setSelectedMovie(movieDetails) // Armazena os detalhes do filme selecionado
         }
-    };
+    }
 
     return (
         <div className="mx-24 my-16 flex flex-col items-center justify-center space-y-24">
@@ -149,8 +157,14 @@ export default function Search() {
             />
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7">
                 {movies.map((movie) => (
-                    <Dialog key={movie.id} open={!!selectedMovie} onOpenChange={() => setSelectedMovie(null)}>
-                        <DialogTrigger onClick={() => handleMovieClick(movie.id)}>
+                    <Dialog
+                        key={movie.id}
+                        open={!!selectedMovie}
+                        onOpenChange={() => setSelectedMovie(null)}
+                    >
+                        <DialogTrigger
+                            onClick={() => handleMovieClick(movie.id)}
+                        >
                             <MovieCard
                                 movie={movie}
                                 className="text-md cursor-pointer"
@@ -159,7 +173,9 @@ export default function Search() {
                         <DialogContent>
                             <DialogHeader>
                                 <DialogTitle>
-                                    <MovieCardHeader content={selectedMovie || movie} />
+                                    <MovieCardHeader
+                                        content={selectedMovie || movie}
+                                    />
                                 </DialogTitle>
                             </DialogHeader>
                             <DialogDescription>
@@ -174,5 +190,5 @@ export default function Search() {
                 ))}
             </div>
         </div>
-    );
+    )
 }
