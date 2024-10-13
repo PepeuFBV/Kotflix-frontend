@@ -9,7 +9,6 @@ import {
 import { Movie } from '@/types/movie'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
-
 import {
     Dialog,
     DialogContent,
@@ -60,91 +59,31 @@ export default function Search() {
         }
     }, [gotSearch])
 
-    const fetchMovieData = async (searchQuery: string) => {
-        try {
-            const key = process.env.API_KEY
-            const response = await fetch(
-                `https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${searchQuery}&language=pt-BR`
-            )
-
-            if (!response.ok) {
-                throw new Error(
-                    'Erro ao buscar dados dos filmes. Verifique a conexão ou a API.'
-                )
-            }
-
-            const data = await response.json()
-
-            if (data && data.results && data.results.length > 0) {
-                const movieData = data.results.map((movie: any) => ({
-                    id: movie.id,
-                    title: movie.title,
-                    poster: movie.poster_path
-                        ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
-                        : null,
-                    overview: movie.overview,
-                    score: movie.vote_average,
-                    releaseDate: movie.release_date
-                        ? movie.release_date.split('-')[0]
-                        : 'Data desconhecida',
-                    adult: movie.adult,
-                }))
-                setMovies(movieData)
-            } else {
-                console.log('Nenhum filme encontrado')
-                setMovies([])
-            }
-        } catch (error) {
-            console.error('Erro ao buscar dados dos filmes:', error)
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Erro ao buscar os filmes',
-            })
-        }
-    }
-
-    // Função para buscar detalhes do filme
-    const fetchMovieDetails = async (movieId: number) => {
-        try {
-            const key = process.env.API_KEY
-            const response = await fetch(
-                `https://api.themoviedb.org/3/movie/${movieId}?api_key=${key}&language=pt-BR`
-            )
-            if (!response.ok) {
-                throw new Error('Erro ao buscar detalhes do filme.')
-            }
-
-            const movieData = await response.json()
-
-            return {
-                id: movieData.id,
-                // title: movieData.title,
-                poster: movieData.poster_path
-                    ? `https://image.tmdb.org/t/p/w500${movieData.poster_path}`
-                    : null,
-                overview: movieData.overview,
-                //score: movieData.vote_average,
-                //releaseDate: movieData.release_date ? movieData.release_date.split('-')[0] : 'Data desconhecida',
-                //adult: movieData.adult,
-            }
-        } catch (error) {
-            console.error('Erro ao buscar detalhes do filme:', error)
-            return null
-        }
-    }
-
+    // all movies fetch, gets from database then from api
     const handleSearch = async () => {
         if (search.trim() !== '') {
-            await fetchMovieData(search)
+            try {
+                //const movies = await fetchMovies(search)
+
+                if (movies) {
+                    setMovies(movies)
+                }
+            } catch (error) {
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Erro ao buscar os filmes',
+                })
+            }
         }
     }
 
+    // movie click to see details
     const handleMovieClick = async (movieId: number) => {
-        const movieDetails = await fetchMovieDetails(movieId)
-        if (movieDetails) {
-            setSelectedMovie(movieDetails) // Armazena os detalhes do filme selecionado
-        }
+        // const movieDetails = await fetchMovie(movieId)
+        // if (movieDetails) {
+        //     setSelectedMovie(movieDetails) // Armazena os detalhes do filme selecionado
+        // }
     }
 
     return (

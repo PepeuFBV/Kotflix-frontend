@@ -2,16 +2,20 @@ type Movie = {
     poster: any
     id: number
     title: string
-    poster_path?: string
-    video_path?: string
-    image_path?: string
-    release_date?: string
+    alternateTitle?: string
+    posterPath?: string
+    videoPath?: string
+    imagePath?: string
+    startDate?: string
+    endDate?: string
     overview?: string
     duration?: number
-    rating?: string
+    averageRating?: string
     genres?: string[]
+    originalLanguage?: string
     director?: string[]
     cast?: string[]
+    isAdult?: boolean
 }
 
 export type { Movie }
