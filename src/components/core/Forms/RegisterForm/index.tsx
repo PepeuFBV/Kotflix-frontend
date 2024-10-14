@@ -85,9 +85,8 @@ const RegisterForm = () => {
                     description: 'Cadastro realizado com sucesso',
                 })
                 axios.defaults.headers.common['Authorization'] =
-                    `Bearer ${token}` // for all requests
+                    `Bearer ${res.data}` // sets token in axios header
                 setTimeout(() => {
-                    setSessionStorage('signup-token', res.data)
                     setSessionStorage('signup', values.email)
                     router.push('/cadastrar_se/codigo')
                 }, 200)
