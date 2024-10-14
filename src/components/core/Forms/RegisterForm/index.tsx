@@ -84,6 +84,8 @@ const RegisterForm = () => {
                     title: 'Sucesso',
                     description: 'Cadastro realizado com sucesso',
                 })
+                axios.defaults.headers.common['Authorization'] =
+                    `Bearer ${token}` // for all requests
                 setTimeout(() => {
                     setSessionStorage('signup-token', res.data)
                     setSessionStorage('signup', values.email)
