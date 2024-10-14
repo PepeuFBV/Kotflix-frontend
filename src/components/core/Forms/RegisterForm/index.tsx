@@ -51,9 +51,8 @@ const RegisterForm = () => {
     const router = useRouter()
 
     useEffect(() => {
-        const token = getSessionStorage('signup-token')
         const hasConfirmedCode = getSessionStorage('signup-confirmedCode')
-        if (token && hasConfirmedCode) {
+        if (hasConfirmedCode) {
             router.push('/cadastrar_se/pagamento')
         } else {
             const email = getSessionStorage('signup')

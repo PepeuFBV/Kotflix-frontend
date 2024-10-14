@@ -22,10 +22,10 @@ import {
 import sendNewAccountCode from '@/services/auth/send-new-account-code'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import sendCode from '@/services/auth/send-code'
 import { motion } from 'framer-motion'
 import { setSessionStorage } from '@/services/session-storage/session-data'
 import { Spinner } from '@/components/ui/spinner'
+import axios from 'axios'
 
 const FormSchema = z.object({
     pin: z.string().min(6, {
@@ -33,10 +33,10 @@ const FormSchema = z.object({
     }),
 })
 
+// from cadastrar_se/codigo page
 const EmailCodeForm2 = () => {
     const router = useRouter()
 
-    const [token, setToken] = useState<string>('')
     const [email, setEmail] = useState<string>('')
     const [loading, setLoading] = useState<boolean>(false)
     const [firstSend, setFirstSend] = useState<boolean>(false) // checks if the code was sent for the first time (when the page is loaded)
@@ -46,10 +46,8 @@ const EmailCodeForm2 = () => {
         const confirmedCode = sessionStorage.getItem('signup-confirmedCode')
         if (confirmedCode) {
             sessionStorage.clear()
-            setSessionStorage('signup-token', token)
             router.push('/cadastrar_se/pagamento')
         } else {
-            setToken(sessionStorage.getItem('signup-token') || '')
             setEmail(sessionStorage.getItem('signup') || '')
             if (!firstSend) {
                 setFirstSend(true)
@@ -72,108 +70,117 @@ const EmailCodeForm2 = () => {
 
     const firstSendCall = async () => {
         setLoading(true)
-        if (email && token) {
-            try {
-                const response = await sendNewAccountCode(token) // sends a new code to the email
-                if (response.status === 200) {
-                    toast({
-                        title: 'Sucesso',
-                        description: 'Código enviado',
-                    })
-                } else {
-                    toast({
-                        variant: 'destructive',
-                        title: 'Erro',
-                        description: 'Erro ao enviar código, tente novamente',
-                    })
-                }
-            } catch (error) {
-                toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: 'Erro na conexão com o servidor',
+        if (email) {
+            axios
+                .post('http://localhost:8080/user/auth/send_email_code', {
+                    email,
                 })
-            }
-        } else {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description:
-                    'Erro ao enviar código, tente novamente mais tarde',
-            })
-            router.push('/cadastrar_se')
+                .then((response) => {
+                    if (response.status === 200) {
+                        toast({
+                            title: 'Sucesso',
+                            description: 'Código enviado',
+                        })
+                    } else {
+                        // server error
+                        toast({
+                            variant: 'destructive',
+                            title: 'Erro',
+                            description:
+                                'Erro ao enviar código, tente novamente',
+                        })
+                    }
+                })
+                .catch((error) => {
+                    if (error.response.status === 404) {
+                        // email not found
+                        toast({
+                            variant: 'destructive',
+                            title: 'Erro',
+                            description: 'Email não encontrado',
+                        })
+                        setTimeout(() => {
+                            router.push('/entrar')
+                        }, 200)
+                    } else {
+                        // server error on code send
+                        toast({
+                            variant: 'destructive',
+                            title: 'Erro',
+                            description: 'Erro na conexão com o servidor',
+                        })
+                    }
+                })
         }
         setLoading(false)
     }
 
     const onSubmit = async () => {
-        if (token) {
-            // sends a new code to the email
-            const code = form.getValues().pin
-            const response = await sendCode(token, code)
-            if (response.status === 200) {
-                toast({
-                    title: 'Sucesso',
-                    description: 'Código verificado',
-                })
-                setTimeout(() => {
-                    sessionStorage.clear() // clears the sessionStorage
-                    // the sessionStorage already contains the email, password and token, so we just need to redirect to the next page with a new item in the sessionStorage, confirmedCode as true
-                    setSessionStorage('signup-token', token)
-                    setSessionStorage('signup-confirmedCode', 'true')
-                    router.push(`/cadastrar_se/pagamento`)
-                }, 1000)
-            } else {
-                toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: 'Código inválido, tente novamente',
-                })
-            }
-        } else {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Erro na conexão com o servidor',
+        axios
+            .post('http://localhost:8080/user/auth/confirm_code', {
+                email: email,
+                code: form.getValues().pin,
             })
-            setTimeout(() => {
-                router.push('/cadastrar_se')
-            }, 1000)
-        }
-    }
-
-    const onResend = async () => {
-        setLoading(true)
-        if (email && token) {
-            try {
-                const response = await sendNewAccountCode(token) // sends a new code to the email
+            .then((response) => {
                 if (response.status === 200) {
                     toast({
                         title: 'Sucesso',
-                        description: 'Código reenviado',
+                        description: 'Código verificado',
                     })
+                    setTimeout(() => {
+                        sessionStorage.clear()
+                        setSessionStorage('signup-confirmedCode', 'true')
+                        router.push(`/cadastrar_se/pagamento`)
+                    }, 200)
                 } else {
                     toast({
                         variant: 'destructive',
                         title: 'Erro',
-                        description: 'Erro ao reenviar código, tente novamente',
+                        description: 'Código inválido, tente novamente',
                     })
                 }
-            } catch (error) {
+            })
+            .catch((error) => {
                 toast({
                     variant: 'destructive',
                     title: 'Erro',
                     description: 'Erro na conexão com o servidor',
                 })
-            }
-        } else {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description:
-                    'Erro ao reenviar código, tente novamente mais tarde',
+                setTimeout(() => {
+                    router.push('/cadastrar_se')
+                }, 200)
             })
-            router.push('/cadastrar_se')
+    }
+
+    const onResend = async () => {
+        setLoading(true)
+        if (email) {
+            axios
+                .post('http://localhost:8080/user/auth/send_email_code', {
+                    email,
+                })
+                .then((response) => {
+                    if (response.status === 200) {
+                        toast({
+                            title: 'Sucesso',
+                            description: 'Código reenviado',
+                        })
+                    } else {
+                        toast({
+                            variant: 'destructive',
+                            title: 'Erro',
+                            description:
+                                'Erro ao reenviar código, tente novamente',
+                        })
+                    }
+                })
+                .catch((error) => {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Erro na conexão com o servidor',
+                    })
+                })
         }
         setLoading(false)
     }
