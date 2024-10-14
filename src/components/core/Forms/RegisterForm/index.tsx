@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { set, useForm } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/use-toast'
@@ -22,6 +22,7 @@ import {
 } from '@/services/session-storage/session-data'
 import { useEffect } from 'react'
 import register from '@/services/auth/register'
+import axios from 'axios'
 
 const schema = z
     .object({
@@ -45,6 +46,7 @@ const schema = z
         }
     })
 
+// for cadastrar_se page
 const RegisterForm = () => {
     const router = useRouter()
 
@@ -72,44 +74,42 @@ const RegisterForm = () => {
     })
 
     const onSubmit = async (values: any) => {
-        try {
-            const response = await register(values.email, values.password1)
-            if (response) {
+        axios
+            .post('http://localhost:8080/user/auth/register', {
+                email: values.email,
+                password: values.password1,
+            })
+            .then((res) => {
                 toast({
                     title: 'Sucesso',
                     description: 'Cadastro realizado com sucesso',
                 })
                 setTimeout(() => {
-                    setSessionStorage('signup-token', response)
+                    setSessionStorage('signup-token', res.data)
                     setSessionStorage('signup', values.email)
                     router.push('/cadastrar_se/codigo')
-                }, 1000)
-            } else {
-                toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: 'Erro ao cadastrar', // user already exists
-                })
-            }
-        } catch (error: any) {
-            if (error.message === 'User already exists') {
-                toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: 'Usuário já existe',
-                })
-                setTimeout(() => {
-                    setSessionStorage('user-exists', values.email)
-                    router.push('/entrar')
-                }, 1000)
-            } else {
-                toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: 'Erro na conexão com o servidor',
-                })
-            }
-        }
+                }, 200)
+                return res.data
+            })
+            .catch((err) => {
+                if (err.response.status === 409) {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Usuário com esse email já existe',
+                    })
+                    setTimeout(() => {
+                        setSessionStorage('user-exists', values.email)
+                        router.push('/entrar')
+                    }, 200)
+                } else {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Erro na conexão com o servidor',
+                    })
+                }
+            })
     }
 
     return (
