@@ -69,61 +69,63 @@ const AddProfileForm = ({}) => {
     }
 
     return (
-        <Form {...form}>
-            <form
-                className="flex w-full flex-col space-y-4 text-left"
-                onSubmit={form.handleSubmit(onSubmit)}
-                id="add-profile-form"
-            >
-                <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                        <FormItem>
-                            <FormControl>
-                                <Input {...field} placeholder="Nome" />
-                            </FormControl>
-                            <FormMessage />
-                        </FormItem>
-                    )}
-                />
-                <FormField
-                    control={form.control}
-                    name="age"
-                    render={({ field }) => (
-                        <FormItem>
-                            <FormControl>
-                                <Select
-                                    value={field.value}
-                                    onValueChange={field.onChange}
-                                >
-                                    <SelectTrigger>
-                                        <SelectValue>
-                                            {field.value ||
-                                                'Selecione a configuração de idade'}
-                                        </SelectValue>
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectItem value="Infantil">
-                                            Infantil
-                                        </SelectItem>
-                                        <SelectItem value="Não Infantil">
-                                            Não Infantil
-                                        </SelectItem>
-                                    </SelectContent>
-                                </Select>
-                            </FormControl>
-                            <FormMessage />
-                        </FormItem>
-                    )}
-                />
-                <div className="flex items-center justify-end">
-                    <Button variant="default" type="submit">
-                        Criar Perfil
-                    </Button>
-                </div>
-            </form>
-        </Form>
+        <div>
+            <Form {...form}>
+                <form
+                    className="flex w-full flex-col space-y-4 text-left"
+                    onSubmit={form.handleSubmit(onSubmit)}
+                    id="add-profile-form"
+                >
+                    <FormField
+                        control={form.control}
+                        name="name"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormControl>
+                                    <Input {...field} placeholder="Nome" />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                    <FormField
+                        control={form.control}
+                        name="age"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormControl>
+                                    <Select
+                                        value={field.value}
+                                        onValueChange={field.onChange}
+                                    >
+                                        <SelectTrigger>
+                                            <SelectValue>
+                                                {field.value ||
+                                                    'Selecione a configuração de idade'}
+                                            </SelectValue>
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="Infantil">
+                                                Infantil
+                                            </SelectItem>
+                                            <SelectItem value="Não Infantil">
+                                                Não Infantil
+                                            </SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                    <div className="flex items-center justify-end">
+                        <Button variant="default" type="submit">
+                            Criar Perfil
+                        </Button>
+                    </div>
+                </form>
+            </Form>
+        </div>
     )
 }
 

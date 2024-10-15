@@ -24,6 +24,7 @@ export default function UsersPage() {
 
     const [editMode, setEditMode] = useState(false)
     const [profiles, setProfiles] = useState<Profile[]>([])
+    const [addProfile, setAddProfile] = useState(false)
 
     useEffect(() => {
         axiosInstance
@@ -38,7 +39,6 @@ export default function UsersPage() {
                         title: 'Erro',
                         description: 'Sessão expirada',
                     })
-                    setAuthToken('')
                     //router.push('/entrar')
                 }
             })
@@ -53,7 +53,7 @@ export default function UsersPage() {
             })
             setTimeout(() => {
                 router.push('/entrar')
-            }, 1000)
+            }, 250)
         } else {
             setSessionStorage('profile-id', profile.id.toString())
             toast({
@@ -61,8 +61,12 @@ export default function UsersPage() {
             })
             setTimeout(() => {
                 router.push('/dashboard')
-            }, 1000)
+            }, 250)
         }
+    }
+
+    function handleAddProfile() {
+        setAddProfile(true)
     }
 
     const defaultAnimationDelay = 0.5 // starting delay for the first element
@@ -131,14 +135,17 @@ export default function UsersPage() {
                 ))}
                 {(editMode || profiles.length == 0) && (
                     <Dialog>
-                        <DialogTrigger>
-                            <Button
-                                variant="outline"
-                                size="lg"
-                                className="flex items-center justify-center"
-                            >
-                                Adicionar perfil
-                            </Button>
+                        <DialogTrigger asChild>
+                            <div className="flex items-center justify-center">
+                                <Button
+                                    variant="outline"
+                                    size="lg"
+                                    className="flex items-center justify-center"
+                                    onClick={() => handleAddProfile()}
+                                >
+                                    Adicionar perfil
+                                </Button>
+                            </div>
                         </DialogTrigger>
                         <DialogContent className="space-y-3">
                             <DialogHeader>
