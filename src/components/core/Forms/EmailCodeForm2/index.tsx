@@ -71,8 +71,9 @@ const EmailCodeForm2 = () => {
     const firstSendCall = async () => {
         setLoading(true)
         if (email) {
+            console.log(email)
             axios
-                .post('http://localhost:8080/user/auth/send_email_code', {
+                .post('user/auth/send_email_code', {
                     email,
                 })
                 .then((response) => {
@@ -213,11 +214,8 @@ const EmailCodeForm2 = () => {
                                 </InputOTP>
                             </FormControl>
                             <FormDescription className="text-xs">
-                                <p>
-                                    Coloque aqui o código de 6 digitos enviado
-                                    ao seu email
-                                </p>
-                                <p className="text-center">{email}</p>
+                                Coloque aqui o código de 6 digitos enviado ao
+                                seu email: {email}
                             </FormDescription>
                             <FormMessage className="flex justify-center" />
                         </FormItem>
