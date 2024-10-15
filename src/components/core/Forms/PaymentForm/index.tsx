@@ -24,10 +24,10 @@ import {
 import { countries } from './countries'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { getSessionStorage } from '@/services/session-storage/session-data'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import registerPaymentMethod from '@/services/auth/register-payment'
 import PaymentSelector from '@/components/core/Forms/PaymentForm/PaymentSelector'
+import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
 
 const schema = z
     .object({
@@ -69,20 +69,6 @@ const schema = z
 const PaymentForm = () => {
     const router = useRouter()
 
-    const [token, setToken] = useState<string>('')
-
-    useEffect(() => {
-        const fetchData = async () => {
-            const token = getSessionStorage('signup-token')
-            if (!token) {
-                router.push('/cadastrar_se/codigo')
-            } else {
-                setToken(token)
-            }
-        }
-        fetchData()
-    }, [])
-
     const paymentMethods: string[] = [
         'Cartão de Crédito',
         'Cartão de Débito',
@@ -98,61 +84,55 @@ const PaymentForm = () => {
     })
 
     async function onSubmit(values: z.infer<typeof schema>) {
-        try {
-            if (paymentMethod === '') {
-                // check if payment method is selected
+        const payment = paymentMethod
+        if (
+            !payment ||
+            payment === '' ||
+            payment === 'Escolha a forma de pagamento'
+        ) {
+            toast({
+                variant: 'destructive',
+                title: 'Erro',
+                description: 'Selecione um método de pagamento',
+            })
+            return
+        }
+        axiosInstance
+            .post('user/auth/send_payment', {
+                payment,
+            })
+            .then((response) => {
                 toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: 'Selecione um método de pagamento',
+                    title: 'Sucesso',
+                    description: 'Método de pagamento salvo com sucesso',
                 })
-                return
-            }
-
-            if (!token) {
-                toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: 'Ocorreu um erro, tente novamente',
-                })
+                setAuthToken(response.data.token)
                 setTimeout(() => {
-                    router.push('/cadastrar_se/codigo')
-                }, 1000)
-            } else {
-                const selectedMethod = paymentMethod
-
-                const response = await registerPaymentMethod(
-                    token as string,
-                    selectedMethod
-                )
-                if (response.status === 200) {
-                    toast({
-                        title: 'Sucesso',
-                        description: 'Método de pagamento salvo com sucesso',
-                    })
-                    setTimeout(() => {
-                        sessionStorage.clear()
-                        sessionStorage.setItem('token', token as string)
-                        router.push('/cadastrar_se/confirmacao')
-                    }, 1000)
-                } else {
+                    sessionStorage.clear()
+                    router.push('/cadastrar_se/confirmacao')
+                }, 200)
+            })
+            .catch((error) => {
+                if (error.response.status === 404) {
                     toast({
                         variant: 'destructive',
                         title: 'Erro',
                         description: 'Erro ao salvar os dados de pagamento',
                     })
-                    console.log(response)
+                } else if (error.response.status === 401) {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Acesso não autorizado',
+                    })
+                } else {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Erro na conexão com o servidor' + error,
+                    })
                 }
-            }
-        } catch (error) {
-            if (error instanceof Error) {
-                toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: 'Erro na conexão com o servidor',
-                })
-            }
-        }
+            })
     }
 
     return (

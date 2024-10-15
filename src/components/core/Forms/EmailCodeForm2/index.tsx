@@ -113,19 +113,20 @@ const EmailCodeForm2 = () => {
                         title: 'Sucesso',
                         description: 'Código verificado',
                     })
+                    setAuthToken(response.data.token)
                     setTimeout(() => {
                         sessionStorage.clear()
                         setSessionStorage('signup-confirmedCode', 'true')
                         router.push(`/cadastrar_se/pagamento`)
                     }, 200)
                 } else {
+                    setAuthToken(response.data.token)
                     toast({
                         variant: 'destructive',
                         title: 'Erro',
                         description: 'Código inválido, tente novamente',
                     })
                 }
-                setAuthToken(response.data.token)
             })
             .catch((error) => {
                 toast({
