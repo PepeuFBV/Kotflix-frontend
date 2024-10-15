@@ -21,6 +21,7 @@ import {
     DialogTrigger,
 } from '@/components/ui/dialog'
 import AddProfileForm from '@/components/core/Forms/AddProfileForm'
+import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
 
 export default function UsersPage() {
     const router = useRouter()
@@ -28,47 +29,24 @@ export default function UsersPage() {
     const [editMode, setEditMode] = useState(false)
     const [profiles, setProfiles] = useState<Profile[]>([])
 
-    const token = getSessionStorage('token')
-
     useEffect(() => {
-        // garantes that the token is present
-        if (!token || token === '') {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Ocorreu um erro',
+        axiosInstance
+            .get('user/get_all_profiles', {})
+            .then((response) => {
+                setProfiles(response.data)
             })
-            setTimeout(() => {
-                router.push('/login')
-            }, 1000)
-        }
-    }, [token])
-
-    useEffect(() => {
-        const fetchAndSetProfiles = async () => {
-            try {
-                const response = await fetchProfiles(token as string)
-                if (response && Array.isArray(response.profiles)) {
-                    // response returned array of profiles
-                    setProfiles(response.profiles)
-                } else {
-                    throw new Error('Invalid response format')
+            .catch((error) => {
+                if (error.response.status === 401) {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Sessão expirada',
+                    })
+                    setAuthToken('')
+                    //router.push('/entrar')
                 }
-            } catch (error) {
-                console.log(error)
-                toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: 'Ocorreu um erro ao buscar perfis',
-                })
-                setTimeout(() => {
-                    router.push('/entrar')
-                }, 1000)
-            }
-        }
-
-        fetchAndSetProfiles()
-    }, [token])
+            })
+    }, [])
 
     function onProfileClick(profile: Profile) {
         if (!profile.id || profile.id === undefined) {
