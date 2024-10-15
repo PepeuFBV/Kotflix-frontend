@@ -21,8 +21,7 @@ import {
     setSessionStorage,
 } from '@/services/session-storage/session-data'
 import { useEffect } from 'react'
-import register from '@/services/auth/register'
-import axios from 'axios'
+import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
 
 const schema = z
     .object({
@@ -73,8 +72,9 @@ const RegisterForm = () => {
     })
 
     const onSubmit = async (values: any) => {
-        axios
-            .post('http://localhost:8080/user/auth/register', {
+        setAuthToken(null)
+        axiosInstance
+            .post('user/auth/register', {
                 email: values.email,
                 password: values.password1,
             })
@@ -83,8 +83,7 @@ const RegisterForm = () => {
                     title: 'Sucesso',
                     description: 'Cadastro realizado com sucesso',
                 })
-                axios.defaults.headers.common['Authorization'] =
-                    `Bearer ${res.data}` // sets token in axios header
+                setAuthToken(res.data.token)
                 setTimeout(() => {
                     setSessionStorage('signup', values.email)
                     router.push('/cadastrar_se/codigo')
@@ -102,6 +101,13 @@ const RegisterForm = () => {
                         setSessionStorage('user-exists', values.email)
                         router.push('/entrar')
                     }, 200)
+                } else if (err.response.status === 401) {
+                    // for debbuging purposes
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Usuário não autorizado',
+                    })
                 } else {
                     toast({
                         variant: 'destructive',
