@@ -23,6 +23,7 @@ const Logo: React.FC<LogoProps> = ({
                 loading="eager"
                 width={width}
                 height={height}
+                priority
             />
         </Link>
     )
