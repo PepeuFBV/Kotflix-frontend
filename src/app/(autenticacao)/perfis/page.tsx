@@ -1,16 +1,12 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import {
-    getSessionStorage,
-    setSessionStorage,
-} from '@/services/session-storage/session-data'
+import { setSessionStorage } from '@/services/session-storage/session-data'
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { toast } from '@/components/ui/use-toast'
 import { useRouter } from 'next/navigation'
-import fetchProfiles from '@/services/fetch/fetch-profiles'
 import { Profile } from '@/types/profile'
 import {
     Dialog,
