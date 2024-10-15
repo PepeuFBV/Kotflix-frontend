@@ -19,13 +19,12 @@ import {
     InputOTPSeparator,
     InputOTPSlot,
 } from '@/components/ui/input-otp'
-import sendNewAccountCode from '@/services/auth/send-new-account-code'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { setSessionStorage } from '@/services/session-storage/session-data'
 import { Spinner } from '@/components/ui/spinner'
-import axios from 'axios'
+import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
 
 const FormSchema = z.object({
     pin: z.string().min(6, {
@@ -39,7 +38,6 @@ const EmailCodeForm2 = () => {
 
     const [email, setEmail] = useState<string>('')
     const [loading, setLoading] = useState<boolean>(false)
-    const [firstSend, setFirstSend] = useState<boolean>(false) // checks if the code was sent for the first time (when the page is loaded)
 
     useEffect(() => {
         // checks if user already confirmed email
@@ -48,18 +46,16 @@ const EmailCodeForm2 = () => {
             sessionStorage.clear()
             router.push('/cadastrar_se/pagamento')
         } else {
-            setEmail(sessionStorage.getItem('signup') || '')
-            if (!firstSend) {
-                setFirstSend(true)
-            }
+            const storedEmail = sessionStorage.getItem('signup') || ''
+            setEmail(storedEmail)
         }
-    }, [])
+    }, [router])
 
     useEffect(() => {
-        if (firstSend) {
-            firstSendCall()
+        if (email) {
+            sendEmailCall()
         }
-    }, [firstSend])
+    }, [email])
 
     const form = useForm<z.infer<typeof FormSchema>>({
         resolver: zodResolver(FormSchema),
@@ -68,57 +64,46 @@ const EmailCodeForm2 = () => {
         },
     })
 
-    const firstSendCall = async () => {
+    const sendEmailCall = async () => {
         setLoading(true)
-        if (email) {
-            console.log(email)
-            axios
-                .post('user/auth/send_email_code', {
-                    email,
+        axiosInstance
+            .post('user/auth/send_email_code', {
+                email,
+            })
+            .then((response) => {
+                toast({
+                    title: 'Sucesso',
+                    description: 'Código enviado',
                 })
-                .then((response) => {
-                    if (response.status === 200) {
-                        toast({
-                            title: 'Sucesso',
-                            description: 'Código enviado',
-                        })
-                    } else {
-                        // server error
-                        toast({
-                            variant: 'destructive',
-                            title: 'Erro',
-                            description:
-                                'Erro ao enviar código, tente novamente',
-                        })
-                    }
-                })
-                .catch((error) => {
-                    if (error.response.status === 404) {
-                        // email not found
-                        toast({
-                            variant: 'destructive',
-                            title: 'Erro',
-                            description: 'Email não encontrado',
-                        })
-                        setTimeout(() => {
-                            router.push('/entrar')
-                        }, 200)
-                    } else {
-                        // server error on code send
-                        toast({
-                            variant: 'destructive',
-                            title: 'Erro',
-                            description: 'Erro na conexão com o servidor',
-                        })
-                    }
-                })
-        }
-        setLoading(false)
+                setAuthToken(response.data.token)
+                setLoading(false)
+            })
+            .catch((error) => {
+                if (error.response.status === 404) {
+                    // email not found
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Email não encontrado',
+                    })
+                    setTimeout(() => {
+                        router.push('/entrar')
+                    }, 200)
+                } else {
+                    // server error on code send
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Erro na conexão com o servidor',
+                    })
+                }
+                setLoading(false)
+            })
     }
 
     const onSubmit = async () => {
-        axios
-            .post('http://localhost:8080/user/auth/confirm_code', {
+        axiosInstance
+            .post('user/auth/confirm_code', {
                 email: email,
                 code: form.getValues().pin,
             })
@@ -140,6 +125,7 @@ const EmailCodeForm2 = () => {
                         description: 'Código inválido, tente novamente',
                     })
                 }
+                setAuthToken(response.data.token)
             })
             .catch((error) => {
                 toast({
@@ -151,39 +137,6 @@ const EmailCodeForm2 = () => {
                     router.push('/cadastrar_se')
                 }, 200)
             })
-    }
-
-    const onResend = async () => {
-        setLoading(true)
-        if (email) {
-            axios
-                .post('http://localhost:8080/user/auth/send_email_code', {
-                    email,
-                })
-                .then((response) => {
-                    if (response.status === 200) {
-                        toast({
-                            title: 'Sucesso',
-                            description: 'Código reenviado',
-                        })
-                    } else {
-                        toast({
-                            variant: 'destructive',
-                            title: 'Erro',
-                            description:
-                                'Erro ao reenviar código, tente novamente',
-                        })
-                    }
-                })
-                .catch((error) => {
-                    toast({
-                        variant: 'destructive',
-                        title: 'Erro',
-                        description: 'Erro na conexão com o servidor',
-                    })
-                })
-        }
-        setLoading(false)
     }
 
     return (
@@ -229,14 +182,11 @@ const EmailCodeForm2 = () => {
                     >
                         <Button
                             type="button"
-                            className={`flex w-full items-center space-x-2 text-wrap text-xs md:text-sm ${loading ? 'cursor-not-allowed' : ''}`}
+                            className={`flex w-full items-center text-wrap text-xs md:text-sm ${loading ? 'cursor-not-allowed space-x-2' : ''}`}
                             disabled={loading}
-                            onClick={() => onResend()}
+                            onClick={() => sendEmailCall()}
                         >
-                            <Spinner
-                                hidden={!loading}
-                                className="flex-shrink-0"
-                            />
+                            {loading && <Spinner className="flex-shrink-0" />}
                             <p>Reenviar código</p>
                         </Button>
                     </motion.div>

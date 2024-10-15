@@ -88,7 +88,6 @@ const RegisterForm = () => {
                     setSessionStorage('signup', values.email)
                     router.push('/cadastrar_se/codigo')
                 }, 200)
-                return res.data
             })
             .catch((err) => {
                 if (err.response.status === 409) {
