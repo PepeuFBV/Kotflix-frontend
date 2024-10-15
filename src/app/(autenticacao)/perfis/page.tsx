@@ -160,8 +160,8 @@ export default function UsersPage() {
                     <Image
                         src={'/settings-icon.png'}
                         alt="Editar perfis"
-                        width={50}
-                        height={50}
+                        width={40}
+                        height={40}
                     />
                     Editar perfis
                 </Button>
