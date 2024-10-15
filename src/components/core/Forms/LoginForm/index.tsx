@@ -131,7 +131,6 @@ const LoginForm = () => {
                 }
 
                 sessionStorage.clear()
-                console.log(response.data)
                 if (!response.data.claims.hasConfirmedEmail) {
                     toast({
                         description: 'Confirme seu email para continuar',

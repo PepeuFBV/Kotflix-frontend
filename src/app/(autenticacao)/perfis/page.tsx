@@ -31,6 +31,7 @@ export default function UsersPage() {
             .get('user/get_all_profiles', {})
             .then((response) => {
                 setProfiles(response.data)
+                setAuthToken(response.data.token)
             })
             .catch((error) => {
                 if (error.response.status === 401) {
