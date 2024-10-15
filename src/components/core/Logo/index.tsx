@@ -21,9 +21,9 @@ const Logo: React.FC<LogoProps> = ({
                 alt="Logo"
                 quality={100}
                 loading="eager"
+                priority
                 width={width}
                 height={height}
-                priority
             />
         </Link>
     )
