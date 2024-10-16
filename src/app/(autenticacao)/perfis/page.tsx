@@ -56,13 +56,13 @@ export default function UsersPage() {
             }, 250)
         } else {
             const id = profile.id || -1
+            // marks profile as logged in, then goes to dashboard
             axiosInstance
                 .put(`profiles/login/${id}`, {})
                 .then(() => {
                     toast({
                         description: `Perfil ${profile.name} selecionado`,
                     })
-                    setSessionStorage('profile-id', id.toString())
                     setTimeout(() => {
                         router.push('/dashboard')
                     }, 250)

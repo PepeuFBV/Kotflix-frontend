@@ -27,16 +27,8 @@ export default function Dashboard() {
 
     const [currentProfile, setCurrentProfile] = useState<Profile>()
 
-    let profile = getSessionStorage('profile-id')
-
     useEffect(() => {
-        if (!profile && !currentProfile) {
-            profile = getSessionStorage('profile-id') // will be an id
-            removeFromSessionStorage('profile-id')
-        } else {
-            //router.push('/entrar') // todo: re-add
-        }
-
+        // getting token (used in settings page) and setting movies in page load
         const token = getSessionStorage('token')
         if (!token) {
             //router.push('/entrar') // todo: re-add
@@ -46,19 +38,14 @@ export default function Dashboard() {
 
         //getTopMovies()
         getMainContent()
-        setProfile(profile || null)
+        setProfile()
     }, [router])
 
-    async function setProfile(profileId: string | null) {
-        // todo: fix this
-        if (!profileId) {
-            return // todo: handle this
-        }
-        const id = profileId
+    async function setProfile() {
         axiosInstance
-            .get(`profile/${profileId}`, {})
+            .get('profiles/logged', {})
             .then((response) => {
-                //setCurrentProfile(response.data)
+                setCurrentProfile(response.data)
             })
             .catch((error) => {
                 if (error.response.status === 401) {
