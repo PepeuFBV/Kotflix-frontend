@@ -43,19 +43,20 @@ export default function ResetPassword1() {
     const onSubmit = async (values: z.infer<typeof schema>) => {
         setLoading(true)
         axiosInstance
-            .post('/user/auth/send_email_code', { email: values.email })
+            .post('user/auth/send_recovery_code', { email: values.email })
             .then((response) => {
                 if (response.status === 200) {
                     toast({
                         title: 'Sucesso',
-                        description: 'Email enviado com sucesso',
+                        description: 'O código foi enviado para o seu email',
                     })
+                    sessionStorage.setItem('recovery-email', values.email)
                     setTimeout(() => {
-                        sessionStorage.setItem('recovery-email', values.email)
                         router.push(`/esqueci_senha/codigo`)
                     }, 250)
                 }
                 setAuthToken(response.data.token)
+                setLoading(false)
             })
             .catch((error) => {
                 toast({

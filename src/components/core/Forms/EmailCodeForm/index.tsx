@@ -19,13 +19,12 @@ import {
     InputOTPSeparator,
     InputOTPSlot,
 } from '@/components/ui/input-otp'
-import createCode from '@/services/auth/create-code'
 import { useRouter } from 'next/navigation'
-import sendCodeEmail from '@/services/auth/send-code-email'
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { setSessionStorage } from '@/services/session-storage/session-data'
 import { Spinner } from '@/components/ui/spinner'
+import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
 
 const FormSchema = z.object({
     pin: z.string().min(6, {
@@ -41,10 +40,12 @@ const InputOTPForm = () => {
     const [loading, setLoading] = useState<boolean>(false)
 
     useEffect(() => {
+        // get the recovery email from the session storage and set it to the email state
         const fetchSession = async () => {
             const storedEmail = sessionStorage.getItem('recovery-email')
             if (storedEmail) {
                 setEmail(storedEmail)
+                sessionStorage.removeItem('recovery-email')
             }
         }
         fetchSession()
@@ -67,37 +68,34 @@ const InputOTPForm = () => {
             })
             setTimeout(() => {
                 router.push('/esqueci_senha')
-            }, 1000)
+            }, 250)
         } else {
-            try {
-                const response = await sendCodeEmail(email, code)
-                if (response.status !== 200) {
+            axiosInstance
+                .post('auth/password_recovery_code', { email, code })
+                .then((response) => {
+                    if (response.status === 200) {
+                        toast({
+                            title: 'Sucesso',
+                            description: 'Código validado com sucesso',
+                        })
+                    }
+                    setAuthToken(response.data.token)
+                    setTimeout(() => {
+                        router.push('/esqueci_senha/nova_senha')
+                    }, 250)
+                })
+                .catch((error) => {
                     toast({
                         variant: 'destructive',
                         title: 'Erro',
-                        description: 'Código incorreto, tente novamente',
+                        description:
+                            'Erro ao validar o código, tente novamente',
                     })
-                } else {
-                    toast({
-                        description: 'Código correto',
-                    })
-                    setTimeout(() => {
-                        setSessionStorage('recovery-token', response.token)
-                        router.push(`/esqueci_senha/atualizar_senha`)
-                    }, 1000)
-                }
-            } catch (error) {
-                toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: 'Erro na conexão com o servidor',
                 })
-            }
         }
     }
 
     async function onResend(email: string) {
-        setLoading(true)
         if (!email) {
             toast({
                 variant: 'destructive',
@@ -106,20 +104,28 @@ const InputOTPForm = () => {
             })
             setTimeout(() => {
                 router.push('/esqueci_senha')
-            }, 1000)
+            }, 250)
         } else {
-            try {
-                await createCode(email)
-                toast({
-                    description: 'O código foi enviado para o seu email',
+            setLoading(true)
+            axiosInstance
+                .post('user/auth/send_recovery_code', { email })
+                .then((response) => {
+                    if (response.status === 200) {
+                        toast({
+                            description:
+                                'O código foi enviado para o seu email',
+                        })
+                    }
+                    setLoading(false)
                 })
-            } catch (error) {
-                toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: 'Erro na conexão com o servidor',
+                .catch((error) => {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Erro na conexão com o servidor',
+                    })
+                    setLoading(false)
                 })
-            }
         }
         setLoading(false)
     }
