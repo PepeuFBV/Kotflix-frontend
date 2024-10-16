@@ -66,6 +66,7 @@ const schema = z
         }
     })
 
+// for cadastrar_se/pagamento page
 const PaymentForm = () => {
     const router = useRouter()
 
