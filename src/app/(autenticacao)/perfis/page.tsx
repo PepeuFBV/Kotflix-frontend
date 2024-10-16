@@ -55,7 +55,6 @@ export default function UsersPage() {
                 router.push('/entrar')
             }, 250)
         } else {
-            setAuthToken(null)
             const id = profile.id || -1
             axiosInstance
                 .put(`profiles/login/${id}`, {})
