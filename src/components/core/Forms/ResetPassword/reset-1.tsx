@@ -42,6 +42,7 @@ export default function ResetPassword1() {
 
     const onSubmit = async (values: z.infer<typeof schema>) => {
         setLoading(true)
+        setAuthToken(null) // todo: check need
         axiosInstance
             .post('user/auth/send_recovery_code', { email: values.email })
             .then((response) => {
