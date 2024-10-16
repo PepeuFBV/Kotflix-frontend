@@ -165,6 +165,12 @@ const LoginForm = () => {
                         description: 'Sessão expirada',
                     })
                     setAuthToken('')
+                } else if (error.response.status === 404) {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Email ou senha incorretos',
+                    })
                 }
             })
     }
