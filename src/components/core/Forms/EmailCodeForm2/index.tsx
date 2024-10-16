@@ -67,43 +67,28 @@ const EmailCodeForm2 = () => {
     const sendEmailCall = async () => {
         setLoading(true)
         axiosInstance
-            .post('user/auth/send_email_code', {
-                email,
-            })
+            .post('user/auth/send_confirmation_code', {})
             .then((response) => {
                 toast({
                     title: 'Sucesso',
                     description: 'Código enviado',
                 })
-                setAuthToken(response.data.token)
                 setLoading(false)
             })
             .catch((error) => {
-                if (error.response.status === 404) {
-                    // email not found
-                    toast({
-                        variant: 'destructive',
-                        title: 'Erro',
-                        description: 'Email não encontrado',
-                    })
-                    setTimeout(() => {
-                        router.push('/entrar')
-                    }, 200)
-                } else {
-                    // server error on code send
-                    toast({
-                        variant: 'destructive',
-                        title: 'Erro',
-                        description: 'Erro na conexão com o servidor',
-                    })
-                }
+                // server error on code send
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Erro na conexão com o servidor',
+                })
                 setLoading(false)
             })
     }
 
     const onSubmit = async () => {
         axiosInstance
-            .post('user/auth/confirm_code', {
+            .post('user/auth/email_confirmation_code', {
                 email: email,
                 code: form.getValues().pin,
             })
@@ -114,11 +99,11 @@ const EmailCodeForm2 = () => {
                         description: 'Código verificado',
                     })
                     setAuthToken(response.data.token)
+                    sessionStorage.clear()
+                    setSessionStorage('signup-confirmedCode', 'true')
                     setTimeout(() => {
-                        sessionStorage.clear()
-                        setSessionStorage('signup-confirmedCode', 'true')
                         router.push(`/cadastrar_se/pagamento`)
-                    }, 200)
+                    }, 250)
                 } else {
                     setAuthToken(response.data.token)
                     toast({
@@ -136,7 +121,7 @@ const EmailCodeForm2 = () => {
                 })
                 setTimeout(() => {
                     router.push('/cadastrar_se')
-                }, 200)
+                }, 250)
             })
     }
 

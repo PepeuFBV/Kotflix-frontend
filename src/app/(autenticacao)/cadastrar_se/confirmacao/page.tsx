@@ -13,10 +13,10 @@ export default function Confirmacao() {
         toast({
             description: 'Indo ao seu dashboard...',
         })
+        sessionStorage.clear()
         setTimeout(() => {
-            sessionStorage.clear()
             router.push('/perfis')
-        }, 1000)
+        }, 350)
     }
 
     return (

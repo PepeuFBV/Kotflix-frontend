@@ -28,11 +28,6 @@ export default function UsersPage() {
     const [addProfile, setAddProfile] = useState(false)
 
     useEffect(() => {
-        // this effect is used to check if the user is logged in
-        const token = localStorage.getItem('token')
-        if (token) {
-            setAuthToken(token)
-        }
         axiosInstance
             .get('user/get_all_profiles', {})
             .then((response) => {

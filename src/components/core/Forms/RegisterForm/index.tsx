@@ -87,7 +87,7 @@ const RegisterForm = () => {
                 setTimeout(() => {
                     setSessionStorage('signup', values.email)
                     router.push('/cadastrar_se/codigo')
-                }, 200)
+                }, 250)
             })
             .catch((err) => {
                 if (err.response.status === 409) {
@@ -96,17 +96,10 @@ const RegisterForm = () => {
                         title: 'Erro',
                         description: 'Usuário com esse email já existe',
                     })
+                    setSessionStorage('user-exists', values.email)
                     setTimeout(() => {
-                        setSessionStorage('user-exists', values.email)
                         router.push('/entrar')
-                    }, 200)
-                } else if (err.response.status === 401) {
-                    // for debbuging purposes
-                    toast({
-                        variant: 'destructive',
-                        title: 'Erro',
-                        description: 'Usuário não autorizado',
-                    })
+                    }, 250)
                 } else {
                     toast({
                         variant: 'destructive',

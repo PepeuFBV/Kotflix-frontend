@@ -25,7 +25,6 @@ import { countries } from './countries'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { useState } from 'react'
-import registerPaymentMethod from '@/services/auth/register-payment'
 import PaymentSelector from '@/components/core/Forms/PaymentForm/PaymentSelector'
 import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
 
@@ -111,7 +110,7 @@ const PaymentForm = () => {
                 setTimeout(() => {
                     sessionStorage.clear()
                     router.push('/cadastrar_se/confirmacao')
-                }, 200)
+                }, 250)
             })
             .catch((error) => {
                 if (error.response.status === 404) {
@@ -120,17 +119,11 @@ const PaymentForm = () => {
                         title: 'Erro',
                         description: 'Erro ao salvar os dados de pagamento',
                     })
-                } else if (error.response.status === 401) {
-                    toast({
-                        variant: 'destructive',
-                        title: 'Erro',
-                        description: 'Acesso não autorizado',
-                    })
                 } else {
                     toast({
                         variant: 'destructive',
                         title: 'Erro',
-                        description: 'Erro na conexão com o servidor' + error,
+                        description: 'Erro na conexão com o servidor',
                     })
                 }
             })

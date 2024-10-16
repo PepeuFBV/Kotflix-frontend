@@ -111,13 +111,13 @@ const LoginForm = () => {
 
     // calls the api request to login
     async function onSubmit(values: z.infer<typeof schema>) {
+        setAuthToken(null) // clear the token to avoid conflicts
         axiosInstance
             .post('user/auth/login', {
                 email: values.email,
                 password: values.password,
             })
             .then((response) => {
-                setAuthToken(response.data.token)
                 toast({
                     title: 'Sucesso',
                     description: 'Login efetuado com sucesso',
@@ -131,24 +131,22 @@ const LoginForm = () => {
                 }
 
                 sessionStorage.clear()
-                setLocalStorage('token', response.data.token)
+                setAuthToken(response.data.token)
                 if (!response.data.claims.hasConfirmedEmail) {
                     toast({
                         description: 'Confirme seu email para continuar',
                     })
+                    setSessionStorage('signup', values.email)
                     setTimeout(() => {
-                        setSessionStorage('signup', values.email)
-                        setSessionStorage('signup-token', response.data.token)
                         router.push('/cadastrar_se/codigo')
                     }, 250)
                 } else if (!response.data.claims.hasConfirmedPayment) {
                     toast({
                         description: 'Confirme seu pagamento para continuar',
                     })
+                    setSessionStorage('signup', values.email)
+                    setSessionStorage('signup-confirmedCode', 'true')
                     setTimeout(() => {
-                        setSessionStorage('signup', values.email)
-                        setSessionStorage('signup-token', response.data.token)
-                        setSessionStorage('signup-confirmedCode', 'true')
                         router.push('/cadastrar_se/pagamento')
                     }, 250)
                 } else {
@@ -159,6 +157,7 @@ const LoginForm = () => {
             })
             .catch((error) => {
                 if (error.response.status === 401) {
+                    // either email not confirmed or payment not confirmed
                     toast({
                         variant: 'destructive',
                         title: 'Erro',

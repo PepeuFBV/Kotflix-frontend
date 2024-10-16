@@ -8,6 +8,7 @@ axiosInstance.defaults.headers.common['Content-Type'] = 'application/json'
 
 export const setAuthToken = (token: string | null) => {
     if (token) {
+        console.log('Auth token set to ', token)
         axiosInstance.defaults.headers.common['Authorization'] =
             `Bearer ${token}`
     } else {
