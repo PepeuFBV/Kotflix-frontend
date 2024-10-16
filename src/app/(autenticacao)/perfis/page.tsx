@@ -40,8 +40,8 @@ export default function UsersPage() {
                         title: 'Erro',
                         description: 'Sessão expirada',
                     })
-                    //router.push('/entrar')
                 }
+                //router.push('/entrar')
             })
     }, [])
 
@@ -153,7 +153,9 @@ export default function UsersPage() {
                                 <DialogTitle>Adicionar perfil</DialogTitle>
                             </DialogHeader>
                             <DialogDescription>
-                                <AddProfileForm />
+                                <div>
+                                    <AddProfileForm />
+                                </div>
                             </DialogDescription>
                         </DialogContent>
                     </Dialog>

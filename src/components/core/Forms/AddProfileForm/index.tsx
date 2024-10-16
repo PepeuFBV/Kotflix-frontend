@@ -18,19 +18,16 @@ import {
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { useRouter } from 'next/navigation'
-import { getSessionStorage } from '@/services/session-storage/session-data'
-import { Profile } from '@/types/profile'
-import createNewProfile from '@/services/push/create-new-profile'
+import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
+import { toast } from '@/components/ui/use-toast'
 
 const AddProfileForm = ({}) => {
     const router = useRouter()
 
     function closeModal() {
         // todo: fix this shit
-        router.push('/perfis')
+        //router.push('/perfis')
     }
-
-    const token = getSessionStorage('token')
 
     const schema = z.object({
         name: z
@@ -58,14 +55,32 @@ const AddProfileForm = ({}) => {
         if (values.age === 'Infantil') {
             ageB = 'true'
         }
-        const newProfile: Profile = {
-            name: values.name,
-            age: ageB,
-            image: '', // todo: add default image
-        }
-        await createNewProfile(token as string, newProfile)
-        closeModal() // also fix this shittier shit
-        window.location.reload() // mockup, todo: remove
+        const name = values.name
+        const image = ''
+        axiosInstance
+            .post('profiles/create', {
+                name,
+                image,
+                ageB,
+            })
+            .then(() => {
+                toast({
+                    title: 'Sucesso',
+                    description: 'Perfil criado com sucesso',
+                })
+                //closeModal() // fix
+                //window.location.reload() // mockup, todo: remove
+            })
+            .catch((error) => {
+                if (error.response.status === 401) {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Sessão expirada',
+                    })
+                }
+                //router.push('/entrar')
+            })
     }
 
     return (
