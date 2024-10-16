@@ -25,8 +25,7 @@ const AddProfileForm = ({}) => {
     const router = useRouter()
 
     function closeModal() {
-        // todo: fix this shit
-        //router.push('/perfis')
+        router.push('/perfis')
     }
 
     const schema = z.object({
@@ -68,8 +67,8 @@ const AddProfileForm = ({}) => {
                     title: 'Sucesso',
                     description: 'Perfil criado com sucesso',
                 })
-                //closeModal() // fix
-                //window.location.reload() // mockup, todo: remove
+                closeModal()
+                window.location.reload() // mockup, todo: remove
             })
             .catch((error) => {
                 if (error.response.status === 401) {

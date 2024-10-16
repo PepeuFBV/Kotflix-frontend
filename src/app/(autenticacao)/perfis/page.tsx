@@ -33,9 +33,6 @@ export default function UsersPage() {
         if (token) {
             setAuthToken(token)
         }
-    }, [])
-
-    useEffect(() => {
         axiosInstance
             .get('user/get_all_profiles', {})
             .then((response) => {
@@ -107,7 +104,7 @@ export default function UsersPage() {
                                 description: 'Sessão expirada',
                             })
                         }
-                        //router.push('/entrar')
+                        router.push('/entrar')
                     })
             })
             .catch((error) => {
