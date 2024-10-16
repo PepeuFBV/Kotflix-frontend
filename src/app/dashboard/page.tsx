@@ -3,6 +3,7 @@
 import {
     getSessionStorage,
     setSessionStorage,
+    removeFromSessionStorage,
 } from '@/services/session-storage/session-data'
 import { useRouter } from 'next/navigation'
 import MovieScroll from '@/components/core/MovieScroll'
@@ -12,50 +13,38 @@ import Showcase from '@/components/core/Showcase'
 import Header from '@/components/core/Header'
 import { toast } from '@/components/ui/use-toast'
 import { Series } from '@/types/series'
-import fetchMainContent from '@/services/fetch/fetch-main-content'
 import { Profile } from '@/types/profile'
-import fetchAllMovies from '@/services/fetch/fetch-all-movies'
 import SearchBar from '@/components/core/SearchBar'
 import axiosInstance from '@/services/axios/axios-instance'
 
 export default function Dashboard() {
     const router = useRouter()
 
-    const profile = getSessionStorage('profile-id') // will be an id
-
     const [mainContent, setMainContent] = useState<Movie | Series>()
     const [currentProfile, setCurrentProfile] = useState<Profile>()
     const [movies, setMovies] = useState<Movie[]>([])
 
+    let profile = getSessionStorage('profile-id')
+
     useEffect(() => {
+        if (!profile && !currentProfile) {
+            profile = getSessionStorage('profile-id') // will be an id
+            removeFromSessionStorage('profile-id')
+        }
         getMovies()
         getMainContent()
         getProfile(profile || null)
     }, [router])
 
-    useEffect(() => {
-        // after getting the profile, verify the user has all necessary data to access the dashboard
-        if (!profile || profile === '') {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Ocorreu um erro',
-            })
-            setTimeout(() => {
-                //router.push('/perfis') // todo: remove comment
-            }, 250)
-        }
-    }, [profile])
-
     async function getProfile(profileId: string | null) {
+        // todo: fix this
         if (!profileId) {
-            return
+            return // todo: handle this
         }
         const id = profileId
         axiosInstance
-            .get(`/profile/${profileId}`, {})
+            .get(`profile/${profileId}`, {})
             .then((response) => {
-                console.log(response.data)
                 //setCurrentProfile(response.data)
             })
             .catch((error) => {
@@ -66,11 +55,12 @@ export default function Dashboard() {
                         description: 'Sessão expirada',
                     })
                 }
-                //router.push('/entrar')
+                //router.push('/entrar') // todo: re-add
             })
     }
 
     async function getMovies() {
+        axiosInstance.
         // for now only receives movies
         const { movies }: { movies: Movie[] } = await fetchAllMovies()
         setMovies(movies)
