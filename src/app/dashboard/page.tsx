@@ -15,16 +15,17 @@ import { toast } from '@/components/ui/use-toast'
 import { Series } from '@/types/series'
 import { Profile } from '@/types/profile'
 import SearchBar from '@/components/core/SearchBar'
-import axiosInstance from '@/services/axios/axios-instance'
+import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
 
 const NUMBER_OF_MOVIES = 8
 
 export default function Dashboard() {
     const router = useRouter()
 
-    const [mainContent, setMainContent] = useState<Movie | Series>()
+    const [mainContent, setMainContent] = useState<Movie | Series>() // display movie
+    const [topMovies, setTopMovies] = useState<Movie[]>([])
+
     const [currentProfile, setCurrentProfile] = useState<Profile>()
-    const [movies, setMovies] = useState<Movie[]>([])
 
     let profile = getSessionStorage('profile-id')
 
@@ -32,13 +33,23 @@ export default function Dashboard() {
         if (!profile && !currentProfile) {
             profile = getSessionStorage('profile-id') // will be an id
             removeFromSessionStorage('profile-id')
+        } else {
+            //router.push('/entrar') // todo: re-add
         }
-        getMovies()
+
+        const token = getSessionStorage('token')
+        if (!token) {
+            //router.push('/entrar') // todo: re-add
+        } else {
+            setAuthToken(token)
+        }
+
+        //getTopMovies()
         getMainContent()
-        getProfile(profile || null)
+        setProfile(profile || null)
     }, [router])
 
-    async function getProfile(profileId: string | null) {
+    async function setProfile(profileId: string | null) {
         // todo: fix this
         if (!profileId) {
             return // todo: handle this
@@ -61,26 +72,41 @@ export default function Dashboard() {
             })
     }
 
-    async function getMovies() {
+    async function getTopMovies() {
         axiosInstance
             .get(`movies/topMovies/${NUMBER_OF_MOVIES}`, {})
             .then((response) => {
-                setMovies(response.data)
+                setTopMovies(response.data)
             })
-            .catch((error) => {})
-        // for now only receives movies
-        const { movies }: { movies: Movie[] } = await fetchAllMovies()
-        setMovies(movies)
+            .catch((error) => {
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Sessão expirada',
+                })
+                //router.push('/entrar') // todo: re-add
+            })
     }
 
     function onClickSettings() {
         router.push('/settings')
     }
 
+    // gets display movie
     async function getMainContent() {
-        // for now only receives movies
-        const { movie }: { movie: Movie } = await fetchMainContent()
-        setMainContent(movie)
+        axiosInstance
+            .get('movies/random', {})
+            .then((response) => {
+                setMainContent(response.data)
+            })
+            .catch((error) => {
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Sessão expirada',
+                })
+                //router.push('/entrar') // todo: re-add
+            })
     }
 
     const [search, setSearch] = useState<string>('')
@@ -111,8 +137,7 @@ export default function Dashboard() {
                     <Showcase content={mainContent} />
                 </div>
                 <div className="mt-16 flex h-full w-full flex-col space-y-32 pl-12">
-                    <MovieScroll title="Em alta" content={movies} />
-                    <MovieScroll title="Lançamentos" content={movies} />
+                    <MovieScroll title="Em alta" content={topMovies} />
                 </div>
             </div>
         </div>
