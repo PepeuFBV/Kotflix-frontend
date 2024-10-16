@@ -17,6 +17,8 @@ import { Profile } from '@/types/profile'
 import SearchBar from '@/components/core/SearchBar'
 import axiosInstance from '@/services/axios/axios-instance'
 
+const NUMBER_OF_MOVIES = 8
+
 export default function Dashboard() {
     const router = useRouter()
 
@@ -60,7 +62,12 @@ export default function Dashboard() {
     }
 
     async function getMovies() {
-        axiosInstance.
+        axiosInstance
+            .get(`movies/topMovies/${NUMBER_OF_MOVIES}`, {})
+            .then((response) => {
+                setMovies(response.data)
+            })
+            .catch((error) => {})
         // for now only receives movies
         const { movies }: { movies: Movie[] } = await fetchAllMovies()
         setMovies(movies)
