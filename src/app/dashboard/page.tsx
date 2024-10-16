@@ -14,14 +14,13 @@ import { toast } from '@/components/ui/use-toast'
 import { Series } from '@/types/series'
 import fetchMainContent from '@/services/fetch/fetch-main-content'
 import { Profile } from '@/types/profile'
-import fetchCurrentProfile from '@/services/fetch/fetch-current-profile'
 import fetchAllMovies from '@/services/fetch/fetch-all-movies'
 import SearchBar from '@/components/core/SearchBar'
+import axiosInstance from '@/services/axios/axios-instance'
 
 export default function Dashboard() {
     const router = useRouter()
 
-    const token = getSessionStorage('token')
     const profile = getSessionStorage('profile-id') // will be an id
 
     const [mainContent, setMainContent] = useState<Movie | Series>()
@@ -29,17 +28,14 @@ export default function Dashboard() {
     const [movies, setMovies] = useState<Movie[]>([])
 
     useEffect(() => {
-        // verify the user has all necessary data to access the dashboard
-        if (!token || token === '') {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Ocorreu um erro',
-            })
-            setTimeout(() => {
-                //router.push('/entrar') // todo: remove comment
-            }, 1000)
-        } else if (!profile || profile === '') {
+        getMovies()
+        getMainContent()
+        getProfile(profile || null)
+    }, [router])
+
+    useEffect(() => {
+        // after getting the profile, verify the user has all necessary data to access the dashboard
+        if (!profile || profile === '') {
             toast({
                 variant: 'destructive',
                 title: 'Erro',
@@ -47,43 +43,38 @@ export default function Dashboard() {
             })
             setTimeout(() => {
                 //router.push('/perfis') // todo: remove comment
-            }, 1000)
+            }, 250)
         }
-    }, [token, profile, router])
+    }, [profile])
 
-    async function getProfile(profileId: string) {
-        if (!token) return
-        try {
-            const { profile }: { profile: Profile } = await fetchCurrentProfile(
-                token,
-                profileId
-            )
-            return profile
-        } catch (error) {
-            console.error('Failed to fetch profile:', error) // todo: make a toast
+    async function getProfile(profileId: string | null) {
+        if (!profileId) {
+            return
         }
+        const id = profileId
+        axiosInstance
+            .get(`/profile/${profileId}`, {})
+            .then((response) => {
+                console.log(response.data)
+                //setCurrentProfile(response.data)
+            })
+            .catch((error) => {
+                if (error.response.status === 401) {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Sessão expirada',
+                    })
+                }
+                //router.push('/entrar')
+            })
     }
-
-    useEffect(() => {
-        const fetchProfile = async () => {
-            if (profile) {
-                const fetchedProfile = await getProfile(profile)
-                setCurrentProfile(fetchedProfile)
-            }
-        }
-        fetchProfile()
-    }, [profile, token])
 
     async function getMovies() {
         // for now only receives movies
         const { movies }: { movies: Movie[] } = await fetchAllMovies()
         setMovies(movies)
     }
-
-    useEffect(() => {
-        getMovies()
-        getMainContent()
-    }, [])
 
     function onClickSettings() {
         router.push('/settings')
