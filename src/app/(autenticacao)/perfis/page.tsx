@@ -17,7 +17,7 @@ import {
     DialogTrigger,
 } from '@/components/ui/dialog'
 import AddProfileForm from '@/components/core/Forms/AddProfileForm'
-import axiosInstance from '@/services/axios/axios-instance'
+import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
 
 export default function UsersPage() {
     const router = useRouter()
@@ -55,13 +55,29 @@ export default function UsersPage() {
                 router.push('/entrar')
             }, 250)
         } else {
-            setSessionStorage('profile-id', profile.id.toString())
-            toast({
-                description: `Perfil ${profile.name} selecionado`,
-            })
-            setTimeout(() => {
-                router.push('/dashboard')
-            }, 250)
+            setAuthToken(null)
+            const id = profile.id || -1
+            axiosInstance
+                .put(`profiles/login/${id}`, {})
+                .then(() => {
+                    toast({
+                        description: `Perfil ${profile.name} selecionado`,
+                    })
+                    setSessionStorage('profile-id', id.toString())
+                    setTimeout(() => {
+                        router.push('/dashboard')
+                    }, 250)
+                })
+                .catch((error) => {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Ocorreu um erro ao selecionar perfil',
+                    })
+                    setTimeout(() => {
+                        router.push('/entrar')
+                    }, 250)
+                })
         }
     }
 

@@ -132,7 +132,7 @@ const LoginForm = () => {
 
                 sessionStorage.clear()
                 setAuthToken(response.data.token)
-                setSessionStorage('token', values.email) // for page reloading, will be saved in local storage inside of profiles page
+                setSessionStorage('token', response.data.token) // for page reloading, will be saved in local storage inside of profiles page
                 if (!response.data.claims.hasConfirmedEmail) {
                     toast({
                         description: 'Confirme seu email para continuar',
