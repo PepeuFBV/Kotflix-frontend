@@ -17,8 +17,7 @@ import {
     DialogTrigger,
 } from '@/components/ui/dialog'
 import AddProfileForm from '@/components/core/Forms/AddProfileForm'
-import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
-import { setLocalStorage } from '@/services/local-storage/local-data'
+import axiosInstance from '@/services/axios/axios-instance'
 
 export default function UsersPage() {
     const router = useRouter()
@@ -125,7 +124,7 @@ export default function UsersPage() {
         <div className="flex min-h-screen w-full flex-col items-center justify-center">
             <div className="flex h-full w-full flex-wrap items-center justify-around px-24 pb-16 pt-32">
                 {profiles.map((profile: Profile, index: number) => (
-                    <div>
+                    <div key={profile.id}>
                         <motion.div
                             className="mx-4 flex cursor-pointer flex-col items-center justify-center space-y-2 py-4"
                             whileHover={{ scale: 1.05 }}
@@ -227,7 +226,9 @@ export default function UsersPage() {
                             </DialogHeader>
                             <DialogDescription>
                                 <div>
-                                    <AddProfileForm />
+                                    <AddProfileForm
+                                        setNewProfiles={setProfiles}
+                                    />
                                 </div>
                             </DialogDescription>
                         </DialogContent>

@@ -132,6 +132,7 @@ const LoginForm = () => {
 
                 sessionStorage.clear()
                 setAuthToken(response.data.token)
+                setSessionStorage('token', values.email) // for page reloading, will be saved in local storage inside of profiles page
                 if (!response.data.claims.hasConfirmedEmail) {
                     toast({
                         description: 'Confirme seu email para continuar',
@@ -156,6 +157,7 @@ const LoginForm = () => {
                 }
             })
             .catch((error) => {
+                console.log(error)
                 if (error.response.status === 401) {
                     // either email not confirmed or payment not confirmed
                     toast({
