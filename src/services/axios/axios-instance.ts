@@ -6,6 +6,18 @@ const axiosInstance = axios.create({
 
 axiosInstance.defaults.headers.common['Content-Type'] = 'application/json'
 
+// Request interceptor
+axiosInstance.interceptors.request.use((request) => {
+    console.log('Starting Request', request)
+    return request
+})
+
+// Response interceptor (optional)
+axiosInstance.interceptors.response.use((response) => {
+    console.log('Response:', response)
+    return response
+})
+
 export const setAuthToken = (token: string | null) => {
     if (token) {
         console.log('Auth token set to ', token)
