@@ -23,6 +23,7 @@ import { Cookie } from '@/services/cookies/cookie'
 import { useEffect, useState } from 'react'
 import { setSessionStorage } from '@/services/session-storage/session-data'
 import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
+import { setLocalStorage } from '@/services/local-storage/local-data'
 
 const schema = z.object({
     email: z
@@ -130,6 +131,7 @@ const LoginForm = () => {
                 }
 
                 sessionStorage.clear()
+                setLocalStorage('token', response.data.token)
                 if (!response.data.claims.hasConfirmedEmail) {
                     toast({
                         description: 'Confirme seu email para continuar',
@@ -150,7 +152,6 @@ const LoginForm = () => {
                         router.push('/cadastrar_se/pagamento')
                     }, 250)
                 } else {
-                    setSessionStorage('token', response.data.token)
                     setTimeout(() => {
                         router.push('/perfis')
                     }, 250)
