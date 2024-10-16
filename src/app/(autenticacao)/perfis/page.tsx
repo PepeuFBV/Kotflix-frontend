@@ -117,7 +117,7 @@ export default function UsersPage() {
                     })
             })
             .catch((error) => {
-                if (error.response.status === 401) {
+                if (error.status === 401) {
                     toast({
                         variant: 'destructive',
                         title: 'Erro',

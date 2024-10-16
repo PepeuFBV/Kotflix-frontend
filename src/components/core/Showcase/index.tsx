@@ -8,7 +8,6 @@ import { ProgressBar } from '@/components/ui/progress-bar'
 import { MdOutlinePlayCircleFilled } from 'react-icons/md'
 
 interface ShowcaseProps {
-    // todo: fix undefined type
     content: Movie | Series | undefined
 }
 const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
