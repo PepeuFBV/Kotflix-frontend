@@ -1,13 +1,27 @@
 import Image from 'next/image'
 import { Movie } from '@/types/movie'
 import { Season, Series } from '@/types/series'
-import { Rating } from '@mui/material'
+import { DialogTitle, Rating } from '@mui/material'
 import { AgeTag } from '@/components/ui/age-tag'
 import { Button } from '@/components/ui/button'
-import { ProgressBar } from '@/components/ui/progress-bar'
 import { MdOutlinePlayCircleFilled } from 'react-icons/md'
 import { setSessionStorage } from '@/services/session-storage/session-data'
 import { useRouter } from 'next/navigation'
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+} from '@/components/ui/tooltip'
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTrigger,
+} from '@/components/ui/dialog'
+import MovieCardHeader from '@/components/core/MovieCard/MovieCardHeader'
+import MovieCardContent from '@/components/core/MovieCard/MovieCardContent'
 
 interface ShowcaseProps {
     content: Movie | Series | undefined
@@ -89,9 +103,20 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                     <div className="flex w-full flex-col items-center space-y-6 md:basis-2/3 lg:basis-1/2">
                         <div className="flex items-center space-x-3">
                             <div className="flex flex-col items-center justify-center space-x-4 space-y-1">
-                                <span className="m-0 p-0 text-3xl">
-                                    {content.title}
-                                </span>
+                                <TooltipProvider>
+                                    <Tooltip>
+                                        <TooltipTrigger>
+                                            <span className="m-0 p-0 text-3xl">
+                                                {content.title}
+                                            </span>
+                                        </TooltipTrigger>
+                                        <TooltipContent>
+                                            <p className="text-md">
+                                                {content.alternativeTitle}
+                                            </p>
+                                        </TooltipContent>
+                                    </Tooltip>
+                                </TooltipProvider>
                                 <Rating
                                     name="read-only"
                                     value={content.score}
@@ -120,7 +145,7 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                                 </div>
                             )}
                         </div>
-                        <div className="mx-3 flex h-64 items-center justify-center md:mx-8">
+                        <div className="mx-3 flex h-44 items-center justify-center md:mx-8">
                             <p
                                 style={{
                                     overflow: 'hidden',
@@ -133,7 +158,7 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                                 {content.description}
                             </p>
                         </div>
-                        <div className="flex gap-4">
+                        <div className="flex items-center gap-4">
                             <Button
                                 variant="default"
                                 size="lg"
@@ -159,7 +184,25 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                                     </div>
                                 </div>
                             </Button>
-                            {/* <InfoCard content={content} /> */}
+                            <Dialog>
+                                <DialogTrigger>
+                                    <Button variant="secondary" size="default">
+                                        Informações
+                                    </Button>
+                                </DialogTrigger>
+                                <DialogContent>
+                                    <DialogHeader>
+                                        <DialogTitle>
+                                            <MovieCardHeader
+                                                content={content}
+                                            />
+                                        </DialogTitle>
+                                    </DialogHeader>
+                                    <DialogDescription>
+                                        <MovieCardContent content={content} />
+                                    </DialogDescription>
+                                </DialogContent>
+                            </Dialog>
                         </div>
                     </div>
                 </div>
