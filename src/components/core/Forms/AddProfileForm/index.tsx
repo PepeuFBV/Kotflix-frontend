@@ -21,6 +21,17 @@ import { useRouter } from 'next/navigation'
 import axiosInstance from '@/services/axios/axios-instance'
 import { toast } from '@/components/ui/use-toast'
 import { Profile } from '@/types/profile'
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from '@/components/ui/popover'
+import {
+    getProfilePic,
+    getAllPics,
+} from '@/services/profile-pic/get-profile-pic'
+import Image from 'next/image'
+import React from 'react'
 
 interface AddProfileFormProps {
     setNewProfiles: (profiles: Profile[]) => void // useState function
@@ -55,7 +66,8 @@ const AddProfileForm: React.FC<AddProfileFormProps> = ({ setNewProfiles }) => {
             ageB = 'true'
         }
         const name = values.name
-        const image = ''
+        const image = imageId
+        console.log(image)
         axiosInstance
             .post('profiles/create', {
                 name,
@@ -85,7 +97,7 @@ const AddProfileForm: React.FC<AddProfileFormProps> = ({ setNewProfiles }) => {
                     })
             })
             .catch((error) => {
-                if (error.response.status === 401) {
+                if (error.status === 401) {
                     toast({
                         variant: 'destructive',
                         title: 'Erro',
@@ -96,6 +108,16 @@ const AddProfileForm: React.FC<AddProfileFormProps> = ({ setNewProfiles }) => {
             })
     }
 
+    const [imageId, setImageId] = React.useState<number | undefined>(undefined)
+
+    const [isOpen, setIsOpen] = React.useState(false) // for popover
+
+    const handleOpen = () => setIsOpen(true)
+    const handleClose = (index: number) => {
+        setIsOpen(false)
+        setImageId(index)
+    }
+
     return (
         <div>
             <Form {...form}>
@@ -104,6 +126,54 @@ const AddProfileForm: React.FC<AddProfileFormProps> = ({ setNewProfiles }) => {
                     onSubmit={form.handleSubmit(onSubmit)}
                     id="add-profile-form"
                 >
+                    <Popover open={isOpen}>
+                        <PopoverTrigger>
+                            <div
+                                className="flex space-x-1"
+                                onClick={handleOpen}
+                            >
+                                <Button variant="secondary">
+                                    Escolha uma imagem
+                                </Button>
+                                {imageId !== undefined ? (
+                                    <Image
+                                        src={getProfilePic(imageId)}
+                                        alt={imageId.toString()}
+                                        width={40}
+                                        height={30}
+                                        className="rounded-md"
+                                    />
+                                ) : (
+                                    <Image
+                                        src="/default-user.png"
+                                        alt="0"
+                                        width={40}
+                                        height={30}
+                                        className="rounded-md"
+                                    />
+                                )}
+                            </div>
+                        </PopoverTrigger>
+                        <PopoverContent>
+                            <div className="flex flex-wrap gap-2">
+                                {getAllPics().map((pic, index) => (
+                                    <Image
+                                        key={index}
+                                        src={pic}
+                                        alt={index.toString()}
+                                        loading="eager"
+                                        quality={100}
+                                        width={30}
+                                        height={30}
+                                        className="cursor-pointer rounded-md"
+                                        onClick={() => {
+                                            handleClose(index + 1)
+                                        }}
+                                    />
+                                ))}
+                            </div>
+                        </PopoverContent>
+                    </Popover>
                     <FormField
                         control={form.control}
                         name="name"

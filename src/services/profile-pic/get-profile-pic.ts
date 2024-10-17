@@ -12,9 +12,23 @@ const profilePics = [
     '/profiles/11.jpg',
 ]
 
-export default function getProfilePic(option: number | undefined): string {
-    if (option === undefined || option < 1 || option > profilePics.length) {
-        return '/default-user.png'
+function getProfilePic(option: number | string | undefined): string {
+    if (typeof option === 'string') {
+        const index = parseInt(option, 10) - 1
+        if (!isNaN(index) && index >= 0 && index < profilePics.length) {
+            return profilePics[index]
+        }
+    } else if (typeof option === 'number') {
+        if (option >= 1 && option <= profilePics.length) {
+            return profilePics[option - 1]
+        }
     }
-    return profilePics[option - 1]
+    console.log('Option is outside the valid range (1-11):', option)
+    return '/default-user.png'
 }
+
+function getAllPics(): string[] {
+    return profilePics
+}
+
+export { getProfilePic, getAllPics }

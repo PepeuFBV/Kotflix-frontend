@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/dialog'
 import AddProfileForm from '@/components/core/Forms/AddProfileForm'
 import axiosInstance from '@/services/axios/axios-instance'
+import { getProfilePic } from '@/services/profile-pic/get-profile-pic'
 
 export default function UsersPage() {
     const router = useRouter()
@@ -145,45 +146,24 @@ export default function UsersPage() {
                             transition={{ duration: 0.5 }}
                             onClick={() => onProfileClick(profile)}
                         >
-                            {profile.image ? (
-                                <motion.div
-                                    className="h-full w-full"
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    transition={{
-                                        duration: 0.4,
-                                    }}
-                                >
-                                    <Image
-                                        src={profile.image}
-                                        alt={profile.name}
-                                        width={165}
-                                        height={165}
-                                        quality={100}
-                                        loading="lazy"
-                                        style={{ borderRadius: '50%' }}
-                                    />
-                                </motion.div>
-                            ) : (
-                                <motion.div
-                                    className="h-full w-full"
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    transition={{
-                                        duration: 0.4,
-                                    }}
-                                >
-                                    <Image
-                                        src={'/default-user.png'}
-                                        alt={profile.name}
-                                        width={165}
-                                        height={165}
-                                        quality={100}
-                                        loading="lazy"
-                                        style={{ borderRadius: '12%' }}
-                                    />
-                                </motion.div>
-                            )}
+                            <motion.div
+                                className="h-full w-full"
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{
+                                    duration: 0.4,
+                                }}
+                            >
+                                <Image
+                                    src={getProfilePic(profile.image)}
+                                    alt={profile.name}
+                                    width={165}
+                                    height={165}
+                                    quality={100}
+                                    loading="lazy"
+                                    className="rounded-xl"
+                                />
+                            </motion.div>
                             <motion.h1
                                 className="text-2xl font-bold"
                                 initial={{ opacity: 0, y: -20 }}
