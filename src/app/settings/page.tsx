@@ -9,62 +9,48 @@ import PaymentFormS from '@/components/core/Forms/PaymentFormS'
 import ProfilesForm from '@/components/core/Forms/ProfilesForm'
 import Logo from '@/components/core/Logo'
 import { useEffect, useState } from 'react'
-import { Account } from '@/types/account'
-import fetchAccountSettings from '@/services/fetch/fetch-account-settings'
-import { getSessionStorage } from '@/services/session-storage/session-data'
 import { Profile } from '@/types/profile'
 import { toast } from '@/components/ui/use-toast'
+import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
 
 export default function Settings() {
     const router = useRouter()
 
-    const token = getSessionStorage('token')
-    const profileId = getSessionStorage('profile-id')
+    const [profile, setProfile] = useState<Profile>()
 
     useEffect(() => {
-        if (!token || token === '') {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Ocorreu um erro',
-            })
-            // setTimeout(() => {
-            //     router.push('/entrar')
-            // }, 1000)
-        } else if (!profileId || profileId === '') {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Ocorreu um erro',
-            })
-            // setTimeout(() => {
-            //     router.push('/perfis')
-            // }, 1000)
-        }
-    }, [token, profileId, router])
+        getAccount()
+    }, [])
 
-    const [account, setAccount] = useState<Account>()
-
-    async function fetchAccount() {
-        if (!token) return
-        try {
-            const { account }: { account: Account } =
-                await fetchAccountSettings(token, Number(profileId))
-            return account
-        } catch (error) {
-            console.error('Failed to fetch account:', error)
-        }
+    function getAccount() {
+        axiosInstance
+            .get('profiles/logged', {})
+            .then((response) => {
+                setProfile(response.data)
+            })
+            .catch((error) => {
+                if (error.status === 401) {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Sessão expirada',
+                    })
+                    // router.push('/entrar')
+                } else {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Erro ao buscar perfil',
+                    })
+                }
+            })
     }
 
-    useEffect(() => {
-        const fetchAccountData = async () => {
-            if (profileId) {
-                const fetchedAccount = await fetchAccount()
-                setAccount(fetchedAccount)
-            }
-        }
-        fetchAccountData()
-    }, [profileId, token])
+    const [payment, setPayment] = useState<string>()
+
+    function goToChangePassword() {
+        router.push('/esqueci_senha')
+    }
 
     function goToDashboard() {
         router.push('/dashboard')
@@ -89,17 +75,17 @@ export default function Settings() {
                         quality={100}
                         loading="lazy"
                     />
-                    <NameForm currentName={account?.profile.name} />
+                    <NameForm currentName="heelo" />
                 </div>
                 <div className="flex h-full w-full flex-col space-y-24">
-                    <AgeForm />
+                    <AgeForm age={profile?.age} />
                     <PaymentFormS />
                     <div className="flex w-full flex-col space-y-2 px-5 text-left">
                         <p className="text-lg">Configurações de senha:</p>
                         <div className="flex items-center justify-center">
                             <Button
                                 size="lg"
-                                onClick={() => console.log('Alterar')} // route to change password page
+                                onClick={() => goToChangePassword()} // route to change password page
                                 variant="default"
                                 className="text-base"
                             >

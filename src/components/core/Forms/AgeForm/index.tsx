@@ -17,17 +17,22 @@ import {
 } from '@/components/ui/select'
 import { Button } from '@/components/ui/button'
 
-const AgeForm = () => {
+interface AgeFormProps {
+    age: string | undefined
+}
+const AgeForm: React.FC<AgeFormProps> = ({ age }) => {
     const schema = z.object({
         age: z.string({
             required_error: 'Por favor escolha uma categoria de idade',
         }),
     })
 
+    const initialAge = age === 'True' ? 'Não Infantil' : 'Infantil' // if false then não infantil else infantil
+
     const form = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         defaultValues: {
-            age: '',
+            age: initialAge || '',
         },
     })
 
