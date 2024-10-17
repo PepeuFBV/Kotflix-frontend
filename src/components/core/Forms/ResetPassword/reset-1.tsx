@@ -4,7 +4,6 @@ import { useRouter } from 'next/navigation'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
-import createCode from '@/services/auth/create-code'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
@@ -17,10 +16,10 @@ import {
     FormDescription,
 } from '@/components/ui/form'
 import { toast } from '@/components/ui/use-toast'
-import userExists from '@/services/auth/user-exists'
 import { motion } from 'framer-motion'
 import { useState } from 'react'
 import { Spinner } from '@/components/ui/spinner'
+import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
 
 const schema = z.object({
     email: z
@@ -28,6 +27,7 @@ const schema = z.object({
         .email({ message: 'Email inválido' }),
 })
 
+// esqueci-senha page
 export default function ResetPassword1() {
     const router = useRouter()
 
@@ -42,41 +42,31 @@ export default function ResetPassword1() {
 
     const onSubmit = async (values: z.infer<typeof schema>) => {
         setLoading(true)
-        try {
-            const responseEmailExists = await userExists(values.email)
-            if (responseEmailExists === 200) {
-                // user exists in the system
-
-                const response = await createCode(values.email) // creates code in backend by sending email
-                if (!response) {
-                    toast({
-                        variant: 'destructive',
-                        title: 'Erro',
-                        description: 'Erro na conexão com o servidor',
-                    })
-                } else {
+        setAuthToken(null) // todo: check need
+        axiosInstance
+            .post('user/auth/send_recovery_code', { email: values.email })
+            .then((response) => {
+                if (response.status === 200) {
                     toast({
                         title: 'Sucesso',
-                        description: 'Email enviado com sucesso',
+                        description: 'O código foi enviado para o seu email',
                     })
+                    sessionStorage.setItem('recovery-email', values.email)
                     setTimeout(() => {
-                        sessionStorage.setItem('recovery-email', values.email)
                         router.push(`/esqueci_senha/codigo`)
-                    }, 1000)
+                    }, 250)
                 }
-            } else {
-                toast({
-                    title: 'Erro',
-                    description: 'Email inválido',
-                })
-            }
-        } catch (error) {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Erro na conexão com o servidor',
+                setAuthToken(response.data.token)
+                setLoading(false)
             })
-        }
+            .catch((error) => {
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Erro na conexão com o servidor',
+                })
+                setLoading(false)
+            })
         setLoading(false)
     }
 

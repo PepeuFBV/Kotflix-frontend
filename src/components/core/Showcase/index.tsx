@@ -1,30 +1,52 @@
 import Image from 'next/image'
 import { Movie } from '@/types/movie'
-import { Series } from '@/types/series'
+import { Season, Series } from '@/types/series'
 import { Rating } from '@mui/material'
 import { AgeTag } from '@/components/ui/age-tag'
 import { Button } from '@/components/ui/button'
 import { ProgressBar } from '@/components/ui/progress-bar'
 import { MdOutlinePlayCircleFilled } from 'react-icons/md'
+import { setSessionStorage } from '@/services/session-storage/session-data'
+import { useRouter } from 'next/navigation'
 
 interface ShowcaseProps {
-    // todo: fix undefined type
     content: Movie | Series | undefined
 }
 const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
+    const router = useRouter()
+
     const isSeries = (content: Movie | Series): content is Series => {
         return (content as Series).seasons !== undefined
     }
 
-    function calculateNumSeasons(seasons: number) {
-        if (seasons === 1) {
-            return `${seasons} temporada`
+    function calculateNumSeasons(seasons: Season[] | undefined): string {
+        if (!seasons) {
+            return ''
+        }
+        const num = seasons.length
+        if (num === 1) {
+            return `${num} temporada`
         } else {
-            return `${seasons} temporadas`
+            return `${num} temporadas`
         }
     }
 
+    function generateImage(imagePath: string | undefined): string {
+        // https://image.tmdb.org/t/p/[size]/[poster_path]
+        const size = 'original'
+        const baseUrl = 'https://image.tmdb.org/t/p/'
+        return `${baseUrl}${size}${imagePath}`
+    }
+
+    function triggerPlay(content: Movie | Series) {
+        if (content.videoUrl) {
+            setSessionStorage('videoId', content.videoUrl.toString())
+        }
+        router.push('/play')
+    }
+
     if (!content) {
+        // content fetch error
         return (
             <div className="flex h-full w-full">
                 <div className="absolute -z-10 flex h-[78vh] min-w-full object-cover">
@@ -50,7 +72,8 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                 <div className="absolute -z-10 flex h-[78vh] min-w-full object-cover">
                     <div className="relative h-[70vh] w-full lg:h-full">
                         <Image
-                            src={'/entrypage.png'} // todo: add this back (content.poster_path ?? '/entrypage.png')
+                            loader={({ src }) => src}
+                            src={generateImage(content.posterUrl)}
                             alt={content.title ?? 'Filme'}
                             fill={true}
                             className="absolute -z-20 w-full object-cover"
@@ -65,16 +88,22 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                 <div className="mx-16 mb-20 mt-28 flex h-full w-full flex-row md:mx-20">
                     <div className="flex w-full flex-col items-center space-y-6 md:basis-2/3 lg:basis-1/2">
                         <div className="flex items-center space-x-3">
-                            <div className="flex flex-col items-center space-x-4 space-y-1 lg:flex-row lg:space-y-0">
-                                <h2 className="text-3xl">{content.title}</h2>
-                                <Rating name="read-only" value={3} readOnly />
+                            <div className="flex flex-col items-center justify-center space-x-4 space-y-1">
+                                <span className="m-0 p-0 text-3xl">
+                                    {content.title}
+                                </span>
+                                <Rating
+                                    name="read-only"
+                                    value={content.score}
+                                    readOnly
+                                />
                             </div>
                             <div className="w-px self-stretch bg-gradient-to-tr from-transparent via-neutral-500 opacity-20 dark:opacity-100"></div>
                             <div className="flex flex-col items-center space-y-1 lg:flex-row lg:space-x-4 lg:space-y-0">
-                                <AgeTag age={18} plus={true} />
-                                {content.release_date && (
+                                <AgeTag age={content.rating} />
+                                {content.releaseDate && (
                                     <p className="text-md">
-                                        {content.release_date.substring(0, 4)}
+                                        {content.releaseDate.substring(6, 10)}
                                     </p>
                                 )}
                             </div>
@@ -101,7 +130,7 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                                 }}
                                 className="text-md text-balance text-center"
                             >
-                                {content.overview}
+                                {content.description}
                             </p>
                         </div>
                         <div className="flex gap-4">
@@ -109,6 +138,7 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                                 variant="default"
                                 size="lg"
                                 className="text-md h-14 py-4"
+                                onClick={() => triggerPlay(content)}
                             >
                                 <div className="flex flex-col">
                                     <div className="flex flex-col space-y-0">

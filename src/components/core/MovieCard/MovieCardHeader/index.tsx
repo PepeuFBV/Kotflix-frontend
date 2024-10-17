@@ -1,5 +1,5 @@
 import { Movie } from '@/types/movie'
-import { Series } from '@/types/series'
+import { Season, Series } from '@/types/series'
 import { AgeTag } from '@/components/ui/age-tag'
 import { Rating } from '@mui/material'
 
@@ -17,11 +17,15 @@ const MovieCardHeader: React.FC<MovieCardHeaderProps> = ({
         return (content as Series).seasons !== undefined
     }
 
-    function calculateNumSeasons(seasons: number) {
-        if (seasons === 1) {
-            return `${seasons} temporada`
+    function calculateNumSeasons(seasons: Season[] | undefined): string {
+        if (!seasons) {
+            return ''
+        }
+        const num = seasons.length
+        if (num === 1) {
+            return `${num} temporada`
         } else {
-            return `${seasons} temporadas`
+            return `${num} temporadas`
         }
     }
 
@@ -31,7 +35,7 @@ const MovieCardHeader: React.FC<MovieCardHeaderProps> = ({
                 <h3 className="text-xl">{content.title}</h3>
                 <div className="w-px self-stretch bg-gradient-to-tr from-transparent via-neutral-500 opacity-20 dark:opacity-100"></div>
                 <div className="flex items-center space-x-2">
-                    <AgeTag age={18} plus={true} />
+                    <AgeTag age={content.rating} />
                     <p className="text-sm">2024</p>
                 </div>
                 {isSeries(content) && (

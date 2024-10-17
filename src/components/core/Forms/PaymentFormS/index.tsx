@@ -11,8 +11,17 @@ import {
 } from '@/components/ui/select'
 import { MdOutlineSettings } from 'react-icons/md'
 import { Button } from '@/components/ui/button'
+import { useEffect, useState } from 'react'
+import { toast } from '@/components/ui/use-toast'
+import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
 
 const PaymentForm = () => {
+    const [payment, setPayment] = useState<string>()
+
+    useEffect(() => {
+        getPayment()
+    }, [])
+
     const schema = z.object({
         payment: z.string({
             required_error: 'Por favor escolha uma forma de pagamento',
@@ -22,12 +31,57 @@ const PaymentForm = () => {
     const form = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         defaultValues: {
-            payment: '',
+            payment: payment || '',
         },
     })
 
     function onSubmit(data: z.infer<typeof schema>) {
-        console.log(data)
+        axiosInstance
+            .get('user/auth/send_payment', {})
+            .then((response) => {
+                setAuthToken(response.data.token)
+                setPayment(response.data)
+            })
+            .catch((error) => {
+                if (error.status === 401) {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Sessão expirada',
+                    })
+                    // router.push('/entrar')
+                } else {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Erro ao buscar perfil',
+                    })
+                }
+            })
+    }
+
+    function getPayment() {
+        axiosInstance
+            .get('user/get_payment', {})
+            .then((response) => {
+                setPayment(response.data)
+            })
+            .catch((error) => {
+                if (error.status === 401) {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Sessão expirada',
+                    })
+                    // router.push('/entrar')
+                } else {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Erro ao buscar perfil',
+                    })
+                }
+            })
     }
 
     return (
@@ -42,13 +96,15 @@ const PaymentForm = () => {
                     <Select {...form}>
                         <SelectTrigger>
                             <SelectValue>
-                                {form.getValues('payment') ||
-                                    'Selecione a forma de pagamento'}
+                                {form.getValues('payment') || payment}
                             </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="Cartão de crédito">
-                                Cartão de crédito
+                            <SelectItem value="Cartão de Crédito">
+                                Cartão de Crédito
+                            </SelectItem>
+                            <SelectItem value="Cartão de Débito">
+                                Cartão de Débito
                             </SelectItem>
                             <SelectItem value="Boleto">Boleto</SelectItem>
                         </SelectContent>
@@ -63,7 +119,7 @@ const PaymentForm = () => {
                             Cancelar plano
                         </Button>
                         <span className="my-1 text-sm">
-                            Próxima cobrança: xx/xx
+                            Próxima cobrança: 18/11
                         </span>
                         <Button
                             className="my-1 flex items-center justify-center space-x-1"

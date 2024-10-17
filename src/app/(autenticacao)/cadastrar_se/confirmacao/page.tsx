@@ -2,59 +2,21 @@
 
 import { Button } from '@/components/ui/button'
 import { useRouter } from 'next/navigation'
-import login from '@/services/auth/login'
 import { toast } from '@/components/ui/use-toast'
 import { Steps } from '@/components/ui/steps'
 import { motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
 
 export default function Confirmacao() {
     const router = useRouter()
 
-    const [token, setToken] = useState<string>('')
-
-    useEffect(() => {
-        let token = sessionStorage.getItem('token')
-        if (token) {
-            setToken(token)
-        } else {
-            token = localStorage.getItem('signup-token')
-            if (token) {
-                setToken(token)
-            }
-        }
-    }, [])
-
     const onClick = async () => {
-        if (!token) {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Ocorreu um erro',
-            })
-            setTimeout(() => {
-                router.push('/login')
-            }, 1000)
-        }
-        try {
-            toast({
-                description: 'Indo ao seu dashboard...',
-            })
-            setTimeout(() => {
-                sessionStorage.clear()
-                sessionStorage.setItem('token', token)
-                router.push('/perfis')
-            }, 1000)
-        } catch (error) {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Erro na conexão com o servidor',
-            })
-            setTimeout(() => {
-                router.push('/login')
-            }, 1000)
-        }
+        toast({
+            description: 'Indo ao seu dashboard...',
+        })
+        sessionStorage.clear()
+        setTimeout(() => {
+            router.push('/perfis')
+        }, 350)
     }
 
     return (

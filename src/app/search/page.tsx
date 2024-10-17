@@ -7,7 +7,6 @@ import {
     removeFromSessionStorage,
 } from '@/services/session-storage/session-data'
 import { Movie } from '@/types/movie'
-import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import {
     Dialog,
@@ -20,33 +19,12 @@ import {
 import MovieCard from '@/components/core/MovieCard'
 import MovieCardHeader from '@/components/core/MovieCard/MovieCardHeader'
 import MovieCardContent from '@/components/core/MovieCard/MovieCardContent'
+import axiosInstance from '@/services/axios/axios-instance'
 
 export default function Search() {
-    const router = useRouter()
-
     const [movies, setMovies] = useState<Movie[]>([])
     const [search, setSearch] = useState<string>('')
     const [gotSearch, setGotSearch] = useState<boolean>(false)
-    const [selectedMovie, setSelectedMovie] = useState<any>(null) // Estado para armazenar detalhes do filme selecionado
-
-    const token = getSessionStorage('token')
-    const profile = getSessionStorage('profile-id')
-
-    useEffect(() => {
-        if (!token || token === '') {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Ocorreu um erro ao entrar na conta',
-            })
-        } else if (!profile || profile === '') {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Ocorreu um erro ao entrar no perfil',
-            })
-        }
-    }, [token, profile, router])
 
     useEffect(() => {
         if (!gotSearch) {
@@ -61,29 +39,35 @@ export default function Search() {
 
     // all movies fetch, gets from database then from api
     const handleSearch = async () => {
-        if (search.trim() !== '') {
-            try {
-                //const movies = await fetchMovies(search)
-
-                if (movies) {
-                    setMovies(movies)
-                }
-            } catch (error) {
-                toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: 'Erro ao buscar os filmes',
+        if (search.trim() !== '' && search.length >= 3) {
+            // garantees that the search is not empty and is more than 3 characters long
+            axiosInstance
+                .get(`/media/search/${search}`)
+                .then((response) => {
+                    setMovies(response.data)
                 })
-            }
+                .catch((error) => {
+                    if (error.status === 404) {
+                        toast({
+                            variant: 'destructive',
+                            title: 'Erro',
+                            description: 'Nenhum filme encontrado',
+                        })
+                    } else {
+                        toast({
+                            variant: 'destructive',
+                            title: 'Erro',
+                            description: 'Sessão expirada',
+                        })
+                    }
+                })
+        } else {
+            toast({
+                variant: 'destructive',
+                title: 'Erro',
+                description: 'Digite pelo menos 3 caracteres',
+            })
         }
-    }
-
-    // movie click to see details
-    const handleMovieClick = async (movieId: number) => {
-        // const movieDetails = await fetchMovie(movieId)
-        // if (movieDetails) {
-        //     setSelectedMovie(movieDetails) // Armazena os detalhes do filme selecionado
-        // }
     }
 
     return (
@@ -96,14 +80,8 @@ export default function Search() {
             />
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7">
                 {movies.map((movie) => (
-                    <Dialog
-                        key={movie.id}
-                        open={!!selectedMovie}
-                        onOpenChange={() => setSelectedMovie(null)}
-                    >
-                        <DialogTrigger
-                            onClick={() => handleMovieClick(movie.id)}
-                        >
+                    <Dialog key={movie.id}>
+                        <DialogTrigger>
                             <MovieCard
                                 movie={movie}
                                 className="text-md cursor-pointer"
@@ -112,17 +90,11 @@ export default function Search() {
                         <DialogContent>
                             <DialogHeader>
                                 <DialogTitle>
-                                    <MovieCardHeader
-                                        content={selectedMovie || movie}
-                                    />
+                                    <MovieCardHeader content={movie} />
                                 </DialogTitle>
                             </DialogHeader>
                             <DialogDescription>
-                                {selectedMovie ? (
-                                    <MovieCardContent content={selectedMovie} />
-                                ) : (
-                                    <MovieCardContent content={movie} />
-                                )}
+                                <MovieCardContent content={movie} />
                             </DialogDescription>
                         </DialogContent>
                     </Dialog>

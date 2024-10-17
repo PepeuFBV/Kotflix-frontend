@@ -12,87 +12,118 @@ import Showcase from '@/components/core/Showcase'
 import Header from '@/components/core/Header'
 import { toast } from '@/components/ui/use-toast'
 import { Series } from '@/types/series'
-import fetchMainContent from '@/services/fetch/fetch-main-content'
 import { Profile } from '@/types/profile'
-import fetchCurrentProfile from '@/services/fetch/fetch-current-profile'
-import fetchAllMovies from '@/services/fetch/fetch-all-movies'
 import SearchBar from '@/components/core/SearchBar'
+import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
+import MovieScrollGenre from '@/components/core/MovieScroll/MovieScrollGenre'
+
+const NUMBER_OF_MOVIES = 50
+const RANDOM_OFFSET = /* Math.floor(Math.random() * 1001)*/ 0
+
+const GENRES = [
+    'Comedy',
+    'Short',
+    'Action',
+    'Adventure',
+    'Crime',
+    'Animation',
+    'Family',
+    'Drama',
+    'War',
+    'History',
+    'Western',
+    'Romance',
+    'Horror',
+    'Mystery',
+    'Thriller',
+    'Fantasy',
+    'Sci-Fi',
+    'Documentary',
+    'Sport',
+    'Music',
+    'Musical',
+    'Biography',
+    'Film-Noir',
+    'Adult',
+    'News',
+]
 
 export default function Dashboard() {
     const router = useRouter()
 
-    const token = getSessionStorage('token')
-    const profile = getSessionStorage('profile-id') // will be an id
+    const [mainContent, setMainContent] = useState<Movie | Series>() // display movie
+    const [topMovies, setTopMovies] = useState<Movie[]>([])
 
-    const [mainContent, setMainContent] = useState<Movie | Series>()
     const [currentProfile, setCurrentProfile] = useState<Profile>()
-    const [movies, setMovies] = useState<Movie[]>([])
 
     useEffect(() => {
-        // verify the user has all necessary data to access the dashboard
-        if (!token || token === '') {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Ocorreu um erro',
-            })
-            setTimeout(() => {
-                //router.push('/entrar') // todo: remove comment
-            }, 1000)
-        } else if (!profile || profile === '') {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Ocorreu um erro',
-            })
-            setTimeout(() => {
-                //router.push('/perfis') // todo: remove comment
-            }, 1000)
+        // getting token (used in settings page) and setting movies in page load
+        const token = getSessionStorage('token')
+        if (!token) {
+            //router.push('/entrar') // todo: re-add
+        } else {
+            setAuthToken(token)
         }
-    }, [token, profile, router])
 
-    async function getProfile(profileId: string) {
-        if (!token) return
-        try {
-            const { profile }: { profile: Profile } = await fetchCurrentProfile(
-                token,
-                profileId
-            )
-            return profile
-        } catch (error) {
-            console.error('Failed to fetch profile:', error) // todo: make a toast
-        }
-    }
-
-    useEffect(() => {
-        const fetchProfile = async () => {
-            if (profile) {
-                const fetchedProfile = await getProfile(profile)
-                setCurrentProfile(fetchedProfile)
-            }
-        }
-        fetchProfile()
-    }, [profile, token])
-
-    async function getMovies() {
-        // for now only receives movies
-        const { movies }: { movies: Movie[] } = await fetchAllMovies()
-        setMovies(movies)
-    }
-
-    useEffect(() => {
-        getMovies()
+        getTopMovies()
         getMainContent()
-    }, [])
+        setProfile()
+    }, [router])
+
+    async function setProfile() {
+        axiosInstance
+            .get('profiles/logged', {})
+            .then((response) => {
+                setCurrentProfile(response.data)
+            })
+            .catch((error) => {
+                if (error.response.status === 401) {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Sessão expirada',
+                    })
+                }
+                //router.push('/entrar') // todo: re-add
+            })
+    }
+
+    async function getTopMovies() {
+        axiosInstance
+            .get(`movies/topMovies/${NUMBER_OF_MOVIES}`, {})
+            .then((response) => {
+                console.log(response.data)
+                setTopMovies(response.data)
+            })
+            .catch((error) => {
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Sessão expirada',
+                })
+                // router.push('/entrar') // re-add
+            })
+    }
 
     function onClickSettings() {
         router.push('/settings')
     }
 
+    // gets display movie
     async function getMainContent() {
-        // for now only receives movies
-        const { movie }: { movie: Movie } = await fetchMainContent()
-        setMainContent(movie)
+        axiosInstance
+            .get('movies/random', {})
+            .then((response) => {
+                setMainContent(response.data)
+            })
+            .catch((error) => {
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Sessão expirada',
+                })
+                router.push('/entrar') // todo: re-add
+            })
     }
 
     const [search, setSearch] = useState<string>('')
@@ -123,8 +154,16 @@ export default function Dashboard() {
                     <Showcase content={mainContent} />
                 </div>
                 <div className="mt-16 flex h-full w-full flex-col space-y-32 pl-12">
-                    <MovieScroll title="Em alta" content={movies} />
-                    <MovieScroll title="Lançamentos" content={movies} />
+                    <MovieScroll title="Em alta" content={topMovies} />
+                    {GENRES.map((genre) => (
+                        <MovieScrollGenre
+                            key={genre}
+                            title={genre}
+                            genre={genre}
+                            num={NUMBER_OF_MOVIES}
+                            offset={RANDOM_OFFSET}
+                        />
+                    ))}
                 </div>
             </div>
         </div>

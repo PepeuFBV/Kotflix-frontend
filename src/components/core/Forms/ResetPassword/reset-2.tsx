@@ -16,12 +16,9 @@ import {
 } from '@/components/ui/form'
 import { toast } from '@/components/ui/use-toast'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEffect, useState } from 'react'
-import changePassword from '@/services/auth/change-password'
 import { motion } from 'framer-motion'
-import { getSessionStorage } from '@/services/session-storage/session-data'
-import { sendCookies } from '@/services/cookies/cookies'
-import { Cookie } from '@/services/cookies/cookie'
+import axiosInstace, { setAuthToken } from '@/services/axios/axios-instance'
+import { clearCookies } from '@/services/cookies/cookies'
 
 const schema = z
     .object({
@@ -46,17 +43,6 @@ const schema = z
 
 const ResetPassword2 = () => {
     const router = useRouter()
-    const [token, setToken] = useState<string>('')
-
-    useEffect(() => {
-        const fetchToken = async () => {
-            const storedToken = getSessionStorage('recovery-token')
-            if (storedToken) {
-                setToken(storedToken)
-            }
-        }
-        fetchToken()
-    }, [])
 
     const form = useForm({
         resolver: zodResolver(schema),
@@ -67,45 +53,33 @@ const ResetPassword2 = () => {
     })
 
     const onSubmit = async (values: z.infer<typeof schema>) => {
-        if (!token) {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Ocorreu um erro, tente novamente',
+        const password = values.password1
+        axiosInstace
+            .post('user/auth/change_password', {
+                password,
             })
-            setTimeout(() => {
-                router.push('/esqueci_senha')
+            .then((response) => {
+                if (response.status === 200) {
+                    setAuthToken(response.data.token)
+                    toast({
+                        title: 'Sucesso',
+                        description: 'Senha alterada com sucesso',
+                    })
+                    clearCookies('/login') // clear cookies since password has been changed (todo: check if working)
+                    setTimeout(() => {
+                        router.push('/login')
+                    }, 250)
+                }
             })
-        } else {
-            const response = await changePassword(token, values.password1)
-            if (response === 200) {
+            .catch((error) => {
                 toast({
-                    title: 'Sucesso',
-                    description:
-                        'Senha atualizada com sucesso, redirecionando...',
-                })
-                setTimeout(() => {
-                    sessionStorage.clear()
-                    const cookies: Cookie[] = [
-                        {
-                            name: 'password',
-                            value: values.password1,
-                            expires: new Date(
-                                Date.now() + 30 * 24 * 60 * 60 * 1000
-                            ), // 30 days
-                        },
-                    ]
-                    sendCookies(cookies, '/entrar')
-                    router.push('/entrar')
-                }, 1000)
-            } else {
-                toast({
-                    variant: 'destructive',
                     title: 'Erro',
                     description: 'Ocorreu um erro, tente novamente',
                 })
-            }
-        }
+                setTimeout(() => {
+                    router.push('/esqueci_senha')
+                }, 250)
+            })
     }
 
     return (

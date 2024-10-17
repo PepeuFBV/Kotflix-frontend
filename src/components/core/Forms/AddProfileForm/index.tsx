@@ -18,19 +18,15 @@ import {
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { useRouter } from 'next/navigation'
-import { getSessionStorage } from '@/services/session-storage/session-data'
+import axiosInstance from '@/services/axios/axios-instance'
+import { toast } from '@/components/ui/use-toast'
 import { Profile } from '@/types/profile'
-import createNewProfile from '@/services/push/create-new-profile'
 
-const AddProfileForm = ({}) => {
+interface AddProfileFormProps {
+    setNewProfiles: (profiles: Profile[]) => void // useState function
+}
+const AddProfileForm: React.FC<AddProfileFormProps> = ({ setNewProfiles }) => {
     const router = useRouter()
-
-    function closeModal() {
-        // todo: fix this shit
-        router.push('/perfis')
-    }
-
-    const token = getSessionStorage('token')
 
     const schema = z.object({
         name: z
@@ -58,72 +54,106 @@ const AddProfileForm = ({}) => {
         if (values.age === 'Infantil') {
             ageB = 'true'
         }
-        const newProfile: Profile = {
-            name: values.name,
-            age: ageB,
-            image: '', // todo: add default image
-        }
-        await createNewProfile(token as string, newProfile)
-        closeModal() // also fix this shittier shit
-        window.location.reload() // mockup, todo: remove
+        const name = values.name
+        const image = ''
+        axiosInstance
+            .post('profiles/create', {
+                name,
+                image,
+                ageB,
+            })
+            .then(() => {
+                toast({
+                    title: 'Sucesso',
+                    description: 'Perfil criado com sucesso',
+                })
+                // reload profiles
+                axiosInstance
+                    .get('user/get_all_profiles', {})
+                    .then((response) => {
+                        setNewProfiles(response.data)
+                    })
+                    .catch((error) => {
+                        if (error.response.status === 401) {
+                            toast({
+                                variant: 'destructive',
+                                title: 'Erro',
+                                description: 'Sessão expirada',
+                            })
+                        }
+                        router.push('/entrar')
+                    })
+            })
+            .catch((error) => {
+                if (error.response.status === 401) {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Sessão expirada',
+                    })
+                }
+                router.push('/entrar')
+            })
     }
 
     return (
-        <Form {...form}>
-            <form
-                className="flex w-full flex-col space-y-4 text-left"
-                onSubmit={form.handleSubmit(onSubmit)}
-                id="add-profile-form"
-            >
-                <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                        <FormItem>
-                            <FormControl>
-                                <Input {...field} placeholder="Nome" />
-                            </FormControl>
-                            <FormMessage />
-                        </FormItem>
-                    )}
-                />
-                <FormField
-                    control={form.control}
-                    name="age"
-                    render={({ field }) => (
-                        <FormItem>
-                            <FormControl>
-                                <Select
-                                    value={field.value}
-                                    onValueChange={field.onChange}
-                                >
-                                    <SelectTrigger>
-                                        <SelectValue>
-                                            {field.value ||
-                                                'Selecione a configuração de idade'}
-                                        </SelectValue>
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectItem value="Infantil">
-                                            Infantil
-                                        </SelectItem>
-                                        <SelectItem value="Não Infantil">
-                                            Não Infantil
-                                        </SelectItem>
-                                    </SelectContent>
-                                </Select>
-                            </FormControl>
-                            <FormMessage />
-                        </FormItem>
-                    )}
-                />
-                <div className="flex items-center justify-end">
-                    <Button variant="default" type="submit">
-                        Criar Perfil
-                    </Button>
-                </div>
-            </form>
-        </Form>
+        <div>
+            <Form {...form}>
+                <form
+                    className="flex w-full flex-col space-y-4 text-left"
+                    onSubmit={form.handleSubmit(onSubmit)}
+                    id="add-profile-form"
+                >
+                    <FormField
+                        control={form.control}
+                        name="name"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormControl>
+                                    <Input {...field} placeholder="Nome" />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                    <FormField
+                        control={form.control}
+                        name="age"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormControl>
+                                    <Select
+                                        value={field.value}
+                                        onValueChange={field.onChange}
+                                    >
+                                        <SelectTrigger>
+                                            <SelectValue>
+                                                {field.value ||
+                                                    'Selecione a configuração de idade'}
+                                            </SelectValue>
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="Infantil">
+                                                Infantil
+                                            </SelectItem>
+                                            <SelectItem value="Não Infantil">
+                                                Não Infantil
+                                            </SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                    <div className="flex items-center justify-end">
+                        <Button variant="default" type="submit">
+                            Criar Perfil
+                        </Button>
+                    </div>
+                </form>
+            </Form>
+        </div>
     )
 }
 

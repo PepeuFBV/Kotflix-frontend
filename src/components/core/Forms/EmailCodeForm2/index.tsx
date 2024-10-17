@@ -19,13 +19,12 @@ import {
     InputOTPSeparator,
     InputOTPSlot,
 } from '@/components/ui/input-otp'
-import sendNewAccountCode from '@/services/auth/send-new-account-code'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import sendCode from '@/services/auth/send-code'
 import { motion } from 'framer-motion'
 import { setSessionStorage } from '@/services/session-storage/session-data'
 import { Spinner } from '@/components/ui/spinner'
+import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
 
 const FormSchema = z.object({
     pin: z.string().min(6, {
@@ -33,35 +32,30 @@ const FormSchema = z.object({
     }),
 })
 
+// from cadastrar_se/codigo page
 const EmailCodeForm2 = () => {
     const router = useRouter()
 
-    const [token, setToken] = useState<string>('')
     const [email, setEmail] = useState<string>('')
     const [loading, setLoading] = useState<boolean>(false)
-    const [firstSend, setFirstSend] = useState<boolean>(false) // checks if the code was sent for the first time (when the page is loaded)
 
     useEffect(() => {
         // checks if user already confirmed email
         const confirmedCode = sessionStorage.getItem('signup-confirmedCode')
         if (confirmedCode) {
             sessionStorage.clear()
-            setSessionStorage('signup-token', token)
             router.push('/cadastrar_se/pagamento')
         } else {
-            setToken(sessionStorage.getItem('signup-token') || '')
-            setEmail(sessionStorage.getItem('signup') || '')
-            if (!firstSend) {
-                setFirstSend(true)
-            }
+            const storedEmail = sessionStorage.getItem('signup') || ''
+            setEmail(storedEmail)
         }
-    }, [])
+    }, [router])
 
     useEffect(() => {
-        if (firstSend) {
-            firstSendCall()
+        if (email) {
+            sendEmailCall()
         }
-    }, [firstSend])
+    }, [email])
 
     const form = useForm<z.infer<typeof FormSchema>>({
         resolver: zodResolver(FormSchema),
@@ -70,112 +64,65 @@ const EmailCodeForm2 = () => {
         },
     })
 
-    const firstSendCall = async () => {
+    const sendEmailCall = async () => {
         setLoading(true)
-        if (email && token) {
-            try {
-                const response = await sendNewAccountCode(token) // sends a new code to the email
-                if (response.status === 200) {
-                    toast({
-                        title: 'Sucesso',
-                        description: 'Código enviado',
-                    })
-                } else {
-                    toast({
-                        variant: 'destructive',
-                        title: 'Erro',
-                        description: 'Erro ao enviar código, tente novamente',
-                    })
-                }
-            } catch (error) {
+        axiosInstance
+            .post('user/auth/send_confirmation_code', {})
+            .then((response) => {
+                toast({
+                    title: 'Sucesso',
+                    description: 'Código enviado',
+                })
+                setLoading(false)
+            })
+            .catch((error) => {
+                // server error on code send
                 toast({
                     variant: 'destructive',
                     title: 'Erro',
                     description: 'Erro na conexão com o servidor',
                 })
-            }
-        } else {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description:
-                    'Erro ao enviar código, tente novamente mais tarde',
+                setLoading(false)
             })
-            router.push('/cadastrar_se')
-        }
-        setLoading(false)
     }
 
     const onSubmit = async () => {
-        if (token) {
-            // sends a new code to the email
-            const code = form.getValues().pin
-            const response = await sendCode(token, code)
-            if (response.status === 200) {
-                toast({
-                    title: 'Sucesso',
-                    description: 'Código verificado',
-                })
-                setTimeout(() => {
-                    sessionStorage.clear() // clears the sessionStorage
-                    // the sessionStorage already contains the email, password and token, so we just need to redirect to the next page with a new item in the sessionStorage, confirmedCode as true
-                    setSessionStorage('signup-token', token)
-                    setSessionStorage('signup-confirmedCode', 'true')
-                    router.push(`/cadastrar_se/pagamento`)
-                }, 1000)
-            } else {
-                toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: 'Código inválido, tente novamente',
-                })
-            }
-        } else {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description: 'Erro na conexão com o servidor',
+        axiosInstance
+            .post('user/auth/email_confirmation_code', {
+                email: email,
+                code: form.getValues().pin,
             })
-            setTimeout(() => {
-                router.push('/cadastrar_se')
-            }, 1000)
-        }
-    }
-
-    const onResend = async () => {
-        setLoading(true)
-        if (email && token) {
-            try {
-                const response = await sendNewAccountCode(token) // sends a new code to the email
+            .then((response) => {
                 if (response.status === 200) {
                     toast({
                         title: 'Sucesso',
-                        description: 'Código reenviado',
+                        description: 'Código verificado',
                     })
+                    setAuthToken(response.data.token)
+                    sessionStorage.clear()
+                    setSessionStorage('signup-confirmedCode', 'true')
+                    setTimeout(() => {
+                        router.push(`/cadastrar_se/pagamento`)
+                    }, 250)
                 } else {
+                    setAuthToken(response.data.token)
                     toast({
                         variant: 'destructive',
                         title: 'Erro',
-                        description: 'Erro ao reenviar código, tente novamente',
+                        description: 'Código inválido, tente novamente',
                     })
                 }
-            } catch (error) {
+            })
+            .catch((error) => {
                 toast({
                     variant: 'destructive',
                     title: 'Erro',
                     description: 'Erro na conexão com o servidor',
                 })
-            }
-        } else {
-            toast({
-                variant: 'destructive',
-                title: 'Erro',
-                description:
-                    'Erro ao reenviar código, tente novamente mais tarde',
+                setTimeout(() => {
+                    router.push('/cadastrar_se')
+                }, 250)
             })
-            router.push('/cadastrar_se')
-        }
-        setLoading(false)
     }
 
     return (
@@ -206,11 +153,8 @@ const EmailCodeForm2 = () => {
                                 </InputOTP>
                             </FormControl>
                             <FormDescription className="text-xs">
-                                <p>
-                                    Coloque aqui o código de 6 digitos enviado
-                                    ao seu email
-                                </p>
-                                <p className="text-center">{email}</p>
+                                Coloque aqui o código de 6 digitos enviado ao
+                                seu email: {email}
                             </FormDescription>
                             <FormMessage className="flex justify-center" />
                         </FormItem>
@@ -224,14 +168,11 @@ const EmailCodeForm2 = () => {
                     >
                         <Button
                             type="button"
-                            className={`flex w-full items-center space-x-2 text-wrap text-xs md:text-sm ${loading ? 'cursor-not-allowed' : ''}`}
+                            className={`flex w-full items-center text-wrap text-xs md:text-sm ${loading ? 'cursor-not-allowed space-x-2' : ''}`}
                             disabled={loading}
-                            onClick={() => onResend()}
+                            onClick={() => sendEmailCall()}
                         >
-                            <Spinner
-                                hidden={!loading}
-                                className="flex-shrink-0"
-                            />
+                            {loading && <Spinner className="flex-shrink-0" />}
                             <p>Reenviar código</p>
                         </Button>
                     </motion.div>

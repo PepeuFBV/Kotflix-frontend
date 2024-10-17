@@ -11,25 +11,82 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
+import axiosInstance from '@/services/axios/axios-instance'
+import { useEffect, useState } from 'react'
+import { Profile } from '@/types/profile'
+import { toast } from '@/components/ui/use-toast'
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from '@/components/ui/dialog'
+import AddProfileForm from '@/components/core/Forms/AddProfileForm'
 
 const ProfilesForm = () => {
+    const [profiles, setProfiles] = useState<Profile[]>()
+
+    useEffect(() => {
+        getProfiles()
+    }, [])
+
+    function getProfiles() {
+        axiosInstance
+            .get('profiles/not_logged', {})
+            .then((response) => {
+                setProfiles(response.data)
+            })
+            .catch((error) => {
+                if (error.status === 401) {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Sessão expirada',
+                    })
+                    // router.push('/entrar')
+                }
+            })
+    }
+
+    const [addProfile, setAddProfile] = useState(false)
+
+    function handleAddProfile() {
+        setAddProfile(true)
+    }
+
     return (
         <div className="flex w-full flex-col space-y-2 px-5 text-left">
             <p className="text-lg">Mudar perfis:</p>
             <div className="space-y-7 md:space-y-4">
-                {['Perfil 1', 'Perfil 2', 'Perfil 3', 'Perfil 4'].map(
-                    (profile, index) => (
-                        <ProfileForm index={index} profile={profile} />
-                    )
-                )}
+                {profiles?.map((profile, index) => (
+                    <ProfileForm key={index} index={index} profile={profile} />
+                ))}
                 <div className="flex justify-end">
-                    <Button
-                        size="sm"
-                        onClick={() => console.log('Adicionar perfil')} // route to add profile page
-                        variant="secondary"
-                    >
-                        Adicionar perfil
-                    </Button>
+                    <Dialog>
+                        <DialogTrigger>
+                            <Button
+                                size="sm"
+                                onClick={() => handleAddProfile()} // route to add profile page
+                                variant="secondary"
+                            >
+                                Adicionar perfil
+                            </Button>
+                        </DialogTrigger>
+                        <DialogContent className="space-y-3">
+                            <DialogHeader>
+                                <DialogTitle>Adicionar perfil</DialogTitle>
+                            </DialogHeader>
+                            <DialogDescription>
+                                <div>
+                                    <AddProfileForm
+                                        setNewProfiles={setProfiles}
+                                    />
+                                </div>
+                            </DialogDescription>
+                        </DialogContent>
+                    </Dialog>
                 </div>
             </div>
         </div>
@@ -40,7 +97,7 @@ export default ProfilesForm
 
 interface ProfileFormProps {
     index: number
-    profile: string
+    profile: Profile
 }
 const ProfileForm: React.FC<ProfileFormProps> = ({ index, profile }) => {
     const schema = z.object({
@@ -75,7 +132,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ index, profile }) => {
                     quality={100}
                     loading="lazy"
                 />
-                <p>{profile}</p>
+                <p>{profile.name}</p>
             </div>
             <Form {...form}>
                 <form

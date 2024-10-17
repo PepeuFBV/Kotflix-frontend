@@ -3,7 +3,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
-import login from '@/services/auth/login'
 import { Input } from '@/components/ui/input'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Button } from '@/components/ui/button'
@@ -23,6 +22,8 @@ import { getCookies, clearCookies } from '@/services/cookies/cookies'
 import { Cookie } from '@/services/cookies/cookie'
 import { useEffect, useState } from 'react'
 import { setSessionStorage } from '@/services/session-storage/session-data'
+import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
+import { setLocalStorage } from '@/services/local-storage/local-data'
 
 const schema = z.object({
     email: z
@@ -110,9 +111,13 @@ const LoginForm = () => {
 
     // calls the api request to login
     async function onSubmit(values: z.infer<typeof schema>) {
-        try {
-            const response = await login(values.email, values.password) // returns the token and status code
-            if (response.status === 200) {
+        setAuthToken(null) // clear the token to avoid conflicts
+        axiosInstance
+            .post('user/auth/login', {
+                email: values.email,
+                password: values.password,
+            })
+            .then((response) => {
                 toast({
                     title: 'Sucesso',
                     description: 'Login efetuado com sucesso',
@@ -126,53 +131,49 @@ const LoginForm = () => {
                 }
 
                 sessionStorage.clear()
-                if (!response.hasConfirmedEmail) {
+                setAuthToken(response.data.token)
+                setSessionStorage('token', response.data.token) // for page reloading, will be saved in local storage inside of profiles page
+                if (!response.data.claims.hasConfirmedEmail) {
                     toast({
                         description: 'Confirme seu email para continuar',
                     })
+                    setSessionStorage('signup', values.email)
                     setTimeout(() => {
-                        setSessionStorage('signup', values.email)
-                        setSessionStorage('signup-token', response.token)
                         router.push('/cadastrar_se/codigo')
-                    }, 1000)
-                } else if (!response.hasConfirmedPayment) {
+                    }, 250)
+                } else if (!response.data.claims.hasConfirmedPayment) {
                     toast({
                         description: 'Confirme seu pagamento para continuar',
                     })
+                    setSessionStorage('signup', values.email)
+                    setSessionStorage('signup-confirmedCode', 'true')
                     setTimeout(() => {
-                        setSessionStorage('signup', values.email)
-                        setSessionStorage('signup-token', response.token)
-                        setSessionStorage('signup-confirmedCode', 'true')
                         router.push('/cadastrar_se/pagamento')
-                    }, 1000)
+                    }, 250)
                 } else {
-                    setSessionStorage('token', response.token)
                     setTimeout(() => {
                         router.push('/perfis')
-                    }, 1000)
+                    }, 250)
                 }
-            } else {
-                toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: 'Email ou senha inválidos',
-                })
-            }
-        } catch (error) {
-            if (error instanceof Error) {
-                toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: error.message,
-                })
-            } else {
-                toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: 'Erro na conexão com o servidor',
-                })
-            }
-        }
+            })
+            .catch((error) => {
+                console.log(error)
+                if (error.response.status === 401) {
+                    // either email not confirmed or payment not confirmed
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Sessão expirada',
+                    })
+                    setAuthToken('')
+                } else if (error.response.status === 404) {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Email ou senha incorretos',
+                    })
+                }
+            })
     }
 
     return (
