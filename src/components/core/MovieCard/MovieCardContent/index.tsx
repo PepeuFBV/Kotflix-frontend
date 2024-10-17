@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button'
 
 import { cn } from '@/lib/utils'
 import { MdOutlinePlayCircleFilled } from 'react-icons/md'
+import { setSessionStorage } from '@/services/session-storage/session-data'
+import { useRouter } from 'next/navigation'
 
 interface MovieCardContentProps {
     content: Movie | Series
@@ -13,8 +15,17 @@ const MovieCardContent: React.FC<MovieCardContentProps> = ({
     content,
     className,
 }) => {
+    const router = useRouter()
+
     const isSeries = (content: Movie | Series): content is Series => {
         return (content as Series).seasons !== undefined
+    }
+
+    function triggerPlay(content: Movie | Series) {
+        if (content.videoUrl) {
+            setSessionStorage('videoId', content.videoUrl.toString())
+        }
+        router.push('/play')
     }
 
     return (
@@ -25,6 +36,7 @@ const MovieCardContent: React.FC<MovieCardContentProps> = ({
                     variant="default"
                     size="lg"
                     className="text-md h-14 py-4"
+                    onClick={() => triggerPlay(content)}
                 >
                     <div className="flex flex-col">
                         <div className="flex flex-col space-y-0">
