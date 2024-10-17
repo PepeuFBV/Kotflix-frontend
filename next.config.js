@@ -2,9 +2,8 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ['image.tmdb.org'], // Adicione o domínio aqui
-  },
+    domains: ['image.tmdb.org'],
+  }
 }
 
-
-export default nextConfig;
+module.exports = nextConfig

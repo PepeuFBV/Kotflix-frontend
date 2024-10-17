@@ -15,6 +15,13 @@ type Series = {
     posterUrl?: string
     videoUrl?: string
     imageUrl?: string
+
+    seasons?: Season[]
 }
 
-export type { Series }
+type Season = {
+    id: number
+    episodes?: number
+}
+
+export type { Series, Season }

@@ -19,7 +19,7 @@ const MovieCardContent: React.FC<MovieCardContentProps> = ({
 
     return (
         <div className={cn('flex flex-col space-y-4', className)}>
-            <h3>{content.overview}</h3>
+            <h3>{content.description}</h3>
             <div className="flex justify-end">
                 <Button
                     variant="default"

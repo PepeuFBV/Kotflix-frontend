@@ -1,7 +1,6 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { setSessionStorage } from '@/services/session-storage/session-data'
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
@@ -17,7 +16,7 @@ import {
     DialogTrigger,
 } from '@/components/ui/dialog'
 import AddProfileForm from '@/components/core/Forms/AddProfileForm'
-import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
+import axiosInstance from '@/services/axios/axios-instance'
 
 export default function UsersPage() {
     const router = useRouter()

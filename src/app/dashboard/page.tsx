@@ -3,7 +3,6 @@
 import {
     getSessionStorage,
     setSessionStorage,
-    removeFromSessionStorage,
 } from '@/services/session-storage/session-data'
 import { useRouter } from 'next/navigation'
 import MovieScroll from '@/components/core/MovieScroll'
@@ -16,8 +15,38 @@ import { Series } from '@/types/series'
 import { Profile } from '@/types/profile'
 import SearchBar from '@/components/core/SearchBar'
 import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
+import MovieScrollGenre from '@/components/core/MovieScroll/MovieScrollGenre'
 
-const NUMBER_OF_MOVIES = 8
+const NUMBER_OF_MOVIES = 50
+const RANDOM_OFFSET = /* Math.floor(Math.random() * 1001)*/ 0
+
+const GENRES = [
+    'Comedy',
+    'Short',
+    'Action',
+    'Adventure',
+    'Crime',
+    'Animation',
+    'Family',
+    'Drama',
+    'War',
+    'History',
+    'Western',
+    'Romance',
+    'Horror',
+    'Mystery',
+    'Thriller',
+    'Fantasy',
+    'Sci-Fi',
+    'Documentary',
+    'Sport',
+    'Music',
+    'Musical',
+    'Biography',
+    'Film-Noir',
+    'Adult',
+    'News',
+]
 
 export default function Dashboard() {
     const router = useRouter()
@@ -36,7 +65,7 @@ export default function Dashboard() {
             setAuthToken(token)
         }
 
-        //getTopMovies()
+        getTopMovies()
         getMainContent()
         setProfile()
     }, [router])
@@ -63,6 +92,7 @@ export default function Dashboard() {
         axiosInstance
             .get(`movies/topMovies/${NUMBER_OF_MOVIES}`, {})
             .then((response) => {
+                console.log(response.data)
                 setTopMovies(response.data)
             })
             .catch((error) => {
@@ -71,7 +101,7 @@ export default function Dashboard() {
                     title: 'Erro',
                     description: 'Sessão expirada',
                 })
-                //router.push('/entrar') // todo: re-add
+                // router.push('/entrar') // re-add
             })
     }
 
@@ -92,7 +122,7 @@ export default function Dashboard() {
                     title: 'Erro',
                     description: 'Sessão expirada',
                 })
-                //router.push('/entrar') // todo: re-add
+                router.push('/entrar') // todo: re-add
             })
     }
 
@@ -125,6 +155,15 @@ export default function Dashboard() {
                 </div>
                 <div className="mt-16 flex h-full w-full flex-col space-y-32 pl-12">
                     <MovieScroll title="Em alta" content={topMovies} />
+                    {GENRES.map((genre) => (
+                        <MovieScrollGenre
+                            key={genre}
+                            title={genre}
+                            genre={genre}
+                            num={NUMBER_OF_MOVIES}
+                            offset={RANDOM_OFFSET}
+                        />
+                    ))}
                 </div>
             </div>
         </div>

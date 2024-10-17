@@ -8,11 +8,17 @@ interface MovieCardProps {
     className?: string
     onClick?: () => void
 }
-
 const MovieCard = React.forwardRef<HTMLDivElement, MovieCardProps>(
     ({ movie, className, onClick, ...props }, ref) => {
         // Verifica se o filme tem um pôster, se não, usa uma imagem padrão
-        const posterSrc = movie.poster ? movie.poster : '/empty-movie.png'; 
+        const posterSrc = movie.imageUrl ? movie.imageUrl : '/empty-movie.png'
+
+        function generateImage(imagePath: string | undefined): string {
+            // https://image.tmdb.org/t/p/[size]/[poster_path]
+            const size = 'original'
+            const baseUrl = 'https://image.tmdb.org/t/p/'
+            return `${baseUrl}${size}${imagePath}`
+        }
 
         return (
             <div
@@ -25,8 +31,8 @@ const MovieCard = React.forwardRef<HTMLDivElement, MovieCardProps>(
                 {...props}
             >
                 <Image
-                    src={posterSrc}
-                    alt={movie.title}
+                    src={generateImage(posterSrc)}
+                    alt={movie.title ?? 'Filme'}
                     className="h-64 w-full cursor-pointer rounded-lg object-cover"
                     width={300}
                     height={450}

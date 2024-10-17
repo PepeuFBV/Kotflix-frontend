@@ -16,22 +16,12 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '@/components/ui/dialog'
-import { toast } from '@/components/ui/use-toast'
 
 interface MovieListProps {
     title: string
     content: any[]
 }
 const MovieScroll: React.FC<MovieListProps> = ({ title, content }) => {
-    if (!content.length) {
-        toast({
-            variant: 'destructive',
-            title: 'Erro',
-            description: 'Ocorreu um erro ao buscar filmes ' + title,
-        })
-        return null
-    }
-
     return (
         <div className="flex h-full w-full flex-col items-start space-y-2">
             <h2 className="pl-3 text-2xl font-semibold text-gray-800 dark:text-white">
