@@ -12,6 +12,7 @@ import HeaderContent from '@/components/core/Header/HeaderContent'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { Profile } from '@/types/profile'
+import { getProfilePic } from '@/services/profile-pic/get-profile-pic'
 
 interface HeaderProps {
     className?: string
@@ -54,7 +55,7 @@ const Header: React.FC<HeaderProps> = ({
                     <SheetTrigger asChild>
                         {profile.image ? (
                             <Avatar
-                                src={'/default-user.png'} // todo: fix this (profile.image || '/default-user.png')
+                                src={getProfilePic(profile.image)}
                                 alt="Avatar do Usuário"
                                 sx={{ height: '70px', width: '70px' }}
                                 className="cursor-pointer"
