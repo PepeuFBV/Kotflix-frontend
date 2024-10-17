@@ -16,6 +16,7 @@ import { Profile } from '@/types/profile'
 import SearchBar from '@/components/core/SearchBar'
 import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
 import MovieScrollGenre from '@/components/core/MovieScroll/MovieScrollGenre'
+import axios from 'axios'
 
 const NUMBER_OF_MOVIES = 50
 const RANDOM_OFFSET = /* Math.floor(Math.random() * 1001)*/ 0
@@ -54,6 +55,7 @@ export default function Dashboard() {
     const [mainContent, setMainContent] = useState<Movie | Series>() // display movie
     const [topMovies, setTopMovies] = useState<Movie[]>([])
     const [recentlyAdded, setRecentlyAdded] = useState<Movie[]>([])
+    const [recommended, setRecommended] = useState<Movie[]>([])
 
     const [currentProfile, setCurrentProfile] = useState<Profile>()
 
@@ -70,6 +72,7 @@ export default function Dashboard() {
         getTopMovies()
         getRecentlyAdded()
         setProfile()
+        getRecommended()
     }, [router])
 
     async function setProfile() {
@@ -123,6 +126,49 @@ export default function Dashboard() {
             })
     }
 
+    async function getRecommended() {
+        const id = getSessionStorage('profile')
+        if (id) {
+            axios
+                .post(
+                    'http://127.0.0.1:8000/predict_movies',
+                    {
+                        user_id: String(id),
+                        number_of_movies: NUMBER_OF_MOVIES,
+                    },
+                    {
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                    }
+                )
+                .then((response) => {
+                    getModelsMovies(response.data)
+                })
+                .catch((error) => {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Erro na recomendação de conteúdo',
+                    })
+                })
+        }
+    }
+
+    function getModelsMovies(ids: number[]) {
+        const modelMovies: Movie[] = []
+        for (const id of ids) {
+            console.log(id)
+            axiosInstance
+                .get(`movies/modelId/${id}`, {})
+                .then((response) => {
+                    modelMovies.push(response.data)
+                })
+                .catch((error) => {})
+        }
+        setRecommended(modelMovies)
+    }
+
     function onClickSettings() {
         router.push('/settings')
     }
@@ -173,6 +219,7 @@ export default function Dashboard() {
                 </div>
                 <div className="mt-16 flex h-full w-full flex-col space-y-32 pl-12">
                     <MovieScroll title="Em alta" content={topMovies} />
+                    <MovieScroll title="Recomendados" content={recommended} />
                     <MovieScroll
                         title="Recentemente adicionados"
                         content={recentlyAdded}

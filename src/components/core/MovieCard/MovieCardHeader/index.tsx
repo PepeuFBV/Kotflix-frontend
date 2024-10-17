@@ -4,6 +4,10 @@ import { AgeTag } from '@/components/ui/age-tag'
 import { Rating } from '@mui/material'
 
 import { cn } from '@/lib/utils'
+import { useState } from 'react'
+import axios from 'axios'
+import { getSessionStorage } from '@/services/session-storage/session-data'
+import { toast } from '@/components/ui/use-toast'
 
 interface MovieCardHeaderProps {
     content: Movie | Series
@@ -29,7 +33,52 @@ const MovieCardHeader: React.FC<MovieCardHeaderProps> = ({
         }
     }
 
-    console.log((content.title ?? 'Untitled') + content.score)
+    const [rating, setRating] = useState<number | null>(null)
+
+    const handleRatingChange = (
+        event: React.ChangeEvent<{}>,
+        newValue: number | null
+    ) => {
+        setRating(newValue)
+        if (newValue !== null) {
+            saveUserRating(content.modelId, newValue)
+        }
+    }
+
+    function saveUserRating(
+        contentModelId: number | undefined,
+        rating: number
+    ) {
+        if (!contentModelId) return
+
+        const id = getSessionStorage('profile')
+        if (id && contentModelId && !isNaN(rating)) {
+            axios
+                .post(
+                    'http://127.0.0.1:8000/rate_movie',
+                    {
+                        user_id: String(id),
+                        movie_id: Number(contentModelId),
+                        rating: parseFloat(String(rating)),
+                    },
+                    {
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                    }
+                )
+                .catch((error) => {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Erro ao salvar avaliação',
+                    })
+                    console.log(error)
+                })
+        } else {
+            console.log('Invalid rating')
+        }
+    }
 
     return (
         <div className={cn('flex flex-col space-y-1', className)}>
@@ -93,8 +142,8 @@ const MovieCardHeader: React.FC<MovieCardHeaderProps> = ({
                 <Rating
                     name="read-only"
                     value={content.score ?? 3}
-                    readOnly
-                    precision={0.1}
+                    precision={0.5}
+                    onChange={handleRatingChange}
                 />
                 <p className="text-xs">
                     {content.score ? content.score.toFixed(2) : 'N/A'}

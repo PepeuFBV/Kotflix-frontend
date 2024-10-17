@@ -1,7 +1,6 @@
 import { Series } from '@/types/series'
 import { Movie } from '@/types/movie'
 import { Button } from '@/components/ui/button'
-
 import { cn } from '@/lib/utils'
 import { MdOutlinePlayCircleFilled } from 'react-icons/md'
 import { setSessionStorage } from '@/services/session-storage/session-data'

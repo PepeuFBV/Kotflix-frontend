@@ -18,6 +18,7 @@ import {
 import AddProfileForm from '@/components/core/Forms/AddProfileForm'
 import axiosInstance from '@/services/axios/axios-instance'
 import { getProfilePic } from '@/services/profile-pic/get-profile-pic'
+import { setSessionStorage } from '@/services/session-storage/session-data'
 
 export default function UsersPage() {
     const router = useRouter()
@@ -63,6 +64,7 @@ export default function UsersPage() {
                     toast({
                         description: `Perfil ${profile.name} selecionado`,
                     })
+                    setSessionStorage('profile', (profile.id || -1).toString())
                     setTimeout(() => {
                         router.push('/dashboard')
                     }, 250)

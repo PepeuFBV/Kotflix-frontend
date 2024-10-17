@@ -1,3 +1,5 @@
+'use client'
+
 import Image from 'next/image'
 import { Movie } from '@/types/movie'
 import { Season, Series } from '@/types/series'
@@ -5,7 +7,10 @@ import { DialogTitle, Rating } from '@mui/material'
 import { AgeTag } from '@/components/ui/age-tag'
 import { Button } from '@/components/ui/button'
 import { MdOutlinePlayCircleFilled } from 'react-icons/md'
-import { setSessionStorage } from '@/services/session-storage/session-data'
+import {
+    getSessionStorage,
+    setSessionStorage,
+} from '@/services/session-storage/session-data'
 import { useRouter } from 'next/navigation'
 import {
     Tooltip,
@@ -22,6 +27,9 @@ import {
 } from '@/components/ui/dialog'
 import MovieCardHeader from '@/components/core/MovieCard/MovieCardHeader'
 import MovieCardContent from '@/components/core/MovieCard/MovieCardContent'
+import { toast } from '@/components/ui/use-toast'
+import axios from 'axios'
+import { useState } from 'react'
 
 interface ShowcaseProps {
     content: Movie | Series | undefined
@@ -57,6 +65,53 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
             setSessionStorage('videoId', content.videoUrl.toString())
         }
         router.push('/play')
+    }
+
+    const [rating, setRating] = useState<number | null>(null)
+
+    const handleRatingChange = (
+        event: React.ChangeEvent<{}>,
+        newValue: number | null
+    ) => {
+        setRating(newValue)
+        if (newValue !== null && content) {
+            saveUserRating(content.modelId, newValue)
+        }
+    }
+
+    function saveUserRating(
+        contentModelId: number | undefined,
+        rating: number
+    ) {
+        if (!contentModelId) return
+
+        const id = getSessionStorage('profile')
+        if (id && contentModelId && !isNaN(rating)) {
+            axios
+                .post(
+                    'http://127.0.0.1:8000/rate_movie',
+                    {
+                        user_id: String(id),
+                        movie_id: Number(contentModelId),
+                        rating: parseFloat(String(rating)),
+                    },
+                    {
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                    }
+                )
+                .catch((error) => {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Erro',
+                        description: 'Erro ao salvar avaliação',
+                    })
+                    console.log(error)
+                })
+        } else {
+            console.log('Invalid rating')
+        }
     }
 
     if (!content) {
@@ -119,8 +174,9 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                                 </TooltipProvider>
                                 <Rating
                                     name="read-only"
-                                    value={content.score}
-                                    readOnly
+                                    value={content.score ?? 3}
+                                    precision={0.5}
+                                    onChange={handleRatingChange}
                                 />
                             </div>
                             <div className="w-px self-stretch bg-gradient-to-tr from-transparent via-neutral-500 opacity-20 dark:opacity-100"></div>
