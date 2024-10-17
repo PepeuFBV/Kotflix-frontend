@@ -79,6 +79,7 @@ const InputOTPForm = () => {
                             description: 'Código validado com sucesso',
                         })
                     }
+                    setSessionStorage('token', email)
                     setAuthToken(response.data.token)
                     setTimeout(() => {
                         router.push('/esqueci_senha/nova_senha')

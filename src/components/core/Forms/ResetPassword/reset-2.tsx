@@ -19,6 +19,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { motion } from 'framer-motion'
 import axiosInstace, { setAuthToken } from '@/services/axios/axios-instance'
 import { clearCookies } from '@/services/cookies/cookies'
+import { setSessionStorage } from '@/services/session-storage/session-data'
 
 const schema = z
     .object({
@@ -60,6 +61,7 @@ const ResetPassword2 = () => {
             })
             .then((response) => {
                 if (response.status === 200) {
+                    setSessionStorage('token', response.data.token)
                     setAuthToken(response.data.token)
                     toast({
                         title: 'Sucesso',

@@ -3,6 +3,7 @@ import { Inter, Albert_Sans } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Toaster } from '@/components/ui/toaster'
+import { useEffect } from 'react'
 
 const inter = Inter({ subsets: ['latin'] })
 const albertSans = Albert_Sans({ subsets: ['latin'] })
@@ -25,8 +26,8 @@ export default function RootLayout({
     children: React.ReactNode
 }>) {
     return (
-        <html lang="pt-br" suppressHydrationWarning>
-            <body className={albertSans.className}>
+        <html lang="pt-br">
+            <body className={albertSans.className} suppressHydrationWarning>
                 <ThemeProvider
                     attribute="class"
                     defaultTheme="dark"

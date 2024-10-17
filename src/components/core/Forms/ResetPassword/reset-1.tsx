@@ -20,6 +20,7 @@ import { motion } from 'framer-motion'
 import { useState } from 'react'
 import { Spinner } from '@/components/ui/spinner'
 import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
+import { setSessionStorage } from '@/services/session-storage/session-data'
 
 const schema = z.object({
     email: z
@@ -56,6 +57,7 @@ export default function ResetPassword1() {
                         router.push(`/esqueci_senha/codigo`)
                     }, 250)
                 }
+                setSessionStorage('token', response.data.token)
                 setAuthToken(response.data.token)
                 setLoading(false)
             })

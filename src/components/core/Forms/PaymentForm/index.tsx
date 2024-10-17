@@ -27,6 +27,7 @@ import { motion } from 'framer-motion'
 import { useState } from 'react'
 import PaymentSelector from '@/components/core/Forms/PaymentForm/PaymentSelector'
 import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
+import { setSessionStorage } from '@/services/session-storage/session-data'
 
 const schema = z
     .object({
@@ -106,6 +107,7 @@ const PaymentForm = () => {
                     title: 'Sucesso',
                     description: 'Método de pagamento salvo com sucesso',
                 })
+                setSessionStorage('token', response.data.token)
                 setAuthToken(response.data.token)
                 setTimeout(() => {
                     sessionStorage.clear()

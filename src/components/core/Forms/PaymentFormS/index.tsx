@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button'
 import { useEffect, useState } from 'react'
 import { toast } from '@/components/ui/use-toast'
 import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
+import { setSessionStorage } from '@/services/session-storage/session-data'
 
 const PaymentForm = () => {
     const [payment, setPayment] = useState<string>()
@@ -39,6 +40,7 @@ const PaymentForm = () => {
         axiosInstance
             .get('user/auth/send_payment', {})
             .then((response) => {
+                setSessionStorage('token', response.data.token)
                 setAuthToken(response.data.token)
                 setPayment(response.data)
             })

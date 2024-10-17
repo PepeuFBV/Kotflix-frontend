@@ -16,7 +16,7 @@ import {
     DialogTrigger,
 } from '@/components/ui/dialog'
 import AddProfileForm from '@/components/core/Forms/AddProfileForm'
-import axiosInstance from '@/services/axios/axios-instance'
+import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
 import { getProfilePic } from '@/services/profile-pic/get-profile-pic'
 import { setSessionStorage } from '@/services/session-storage/session-data'
 
@@ -28,6 +28,8 @@ export default function UsersPage() {
     const [addProfile, setAddProfile] = useState(false)
 
     useEffect(() => {
+        const token = sessionStorage.getItem('token')
+        setAuthToken(token)
         axiosInstance
             .get('user/get_all_profiles', {})
             .then((response) => {

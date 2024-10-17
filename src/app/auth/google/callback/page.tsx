@@ -3,6 +3,7 @@
 import { toast } from '@/components/ui/use-toast'
 // import useGoogleCallback from '@/services/auth/google-callback-hook'
 import { setAuthToken } from '@/services/axios/axios-instance'
+import { setSessionStorage } from '@/services/session-storage/session-data'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect } from 'react'
 
@@ -15,6 +16,7 @@ export default function Google() {
         const token = searchParams.get('token')
 
         if (token) {
+            setSessionStorage('token', token)
             setAuthToken(token)
             router.push('/perfis')
         } else {

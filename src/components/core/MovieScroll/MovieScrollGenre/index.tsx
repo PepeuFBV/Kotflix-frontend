@@ -17,9 +17,10 @@ import {
     DialogTrigger,
 } from '@/components/ui/dialog'
 import { useEffect, useState } from 'react'
-import axiosInstance from '@/services/axios/axios-instance'
+import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
 import { toast } from '@/components/ui/use-toast'
 import { Movie } from '@/types/movie'
+import { getSessionStorage } from '@/services/session-storage/session-data'
 
 interface MovieListGenreProps {
     title: string
@@ -35,6 +36,16 @@ const MovieScrollGenre: React.FC<MovieListGenreProps> = ({
     const [content, setContent] = useState<any[]>([])
 
     useEffect(() => {
+        const token = getSessionStorage('token')
+        if (!token) {
+            toast({
+                variant: 'destructive',
+                title: 'Erro',
+                description: 'Sessão expirada',
+            })
+        } else {
+            setAuthToken(token)
+        }
         fetchMoviesByGenres()
     }, [])
 

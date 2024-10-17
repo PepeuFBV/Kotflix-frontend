@@ -241,10 +241,15 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                                 </div>
                             </Button>
                             <Dialog>
-                                <DialogTrigger>
-                                    <Button variant="secondary" size="default">
-                                        Informações
-                                    </Button>
+                                <DialogTrigger asChild>
+                                    <div>
+                                        <Button
+                                            variant="secondary"
+                                            size="default"
+                                        >
+                                            Informações
+                                        </Button>
+                                    </div>
                                 </DialogTrigger>
                                 <DialogContent className="max-w-[60rem]">
                                     <DialogHeader>

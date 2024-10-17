@@ -18,7 +18,7 @@ import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
 import MovieScrollGenre from '@/components/core/MovieScroll/MovieScrollGenre'
 import axios from 'axios'
 
-const NUMBER_OF_MOVIES = 50
+const NUMBER_OF_MOVIES = 20
 const RANDOM_OFFSET = /* Math.floor(Math.random() * 1001)*/ 0
 
 const GENRES = [
@@ -63,7 +63,14 @@ export default function Dashboard() {
         // getting token (used in settings page) and setting movies in page load
         const token = getSessionStorage('token')
         if (!token) {
-            //router.push('/entrar') // todo: re-add
+            toast({
+                variant: 'destructive',
+                title: 'Erro',
+                description: 'Sessão expirada',
+            })
+            setTimeout(() => {
+                router.push('/entrar')
+            }, 250)
         } else {
             setAuthToken(token)
         }
@@ -156,17 +163,16 @@ export default function Dashboard() {
     }
 
     function getModelsMovies(ids: number[]) {
-        const modelMovies: Movie[] = []
         for (const id of ids) {
-            console.log(id)
             axiosInstance
                 .get(`movies/modelId/${id}`, {})
                 .then((response) => {
+                    const modelMovies = recommended
                     modelMovies.push(response.data)
+                    setRecommended(modelMovies)
                 })
                 .catch((error) => {})
         }
-        setRecommended(modelMovies)
     }
 
     function onClickSettings() {

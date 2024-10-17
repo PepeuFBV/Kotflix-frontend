@@ -83,6 +83,7 @@ const RegisterForm = () => {
                     title: 'Sucesso',
                     description: 'Cadastro realizado com sucesso',
                 })
+                setSessionStorage('token', res.data.token)
                 setAuthToken(res.data.token)
                 setTimeout(() => {
                     setSessionStorage('signup', values.email)
