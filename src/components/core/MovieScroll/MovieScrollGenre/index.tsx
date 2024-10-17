@@ -52,63 +52,69 @@ const MovieScrollGenre: React.FC<MovieListGenreProps> = ({
                 setContent(movies)
             })
             .catch((error) => {
-                toast({
-                    variant: 'destructive',
-                    title: 'Erro',
-                    description: 'Sessão expirada',
-                })
+                // toast({
+                //     variant: 'destructive',
+                //     title: 'Erro',
+                //     description: 'Sessão expirada',
+                // })
             })
     }
 
-    return (
-        <div className="flex h-full w-full flex-col items-start space-y-2">
-            <h2 className="pl-3 text-2xl font-semibold text-gray-800 dark:text-white">
-                {genre}
-            </h2>
-            <Carousel
-                opts={{
-                    align: 'start',
-                    loop: true,
-                    dragFree: true,
-                    watchDrag: false,
-                }}
-                className="w-full"
-            >
-                <CarouselContent className="flex">
-                    {content &&
-                        content.map((movie) => (
-                            <CarouselItem
-                                key={movie.id}
-                                className="xxs:basis-[54%] xs:basis-[38%] sm:basis-[28%] md:basis-[23%] lg:basis-[17%] xl:basis-[14%] 2xl:basis-[12%]"
-                            >
-                                <Dialog>
-                                    <DialogTrigger>
-                                        <MovieCard
-                                            movie={movie}
-                                            className="cursor-pointer"
-                                        />
-                                    </DialogTrigger>
-                                    <DialogContent>
-                                        <DialogHeader>
-                                            <DialogTitle>
-                                                <MovieCardHeader
+    if (!content || content.length === 0) {
+        return null
+    } else {
+        return (
+            <div className="flex h-full w-full flex-col items-start space-y-2">
+                <h2 className="pl-3 text-2xl font-semibold text-gray-800 dark:text-white">
+                    {genre}
+                </h2>
+                <Carousel
+                    opts={{
+                        align: 'start',
+                        loop: true,
+                        dragFree: true,
+                        watchDrag: false,
+                    }}
+                    className="w-full"
+                >
+                    <CarouselContent className="flex">
+                        {content &&
+                            content.map((movie) => (
+                                <CarouselItem
+                                    key={movie.id}
+                                    className="xxs:basis-[54%] xs:basis-[38%] sm:basis-[28%] md:basis-[23%] lg:basis-[17%] xl:basis-[14%] 2xl:basis-[12%]"
+                                >
+                                    <Dialog>
+                                        <DialogTrigger>
+                                            <MovieCard
+                                                movie={movie}
+                                                className="cursor-pointer"
+                                            />
+                                        </DialogTrigger>
+                                        <DialogContent>
+                                            <DialogHeader>
+                                                <DialogTitle>
+                                                    <MovieCardHeader
+                                                        content={movie}
+                                                    />
+                                                </DialogTitle>
+                                            </DialogHeader>
+                                            <DialogDescription>
+                                                <MovieCardContent
                                                     content={movie}
                                                 />
-                                            </DialogTitle>
-                                        </DialogHeader>
-                                        <DialogDescription>
-                                            <MovieCardContent content={movie} />
-                                        </DialogDescription>
-                                    </DialogContent>
-                                </Dialog>
-                            </CarouselItem>
-                        ))}
-                </CarouselContent>
-                <CarouselPrevious className="top-[35%] z-10 ml-16" />
-                <CarouselNext className="top-[35%] z-10 mr-16" />
-            </Carousel>
-        </div>
-    )
+                                            </DialogDescription>
+                                        </DialogContent>
+                                    </Dialog>
+                                </CarouselItem>
+                            ))}
+                    </CarouselContent>
+                    <CarouselPrevious className="top-[35%] z-10 ml-16" />
+                    <CarouselNext className="top-[35%] z-10 mr-16" />
+                </Carousel>
+            </div>
+        )
+    }
 }
 
 export default MovieScrollGenre

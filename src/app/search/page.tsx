@@ -58,7 +58,7 @@ export default function Search() {
                         toast({
                             variant: 'destructive',
                             title: 'Erro',
-                            description: 'Erro ao buscar filmes',
+                            description: 'Sessão expirada',
                         })
                     }
                 })
@@ -69,14 +69,6 @@ export default function Search() {
                 description: 'Digite pelo menos 3 caracteres',
             })
         }
-    }
-
-    // movie click to see details
-    const handleMovieClick = async (movieId: number) => {
-        // const movieDetails = await fetchMovie(movieId)
-        // if (movieDetails) {
-        //     setSelectedMovie(movieDetails) // Armazena os detalhes do filme selecionado
-        // }
     }
 
     return (
@@ -94,9 +86,7 @@ export default function Search() {
                         open={!!selectedMovie}
                         onOpenChange={() => setSelectedMovie(null)}
                     >
-                        <DialogTrigger
-                            onClick={() => handleMovieClick(movie.id)}
-                        >
+                        <DialogTrigger>
                             <MovieCard
                                 movie={movie}
                                 className="text-md cursor-pointer"
