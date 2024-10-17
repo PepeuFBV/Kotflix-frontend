@@ -23,7 +23,6 @@ import { Cookie } from '@/services/cookies/cookie'
 import { useEffect, useState } from 'react'
 import { setSessionStorage } from '@/services/session-storage/session-data'
 import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
-import { setLocalStorage } from '@/services/local-storage/local-data'
 
 const schema = z.object({
     email: z
@@ -176,6 +175,10 @@ const LoginForm = () => {
             })
     }
 
+    const handleGoogleLogin = () => {
+        router.push('http://localhost:8080/oauth2/authorization/google')
+    }
+
     return (
         <Form {...form}>
             <form
@@ -278,6 +281,11 @@ const LoginForm = () => {
                                 Entrar
                             </Button>
                         </motion.div>
+                    </div>
+                    <div className="col-span-2 flex flex-col items-center">
+                        <Button onClick={handleGoogleLogin}>
+                            Login com Google
+                        </Button>
                     </div>
                 </div>
             </form>
