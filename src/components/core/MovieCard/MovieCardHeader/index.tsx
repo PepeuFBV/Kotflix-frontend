@@ -29,14 +29,54 @@ const MovieCardHeader: React.FC<MovieCardHeaderProps> = ({
         }
     }
 
+    console.log((content.title ?? 'Untitled') + content.score)
+
     return (
         <div className={cn('flex flex-col space-y-1', className)}>
             <div className="flex items-center space-x-4">
-                <h3 className="text-xl">{content.title}</h3>
+                <div className="flex min-w-fit flex-col justify-start">
+                    <h3 className="min-w-fit text-xl">{content.title}</h3>
+                    {content.alternativeTitle &&
+                        content.alternativeTitle !== content.title && (
+                            <p className="ml-1 text-sm font-thin">
+                                {content.alternativeTitle}
+                            </p>
+                        )}
+                </div>
                 <div className="w-px self-stretch bg-gradient-to-tr from-transparent via-neutral-500 opacity-20 dark:opacity-100"></div>
-                <div className="flex items-center space-x-2">
-                    <AgeTag age={content.rating} />
-                    <p className="text-sm">2024</p>
+                <div className="flex flex-col space-y-2">
+                    <div className="flex items-center space-x-2">
+                        <AgeTag age={content.rating} />
+                        <p className="text-sm">
+                            {content.releaseDate?.substring(6, 10)}
+                        </p>
+                        <p className="text-sm underline">
+                            {content.duration} mins
+                        </p>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                        <p className="w-fit rounded-sm bg-slate-600 px-1 text-sm">
+                            {content.language}
+                        </p>
+                        {content.genre && (
+                            <p className="w-fit text-sm">
+                                {content.genre.join(', ')}
+                            </p>
+                        )}
+                    </div>
+                    <div className="flex flex-col space-y-1">
+                        <div className="flex items-center space-x-1">
+                            <p className="text-sm">Diretor: </p>
+                            <p className="text-sm">
+                                {content.directors?.join(', ')}
+                            </p>
+                        </div>
+                        <div>
+                            <p className="text-xs">
+                                Atores: {content.actors?.join(', ')}
+                            </p>
+                        </div>
+                    </div>
                 </div>
                 {isSeries(content) && (
                     <div className="flex h-full items-center space-x-3">
@@ -49,7 +89,17 @@ const MovieCardHeader: React.FC<MovieCardHeaderProps> = ({
                     </div>
                 )}
             </div>
-            <Rating name="read-only" value={3} readOnly />
+            <div className="flex flex-col">
+                <Rating
+                    name="read-only"
+                    value={content.score ?? 3}
+                    readOnly
+                    precision={0.1}
+                />
+                <p className="text-xs">
+                    {content.score ? content.score.toFixed(2) : 'N/A'}
+                </p>
+            </div>
         </div>
     )
 }

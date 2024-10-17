@@ -190,7 +190,7 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                                         Informações
                                     </Button>
                                 </DialogTrigger>
-                                <DialogContent>
+                                <DialogContent className="max-w-[60rem]">
                                     <DialogHeader>
                                         <DialogTitle>
                                             <MovieCardHeader
