@@ -145,7 +145,7 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                                 </div>
                             )}
                         </div>
-                        <div className="mx-3 flex h-44 items-center justify-center md:mx-8">
+                        <div className="mx-3 flex h-48 items-center justify-center md:mx-8">
                             <p
                                 style={{
                                     overflow: 'hidden',
