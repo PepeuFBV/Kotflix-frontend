@@ -25,7 +25,6 @@ export default function Search() {
     const [movies, setMovies] = useState<Movie[]>([])
     const [search, setSearch] = useState<string>('')
     const [gotSearch, setGotSearch] = useState<boolean>(false)
-    const [selectedMovie, setSelectedMovie] = useState<any>(null) // Estado para armazenar detalhes do filme selecionado
 
     useEffect(() => {
         if (!gotSearch) {
@@ -81,11 +80,7 @@ export default function Search() {
             />
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7">
                 {movies.map((movie) => (
-                    <Dialog
-                        key={movie.id}
-                        open={!!selectedMovie}
-                        onOpenChange={() => setSelectedMovie(null)}
-                    >
+                    <Dialog key={movie.id}>
                         <DialogTrigger>
                             <MovieCard
                                 movie={movie}
@@ -95,17 +90,11 @@ export default function Search() {
                         <DialogContent>
                             <DialogHeader>
                                 <DialogTitle>
-                                    <MovieCardHeader
-                                        content={selectedMovie || movie}
-                                    />
+                                    <MovieCardHeader content={movie} />
                                 </DialogTitle>
                             </DialogHeader>
                             <DialogDescription>
-                                {selectedMovie ? (
-                                    <MovieCardContent content={selectedMovie} />
-                                ) : (
-                                    <MovieCardContent content={movie} />
-                                )}
+                                <MovieCardContent content={movie} />
                             </DialogDescription>
                         </DialogContent>
                     </Dialog>
