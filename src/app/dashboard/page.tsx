@@ -204,9 +204,9 @@ export default function Dashboard() {
                 onClickSettings={() => onClickSettings()}
                 profile={currentProfile || ({} as Profile)} // todo: fix this
             />
-            <div className="absolute right-44 top-7 z-10">
+            <div className="absolute right-5 top-7 z-10 md:right-20 lg:right-44">
                 <SearchBar
-                    className="w-72"
+                    className="w-48 lg:w-72"
                     setSearch={setSearch}
                     search={search}
                     enterKey={enterKey}
