@@ -53,6 +53,7 @@ export default function Dashboard() {
 
     const [mainContent, setMainContent] = useState<Movie | Series>() // display movie
     const [topMovies, setTopMovies] = useState<Movie[]>([])
+    const [recentlyAdded, setRecentlyAdded] = useState<Movie[]>([])
 
     const [currentProfile, setCurrentProfile] = useState<Profile>()
 
@@ -65,8 +66,9 @@ export default function Dashboard() {
             setAuthToken(token)
         }
 
-        getTopMovies()
         getMainContent()
+        getTopMovies()
+        getRecentlyAdded()
         setProfile()
     }, [router])
 
@@ -94,6 +96,22 @@ export default function Dashboard() {
             .then((response) => {
                 console.log(response.data)
                 setTopMovies(response.data)
+            })
+            .catch((error) => {
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description: 'Sessão expirada',
+                })
+                // router.push('/entrar') // re-add
+            })
+    }
+
+    async function getRecentlyAdded() {
+        axiosInstance
+            .get('movies/recentMovies', {})
+            .then((response) => {
+                setRecentlyAdded(response.data)
             })
             .catch((error) => {
                 toast({
@@ -155,6 +173,10 @@ export default function Dashboard() {
                 </div>
                 <div className="mt-16 flex h-full w-full flex-col space-y-32 pl-12">
                     <MovieScroll title="Em alta" content={topMovies} />
+                    <MovieScroll
+                        title="Recentemente adicionados"
+                        content={recentlyAdded}
+                    />
                     {GENRES.map((genre) => (
                         <MovieScrollGenre
                             key={genre}
