@@ -282,11 +282,11 @@ const LoginForm = () => {
                             </Button>
                         </motion.div>
                     </div>
-                    <div className="col-span-2 flex flex-col items-center">
+                    <motion.div className="col-span-2 flex flex-col items-center" whileHover={{ scale: 1.05 }} whileTap={{ scale: 1 }}>
                         <Button onClick={handleGoogleLogin}>
                             Login com Google
                         </Button>
-                    </div>
+                    </motion.div>
                 </div>
             </form>
         </Form>
