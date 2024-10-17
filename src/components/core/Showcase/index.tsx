@@ -6,11 +6,15 @@ import { AgeTag } from '@/components/ui/age-tag'
 import { Button } from '@/components/ui/button'
 import { ProgressBar } from '@/components/ui/progress-bar'
 import { MdOutlinePlayCircleFilled } from 'react-icons/md'
+import { setSessionStorage } from '@/services/session-storage/session-data'
+import { useRouter } from 'next/navigation'
 
 interface ShowcaseProps {
     content: Movie | Series | undefined
 }
 const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
+    const router = useRouter()
+
     const isSeries = (content: Movie | Series): content is Series => {
         return (content as Series).seasons !== undefined
     }
@@ -32,6 +36,13 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
         const size = 'original'
         const baseUrl = 'https://image.tmdb.org/t/p/'
         return `${baseUrl}${size}${imagePath}`
+    }
+
+    function triggerPlay(content: Movie | Series) {
+        if (content.videoUrl) {
+            setSessionStorage('videoId', content.videoUrl.toString())
+        }
+        router.push('/play')
     }
 
     if (!content) {
@@ -127,6 +138,7 @@ const Showcase: React.FC<ShowcaseProps> = ({ content }) => {
                                 variant="default"
                                 size="lg"
                                 className="text-md h-14 py-4"
+                                onClick={() => triggerPlay(content)}
                             >
                                 <div className="flex flex-col">
                                     <div className="flex flex-col space-y-0">
