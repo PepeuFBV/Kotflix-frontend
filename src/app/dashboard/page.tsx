@@ -119,7 +119,7 @@ export default function Dashboard() {
 
     async function getRecentlyAdded() {
         axiosInstance
-            .get('movies/recentMovies', {})
+            .get(`movies/recentMovies/${NUMBER_OF_MOVIES}`, {})
             .then((response) => {
                 setRecentlyAdded(response.data)
             })
