@@ -18,8 +18,8 @@ import axiosInstance, { setAuthToken } from '@/services/axios/axios-instance'
 import MovieScrollGenre from '@/components/core/MovieScroll/MovieScrollGenre'
 import axios from 'axios'
 
-const NUMBER_OF_MOVIES = 20
-const RANDOM_OFFSET = /* Math.floor(Math.random() * 1001)*/ 0
+const NUMBER_OF_MOVIES = 30
+const RANDOM_OFFSET = /* Math.floor(Math.random() * 1001)*/ 30
 
 const GENRES = [
     'Comedy',
@@ -156,23 +156,28 @@ export default function Dashboard() {
                     toast({
                         variant: 'destructive',
                         title: 'Erro',
-                        description: 'Erro na recomendação de conteúdo',
+                        description:
+                            'Erro ao obter a recomendação de conteúdo (Python api)',
                     })
                 })
         }
     }
 
     function getModelsMovies(ids: number[]) {
-        for (const id of ids) {
-            axiosInstance
-                .get(`movies/modelId/${id}`, {})
-                .then((response) => {
-                    const modelMovies = recommended
-                    modelMovies.push(response.data)
-                    setRecommended(modelMovies)
+        const modelIds = ids
+        axiosInstance
+            .post('movies/modelIds', modelIds)
+            .then((response) => {
+                setRecommended(response.data)
+            })
+            .catch((error) => {
+                toast({
+                    variant: 'destructive',
+                    title: 'Erro',
+                    description:
+                        'Erro ao obter a recomendação de conteúdo (Kotlin api)',
                 })
-                .catch((error) => {})
-        }
+            })
     }
 
     function onClickSettings() {
