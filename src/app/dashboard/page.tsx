@@ -19,7 +19,7 @@ import MovieScrollGenre from '@/components/core/MovieScroll/MovieScrollGenre'
 import axios from 'axios'
 
 const NUMBER_OF_MOVIES = 30
-const RANDOM_OFFSET = /* Math.floor(Math.random() * 1001)*/ 30
+const RANDOM_OFFSET = /* Math.floor(Math.random() * 1001)*/ 0
 
 const GENRES = [
     'Comedy',

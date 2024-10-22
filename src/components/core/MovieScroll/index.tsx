@@ -24,9 +24,16 @@ interface MovieListProps {
 const MovieScroll: React.FC<MovieListProps> = ({ title, content }) => {
     return (
         <div className="flex h-full w-full flex-col items-start space-y-2">
-            <h2 className="pl-3 text-2xl font-semibold text-gray-800 dark:text-white">
-                {title}
-            </h2>
+            <div>
+                <h2 className="pl-3 text-2xl font-semibold text-gray-800 dark:text-white">
+                    {title}
+                </h2>
+                {title === 'Recomendados' && (
+                    <p className="pl-3 text-sm text-gray-500 dark:text-gray-400">
+                        Baseado no seu histórico
+                    </p>
+                )}
+            </div>
             <Carousel
                 opts={{
                     align: 'start',

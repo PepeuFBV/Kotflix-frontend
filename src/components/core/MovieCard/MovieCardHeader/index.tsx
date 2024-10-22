@@ -53,6 +53,10 @@ const MovieCardHeader: React.FC<MovieCardHeaderProps> = ({
 
         const id = getSessionStorage('profile')
         if (id && contentModelId && !isNaN(rating)) {
+            toast({
+                title: 'Avaliação salva',
+                description: 'Avaliação salva com sucesso',
+            })
             axios
                 .post(
                     'http://127.0.0.1:8000/rate_movie',
