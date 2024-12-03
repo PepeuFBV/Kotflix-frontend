@@ -2,6 +2,8 @@
 
 This is the front-end of the Kotflix streaming service. It is a web application that allows users to browse movies, watch, rate and get user-based recommendations by a Machine Learning model. The front-end is built using React in conjunction with Next.js and Tailwind CSS, the api requests are managed by Axios, and the animations are made using the Framer Motion library.
 
+The shadcn component library was also used to create the modal components, and the react-player library was used to create the video player component.
+
 ## Features
 
 -   Browse movies, watch movies and rate movies
